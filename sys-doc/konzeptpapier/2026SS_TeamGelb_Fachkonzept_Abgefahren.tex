@@ -14,7 +14,7 @@
 \cstechrepAuthorListBib{Jacob Mekelburg and Paul L. Fröhlich and David M. Gerhardinger and Lukas Greiner and Jannis Stascheit and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{Abgefahren: Betting on local public transport connections in the Nuremberg Metropolitan Area}
+\cstechrepTitleTex{Abgefahren: A cloud-native betting site for regional public transport connections in the Nuremberg Metropolitan Area}
  % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
 
@@ -157,36 +157,20 @@ The pipe symbol \textquote{\textbar{}} in the section headings represents altern
 
 The introduction needs to be written from perspective of a subject-matter expert \faWarning{} and NOT from a technical perspective. Provide the USPs of your intended software product (in German: \textquote{fachliche Alleinstellungsmerkmale}).
 
-\section{Optional: Related Work}
-\lipsum[2]
+\section{Functional Design}
+\subsection{Roles}
+\begin{enumerate}[1{)}]
+	\item \textbf{Player}: A regular, somewhat competitive, visitor to the site, who wants to bet virtual points on regional and wants to compare himself with others.
+\end{enumerate}
 
-\section{Optional: Functional Design}
-Before diving into a list of requirements, you might provide a narrative of your functional goals and context, if an adequate description exceeds the introduction section.
-
-You might introduce user roles \faWarning{} (cf.\ Fig.\,\ref{fig:TypeOfUsers}). You could also introduce full-fledged personas. The lightweight alternative to personas are simple named users, which you might introduce without methodological fuss like this: \textquote{The user stories are described based on the users Nico and Isabelle. Nico is a fan of ... and always wants to ..., but lacks ...\,. Isabelle is a ... who is always ... and ...\,.}
-
-\begin{figure}[htbp!]
-	\centering
-	\begin{forest}
-		for tree={draw,rounded corners,align=center},
-		forked edges,
-		[User
-		[Student]
-		[Teacher
-		[Director]
-		[Course Teacher]
-		]
-		[Staff]
-		]
-		\node [fit=(current bounding box.south east) (current bounding box.north west)] {};
-	\end{forest}
-	\caption{Types of Users}
-	\label{fig:TypeOfUsers}
-\end{figure}
-
-You might introduce key concepts \faWarning{} and terms. 
-You might present your own UI prototypes, if these are not covered by screenshots under related work.
-You might provide a glossary, in DDD known as ubiquitous language.
+\subsection{Process}
+\begin{enumerate}[1{)}]
+	\item \textbf{Coin}: The smallest amount a \textit{player} can bet. Each \textit{player} receives 50 Coins on a daily basis. \textit{Coins} do not carry over from previous days.
+	\item \textbf{Bet}: A bet is placed on an generated connection. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the payout times a multiplicator, which defaults to 2.
+	\item \textbf{Delay}: A train arrives \textit{delayed} when its arrival is at least 6 minutes behind schedule. Subsequently, a train is \textit{on time} when it is a maximum of 5 minutes and 59 seconds behind schedule.
+	\item \textbf{Leaderboard}: A daily leader board is kept and updated automatically. It shows the players with the most coins and the current players position, even if he is not in the number of shown players.
+	\item \textbf{Counter bet}: A counter bet can be placed if one is confident the a bet of another \textit{player} is wrong. A counter bet has a wager of 20 \textit{coins}. The winner of a bet with 2 involved players receives both wagers times the multiplicator as pay-out.
+\end{enumerate}
 
 
 \section{Functional Requirements \textbar{}\\User Stories \textbar{} Use Cases}
