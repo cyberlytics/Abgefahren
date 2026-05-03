@@ -213,7 +213,25 @@ The user story format \faWarning{} is: As a [type of user], I want [an action] s
 $\ldots$
 
 \subsection{SHOULD}
-$\ldots$
+
+\begin{enumerate}[{USS}1]
+
+\item \textbf{Registration}: As a player, I want to register in the app so that I can add new unique users.
+	\begin{enumerate}
+	\item The system prevents the assignment of already existing player names.
+    \item Feedback is provided to the player if the name is already taken.
+	\end{enumerate}
+
+\item \textbf{Counter-bet}: As a player, I want to place a counter-bet so that I can increase my chances of winning.
+	\begin{enumerate}
+	\item A player can select an existing bet from another user and bet against it.
+    \item Counter-bets are only permitted after 4:00 PM.
+    \item The stake for counter-bets is fixed at 20 coins.
+    \item The winner receives the combined total stake of both players with an specific multiplier.
+	\end{enumerate}
+
+\end{enumerate}
+
 \subsection{COULD}
 $\ldots$
 \subsection{WONT}
