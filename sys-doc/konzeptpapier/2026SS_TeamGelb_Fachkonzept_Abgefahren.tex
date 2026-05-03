@@ -129,11 +129,7 @@
 \maketitle
 
 \begin{abstract}
-\lipsum[1][3-10]
-\{\,\faWarning{}The abstract does neither mention a teaching module nor a team/project,
-it is a summary of the content, thus, the functional objective -- and maybe the intended technology stack.
-Do NOT remove the abstract \faWarning{}, this section is mandatory.
-You should consider comparing your self-written abstract with the result of a generative AI that summarizes your content after you have written a nearly stable draft version. However, do not use a verbatim copy to replace your abstract, just use generative AI for inspirational purposes.\}
+Abgefahren is a betting plattform using the punctuality of local public transport connections in the Nuremberg metropolitan as the betting subject. It is composed of a frontend and backend communicating via a REST \cite{restful} API over JSON. The frontend utilizes the Vue \cite{vue} framework, while Python \cite{python} is used on the backend side in combination with [API Framework].
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
@@ -142,20 +138,11 @@ You should consider comparing your self-written abstract with the result of a ge
 template; lorem ipsum.
 \end{IEEEkeywords}
 
-\section{Introduction \textbar{} Background and Motivation \textbar{} Mission Statement \textbar{} Elevator Pitch}
+\section{Background and Motivation}
 
-The cs-techrep formatting is adopted both from \textsmaller{IEEE} \cite{ieee2018formattingrules} and \textsmaller{IARIA} \cite{iaria2014formattingrules} styles.
-The cs-techrep \LaTeX\ class is based on \textsmaller{IEEE}tran class \cite{ieee2015howto}.
-In addition, be aware of the supplementary \textsmaller{IARIA} editorial rules \cite{iaria2009editorialrules} \faWarning{} that provide a beginner-friendly set of further advices.
-It is recommended to use a grammar tool, e.\,g., the \texttt{LanguageTool} \cite{languagetool} browser plugin in combination with \texttt{Overleaf} \cite{overleaf}.
+Deutsche Bahn is widely known for its lack of punctuality, which has caused quite a bit of frustration and longer travel times for many passengers. To help alleviate and minimize this frustration, we came up with a unique solution: A game. Abgefahren is a competitive experience in which you bet with and against other players on the punctuality or unpunctuality of local public transport connections in the Nuremberg metropolitan area. The goal of the game is to distribute your bets among the connections in such a way that you achieve the best possible winnings.
 
-The title of your paper should not exceed two lines \faWarning{}. In exceptional cases, three lines might be allowed. A four-line-title is absolutely forbidden (hint: use the longer form in the abstract).
-
-For capitalization of titles and section headings, use a web tool like \href{https://capitalizemytitle.com/style/Chicago/}{\texttt{Capitalize My Title}} \faWarning{} with the option \texttt{Chicago} for capitalization rules by Chicago Manual of Style (\textsmaller{CMOS}).
-
-The pipe symbol \textquote{\textbar{}} in the section headings represents alternatives! Choose one and remove the others \faWarning{}. The selectively provided quoted terms are special German alternatives. You may deviate from the structure of this example document and its exemplary section headings.
-
-The introduction needs to be written from perspective of a subject-matter expert \faWarning{} and NOT from a technical perspective. Provide the USPs of your intended software product (in German: \textquote{fachliche Alleinstellungsmerkmale}).
+Unlike other betting platforms, however, Abgefahren does not use real money, so the game’s potential addictive nature does not pose a risk to players. Instead, each player receives a fixed virtual amount each day that they can use as they please.
 
 \section{Functional Design}
 \subsection{Roles}
@@ -240,23 +227,23 @@ $\ldots$
 
 
 %%% Previous TechReps
-\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln}
-\nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
-\nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
-\nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
-\nocite{ModA-TR-2023SS-BCN-TeamCyan-Stockbird}
-\nocite{ModA-TR-2023SS-BCN-TeamBlau-FancyChess}
-\nocite{ModA-TR-2023WS-SWT-TeamRot-SGDb}
-\nocite{ModA-TR-2023WS-SWT-TeamGruen-OPCUANetzwerk}
-\nocite{ModA-TR-2022SS-WAE-TeamWeiss-WoIstMeinGeld}
-\nocite{ModA-TR-2022SS-BDCC-TeamWeiss-TwitterDash}
-\nocite{ModA-TR-2022SS-BDCC-TeamRot-Reddiment}
-\nocite{ModA-TR-2022SS-BDCC-TeamGruen-ExplosionGuy}
-\nocite{ModA-TR-2022SS-BDCC-TeamCyan-OTHWiki}
-\nocite{ModA-TR-2022WS-SWT-TeamGruen-Graphvio}
-\nocite{ModA-TR-2021SS-WAE-TeamWeiss-CovidDashboard}
-\nocite{ModA-TR-2021SS-WAE-TeamRot-FireForceDefense}
-\nocite{ModA-TR-2021SS-WAE-TeamGruen-MedPlanner}
+%\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln}
+%\nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
+%\nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
+%\nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
+%\nocite{ModA-TR-2023SS-BCN-TeamCyan-Stockbird}
+%\nocite{ModA-TR-2023SS-BCN-TeamBlau-FancyChess}
+%\nocite{ModA-TR-2023WS-SWT-TeamRot-SGDb}
+%\nocite{ModA-TR-2023WS-SWT-TeamGruen-OPCUANetzwerk}
+%\nocite{ModA-TR-2022SS-WAE-TeamWeiss-WoIstMeinGeld}
+%\nocite{ModA-TR-2022SS-BDCC-TeamWeiss-TwitterDash}
+%\nocite{ModA-TR-2022SS-BDCC-TeamRot-Reddiment}
+%\nocite{ModA-TR-2022SS-BDCC-TeamGruen-ExplosionGuy}
+%\nocite{ModA-TR-2022SS-BDCC-TeamCyan-OTHWiki}
+%\nocite{ModA-TR-2022WS-SWT-TeamGruen-Graphvio}
+%\nocite{ModA-TR-2021SS-WAE-TeamWeiss-CovidDashboard}
+%\nocite{ModA-TR-2021SS-WAE-TeamRot-FireForceDefense}
+%\nocite{ModA-TR-2021SS-WAE-TeamGruen-MedPlanner}
 
 % ======== References =========
 \sloppy
