@@ -26,8 +26,8 @@
 \cstechrepType{Concept Paper}
 %\cstechrepType{Konzeptpapier} % DE
 \cstechrepYear{2026}
-\cstechrepMonth{4}
-\cstechrepNumber{CL-CP-\cstechrepYear{}-42}
+\cstechrepMonth{5}
+\cstechrepNumber{CL-CP-\cstechrepYear{}-37}
 \cstechrepLang{english}  % en-US
 %\cstechrepLang{ngerman} % DE
 
@@ -130,7 +130,7 @@
 
 \begin{abstract}
 
-Abgefahren is a betting plattform using the punctuality of local public transport connections in the Nuremberg metropolitan as the betting subject. 
+Abgefahren is a betting platform using the punctuality of local public transport connections in the Nuremberg metropolitan area as the betting subject. 
 
 It is composed of a frontend and backend communicating via a REST \cite{restful} API over JSON. The frontend utilizes the Vue \cite{vue} framework, while Python \cite{python} is used on the backend side in combination with MySQL \cite{mysql} as persistence technology.
 
@@ -144,7 +144,7 @@ It is composed of a frontend and backend communicating via a REST \cite{restful}
 
 \section{Background and Motivation}
 
-Deutsche Bahn is widely known for its lack of punctuality, which has caused quite a bit of frustration and longer travel times for many passengers. To help alleviate and minimize this frustration, we came up with a unique solution: A game. Abgefahren is a competitive experience in which you bet with and against other players on the punctuality or unpunctuality of local public transport connections in the Nuremberg metropolitan area. The goal of the game is to distribute your bets among the connections in such a way that you achieve the best possible winnings.
+Deutsche Bahn is widely known for its lack of punctuality, which has caused quite a bit of frustration and longer travel times for many passengers. To help alleviate and minimize this frustration, we came up with a unique solution: A game. Abgefahren is a competitive experience in which players bet with and against others on the punctuality or unpunctuality of local public transport connections in the Nuremberg metropolitan area. The goal of the game is to distribute their wagers among the connections in such a way that they achieve the best possible winnings.
 
 Unlike other betting platforms, however, Abgefahren does not use real money, so the game’s potential addictive nature does not pose a risk to players. Instead, each player receives a fixed virtual amount each day that they can use as they please.
 
@@ -157,16 +157,16 @@ Unlike other betting platforms, however, Abgefahren does not use real money, so 
 \subsection{Process}
 \begin{enumerate}[1{)}]
 	\item \textbf{Coin}: The smallest amount a \textit{player} can bet. Each \textit{player} receives 50 Coins on a daily basis. \textit{Coins} do not carry over from previous days.
-	\item \textbf{Bet}: A bet is placed on an generated connection. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the wager times a multiplicator, which defaults to 2.
+	\item \textbf{Bet}: A bet is placed on a connection which was assigned from the system to the user. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the wager times a multiplier, which defaults to 2.
 	\item \textbf{Delay}: A train arrives \textit{delayed} when its arrival is at least 6 minutes behind schedule. Subsequently, a train is \textit{on time} when it is a maximum of 5 minutes and 59 seconds behind schedule.
-	\item \textbf{Leader Board}: A daily leader board is kept and updated automatically. It shows the players with the most coins and the current players position, even if he is not in the number of shown players.
-	\item \textbf{Counter Bet}: A counter bet can be placed if one is confident the a bet of another \textit{player} is wrong. The sum of the wagers of all counter bets of a player cannot exceed 20 \textit{coins}. The winner of a bet with 2 involved players receives both wagers times the multiplicator as pay-out.
+	\item \textbf{Leaderboard}: A daily leaderboard is kept and updated automatically. It shows the players with the most coins and the current player's position, even if he is not in the number of shown players.
+	\item \textbf{Counter Bet}: A counter bet can be placed if one is confident the bet of another \textit{player} is wrong. The sum of the wagers of all counter bets of a player cannot exceed 20 \textit{coins} (counter bet limit). The winner of a bet with two involved players receives both wagers times the multiplier as pay-out.
 \end{enumerate}
 
 
 \section{User Stories}
 
-Functional requirements are specified as user stories grouped in MUST, SHOULD and COULD. MUST user stories form the minimum viable product (MVP) which is the goal for the sprint. 
+Functional requirements are specified as user stories grouped in MUST, SHOULD and COULD. MUST user stories form the minimum viable product (MVP) which is the goal for the sprint. User stories from SHOULD and COULD will be approached once all stories from MUST are finished and enough time remains at the end of the sprint.
 
 \subsection{MUST}
 
@@ -200,22 +200,22 @@ Functional requirements are specified as user stories grouped in MUST, SHOULD an
           And each bet shows its result and profit or loss
 \end{enumerate}
 
-\item \textbf{View Leader Board}: As a player, I want to see a leader board so that I can compare myself with other players.
+\item \textbf{View Leaderboard}: As a player, I want to see a leaderboard so that I can compare myself with other players.
 \begin{enumerate}
     \item Given the player is logged into the system
-    \item When the player opens the leader board page
+    \item When the player opens the leaderboard page
     \item Then all players are displayed sorted by their coin winnings \\
           And the player's own position is highlighted \\
-          And the leader board updates automatically
+          And the leaderboard updates automatically
 \end{enumerate}
 
 \item \textbf{Login}: As a player, I want to log in so that I can use the system.
 \begin{enumerate}
     \item Given the player opens the application
-    \item When the player enters a username
-    \item Then the system logs in the player without authentication (MVP) \\
+    \item When the player enters their player name
+    \item Then the system logs in the player \\
           And redirects the player to the main page \\
-          And shows an error message if login fails
+          And shows an error message if the login fails
 \end{enumerate}
 
 \end{enumerate}
@@ -224,54 +224,53 @@ Functional requirements are specified as user stories grouped in MUST, SHOULD an
 
 \begin{enumerate}[{USS}1]
 
+\item \textbf{Counter Bet}: As a player, I want to place a counter bet so that I can increase my absolute coin winnings. \\
+\textit{Happy path}:
+\begin{enumerate}    
+    \item Given the player is logged into the system \\
+          And the player is on the counter bet page \\
+          And the player has not yet used up their counter bet limit
+    \item When the player selects an existing bet from another player \\
+          And the player chooses an amount of coins as a wager to not exceed their counter bet limit
+    \item Then the counter bet is stored \\
+          And the wager is deducted from the player's balance
+\end{enumerate}
+
+\textit{Variation 1}:
+\begin{enumerate}
+    \item Given the player is logged into the system \\
+          And the player has used up their counter bet limit
+    \item When the player navigates to the counter bet page
+    \item Then the player is presented an error message that they cannot place any more counter bets 
+\end{enumerate}
+
+\textit{Variation 2}:
+\begin{enumerate}
+    \item Given the player is logged into the system \\
+          And the player did not use up their counter bet limit \\
+          And the player is on the counter bet page
+    \item When the player selects a counter bet option \\
+          And tries to exceed the counter bet limit
+    \item Then the player is presented an error message
+\end{enumerate}
+
+
 \item \textbf{Registration}: As a player, I want to register in the app so that I can participate. \\
-	\textit{Happy path}:
-    \begin{enumerate}
+\textit{Happy path}:
+\begin{enumerate}
     \item Given the player is not already registered \\
           And the player is on the registration page
     \item When the player enters their desired player name
     \item Then the player account is created \\
           And the player is forwarded to the main page
-	\end{enumerate}
+\end{enumerate}
 
-    \textit{Variation 1}:
-    \begin{enumerate}
-        \item Given the player is on the registration page
-        \item When the player enters a player name which already exists
-        \item Then the player is shown an error message
-    \end{enumerate}
-
-\item \textbf{Counter Bet}: As a player, I want to place a counter bet so that I can increase my absolute coin winnings. \\
-	\textit{Happy path}:
-    \begin{enumerate}    
-    \item Given the player is logged into the system \\
-          And the player is on the counter bet page \\
-          And the player has not yet wagered 20 coins for counter bets
-    \item When the player selects an existing bet from another player \\
-          And the player chooses an amount of coins as a wager so that the sum of all of their counter bets does not exceed 20 coins
-    \item Then the counter bet is stored \\
-          And the wager is deducted from the players' balance
-	\end{enumerate}
-
-    \textit{Variation 1}:
-    \begin{enumerate}
-        \item Given the player is logged into the system \\
-              And the player has placed more than 19 coins on counter bets
-        \item When the player navigates to the counter bet page
-        \item Then the player is presented an error message that they cannot place any more counter bets 
-    \end{enumerate}
-
-    \textit{Variation 2}:
-    \begin{enumerate}
-        \item Given the player is logged into the system \\
-              And the player has placed fewer than 20 coins on counter bets \\
-              And the player is on the counter bet page
-        \item When the player selects a counter bet option \\
-              And tries to exceed the upper limit of 20 coins total for counter bets
-        \item Then the player is presented an error message
-    \end{enumerate}
-
-    
+\textit{Variation 1}:
+\begin{enumerate}
+    \item Given the player is on the registration page
+    \item When the player enters a player name which already exists
+    \item Then the player is shown an error message
+\end{enumerate}
 
 \end{enumerate}
 
@@ -279,19 +278,57 @@ Functional requirements are specified as user stories grouped in MUST, SHOULD an
 
 \begin{enumerate}[{USC}1]
 
-    \item  \textbf{View forecast for placed bets}: As a player, I want a forecast for my placed bets to see how my bets are performing.
-    \begin{enumerate}
+\item  \textbf{View forecast for placed bets}: As a player, I want a forecast for my placed bets to see how my bets are performing.
+\begin{enumerate}
     \item Given the player is logged into the system \\
           And the player has placed at least one bet
     \item When the player navigates to the bet overview page
-    \item Then the player sees a forecast for each placed bet
-    \end{enumerate}
+    \item Then the player sees for each bet if it is going to be a success or failure based on current information
+\end{enumerate}
+
+\item \textbf{Authenticated Login and Registration}: As a careful player, I want to protect my account with a password, so that only I can access it. \\
+\textit{Happy path for login}:
+\begin{enumerate}
+    \item Given the player does have an account protected with a password
+    \item When the player logs in with their player name and their password
+    \item Then the system logs in the player \\
+          And redirects the player to the main page \\
+          And shows an error message if the login fails
+\end{enumerate}
+
+\textit{Variation 1 for login}:
+\begin{enumerate}
+    \item Given the player does have an account without a password
+    \item When the player logs in with just their player name
+    \item Then the system prompts the player to enter a password \\
+          And the system stores the password with the player's account
+\end{enumerate}
+
+\textit{Happy path for registration}:
+\begin{enumerate}
+    \item Given the player is not already registered \\
+          And the player is on the registration page
+    \item When the player enters their desired player name and password
+    \item Then the player account is created \\
+          And the player is forwarded to the main page
+\end{enumerate}
 
 \end{enumerate}
 
+\clearpage
 
-\section{Optional: Technical Key Components \textbar{} Technology Stack \textbar{} Technical Outline}
-\lipsum[4]
+\section{Technology Stack}
+\subsection{Frontend}
+The frontend will be implemented as a WebApp using HTML, CSS and JavaScript. For a better development experience the Vue.js \cite{vue} framework will be utilized.
+\subsection{Backend}
+The backend is going to be written in Python \cite{python} and will serve a REST \cite{restful} API for the frontend.
+\subsection{Public Transport Connections Data Source}
+As data source for public transport connections the \href{https://opendata.vag.de/dataset/api-echtzeitauskunft}{VAG Open Data Realtime API} will be queried. This API does not require an API key and provides enough data for the project scope. If more data is needed \href{https://gtfs.de/}{GTFS.DE} serves both planned connection data and their realtime equivalent while also providing data for free and with no need for an account.
+\subsection{Database}
+For data storage, MySQL \cite{mysql} will be used.
+\subsection{Containerization}
+For easier deployment, the frontend and backend will be bundled as Docker \cite{docker} containers. Both frontend and backend alongside with the database will be started via a Docker Compose \cite{docker-compose} configuration.
+
 
 
 %%% Previous TechReps
