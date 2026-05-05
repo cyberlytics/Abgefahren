@@ -129,14 +129,18 @@
 \maketitle
 
 \begin{abstract}
-Abgefahren is a betting plattform using the punctuality of local public transport connections in the Nuremberg metropolitan as the betting subject. It is composed of a frontend and backend communicating via a REST \cite{restful} API over JSON. The frontend utilizes the Vue \cite{vue} framework, while Python \cite{python} is used on the backend side in combination with [API Framework].
+
+Abgefahren is a betting plattform using the punctuality of local public transport connections in the Nuremberg metropolitan as the betting subject. 
+
+It is composed of a frontend and backend communicating via a REST \cite{restful} API over JSON. The frontend utilizes the Vue \cite{vue} framework, while Python \cite{python} is used on the backend side in combination with MySQL \cite{mysql} as persistence technology.
+
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
 % http://www.computer.org/mc/keywords/keywords.htm
-\begin{IEEEkeywords}
-template; lorem ipsum.
-\end{IEEEkeywords}
+%\begin{IEEEkeywords}
+%template; lorem ipsum.
+%\end{IEEEkeywords}
 
 \section{Background and Motivation}
 
@@ -153,102 +157,138 @@ Unlike other betting platforms, however, Abgefahren does not use real money, so 
 \subsection{Process}
 \begin{enumerate}[1{)}]
 	\item \textbf{Coin}: The smallest amount a \textit{player} can bet. Each \textit{player} receives 50 Coins on a daily basis. \textit{Coins} do not carry over from previous days.
-	\item \textbf{Bet}: A bet is placed on an generated connection. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the payout times a multiplicator, which defaults to 2.
+	\item \textbf{Bet}: A bet is placed on an generated connection. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the wager times a multiplicator, which defaults to 2.
 	\item \textbf{Delay}: A train arrives \textit{delayed} when its arrival is at least 6 minutes behind schedule. Subsequently, a train is \textit{on time} when it is a maximum of 5 minutes and 59 seconds behind schedule.
-	\item \textbf{Leaderboard}: A daily leader board is kept and updated automatically. It shows the players with the most coins and the current players position, even if he is not in the number of shown players.
-	\item \textbf{Counter bet}: A counter bet can be placed if one is confident the a bet of another \textit{player} is wrong. A counter bet has a wager of 20 \textit{coins}. The winner of a bet with 2 involved players receives both wagers times the multiplicator as pay-out.
+	\item \textbf{Leader Board}: A daily leader board is kept and updated automatically. It shows the players with the most coins and the current players position, even if he is not in the number of shown players.
+	\item \textbf{Counter Bet}: A counter bet can be placed if one is confident the a bet of another \textit{player} is wrong. The sum of the wagers of all counter bets of a player cannot exceed 20 \textit{coins}. The winner of a bet with 2 involved players receives both wagers times the multiplicator as pay-out.
 \end{enumerate}
 
 
-\section{Functional Requirements \textbar{}\\User Stories \textbar{} Use Cases}
+\section{User Stories}
 
-In case of user stories (agile) use the definition of ready (DoR) \faWarning{} that I provided you in the exercise sheet as checklist for the quality of your user stories. In case of use cases (traditional) use at least the elementary business process (EBP) test and the boss test as quality checks.
-
-You might group the user stories or use cases by the MuSCoW \faWarning{} method.
-For both styles, each functional requirement should have a compact title that represents an action.
-
-The user story format \faWarning{} is: As a [type of user], I want [an action] so that [a benefit / a value]. However, the user story is incomplete without a list of acceptance criteria \faWarning{}, which could be specified in a semi-structured Given-When-Then format. Apply user story splitting \faWarning{} method for right sizing your user stories.
+Functional requirements are specified as user stories grouped in MUST, SHOULD and COULD. MUST user stories form the minimum viable product (MVP) which is the goal for the sprint. 
 
 \subsection{MUST}
 
 \begin{enumerate}[{USM}1]
 
+\item \textbf{View assigned connections}: As a player, I want to see the connections that were randomly assigned to me today.
+\begin{enumerate}
+    \item Given the player is logged into the system \\
+          And a new day begins
+    \item When the player navigates to the main page
+    \item Then the player is presented with connections which the system randomly assigned to them to bet on
+\end{enumerate}
+
 \item \textbf{Place a Bet}: As a player, I want to place a bet on a train connection so that I can win coins.
 \begin{enumerate}
-    \item Given the player is logged into the system
-    \item When the system assigns a random train connection
-    \item And the player selects a betting option (e.g., ``on time'' or ``delayed'')
-    \item And the player chooses an amount of coins (1, 5, 10, or 20)
-    \item Then the bet is stored and the selected coins are deducted from the player's balance
+    \item Given the player is logged into the system \\
+          And the player is on the main page
+    \item When the player selects a displayed connection \\
+          And the player selects a betting option \\
+          And the player chooses an amount of coins as a wager
+    \item Then the bet is stored \\
+          And the selected coins are deducted from the player's balance
 \end{enumerate}
 
 \item \textbf{View Bets}: As a player, I want to view my current and past bets so that I can track my performance.
 \begin{enumerate}
     \item Given the player is logged into the system
-    \item When the player opens the bet overview
-    \item Then all active bets are displayed
-    \item And all completed bets are displayed separately
-    \item And each bet shows its result and profit or loss
+    \item When the player opens the bet overview page
+    \item Then all active bets are displayed \\
+          And all completed bets are displayed separately \\
+          And each bet shows its result and profit or loss
 \end{enumerate}
 
-\item \textbf{View Leaderboard}: As a player, I want to see a leaderboard so that I can compare myself with other players.
+\item \textbf{View Leader Board}: As a player, I want to see a leader board so that I can compare myself with other players.
 \begin{enumerate}
     \item Given the player is logged into the system
-    \item When the player opens the leaderboard
-    \item Then all players are displayed sorted by their coin balance
-    \item And the player's own position is highlighted
-    \item And the leaderboard updates automatically
+    \item When the player opens the leader board page
+    \item Then all players are displayed sorted by their coin winnings \\
+          And the player's own position is highlighted \\
+          And the leader board updates automatically
 \end{enumerate}
 
 \item \textbf{Login}: As a player, I want to log in so that I can use the system.
 \begin{enumerate}
     \item Given the player opens the application
     \item When the player enters a username
-    \item Then the system logs the player in without authentication (MVP)
-    \item And redirects the player to the main interface
-    \item And shows an error message if login fails
+    \item Then the system logs in the player without authentication (MVP) \\
+          And redirects the player to the main page \\
+          And shows an error message if login fails
 \end{enumerate}
 
 \end{enumerate}
-$\ldots$
 
 \subsection{SHOULD}
 
 \begin{enumerate}[{USS}1]
 
-\item \textbf{Registration}: As a player, I want to register in the app so that I can add new unique users.
-	\begin{enumerate}
-	\item The system prevents the assignment of already existing player names.
-    \item Feedback is provided to the player if the name is already taken.
+\item \textbf{Registration}: As a player, I want to register in the app so that I can participate. \\
+	\textit{Happy path}:
+    \begin{enumerate}
+    \item Given the player is not already registered \\
+          And the player is on the registration page
+    \item When the player enters their desired player name
+    \item Then the player account is created \\
+          And the player is forwarded to the main page
 	\end{enumerate}
 
-\item \textbf{Counter-bet}: As a player, I want to place a counter-bet so that I can increase my chances of winning.
-	\begin{enumerate}
-	\item A player can select an existing bet from another user and bet against it.
-    \item Counter-bets are only permitted after 4:00 PM.
-    \item The stake for counter-bets is fixed at 20 coins.
-    \item The winner receives the combined total stake of both players with an specific multiplier.
+    \textit{Variation 1}:
+    \begin{enumerate}
+        \item Given the player is on the registration page
+        \item When the player enters a player name which already exists
+        \item Then the player is shown an error message
+    \end{enumerate}
+
+\item \textbf{Counter Bet}: As a player, I want to place a counter bet so that I can increase my absolute coin winnings. \\
+	\textit{Happy path}:
+    \begin{enumerate}    
+    \item Given the player is logged into the system \\
+          And the player is on the counter bet page \\
+          And the player has not yet wagered 20 coins for counter bets
+    \item When the player selects an existing bet from another player \\
+          And the player chooses an amount of coins as a wager so that the sum of all of their counter bets does not exceed 20 coins
+    \item Then the counter bet is stored \\
+          And the wager is deducted from the players' balance
 	\end{enumerate}
+
+    \textit{Variation 1}:
+    \begin{enumerate}
+        \item Given the player is logged into the system \\
+              And the player has placed more than 19 coins on counter bets
+        \item When the player navigates to the counter bet page
+        \item Then the player is presented an error message that they cannot place any more counter bets 
+    \end{enumerate}
+
+    \textit{Variation 2}:
+    \begin{enumerate}
+        \item Given the player is logged into the system \\
+              And the player has placed fewer than 20 coins on counter bets \\
+              And the player is on the counter bet page
+        \item When the player selects a counter bet option \\
+              And tries to exceed the upper limit of 20 coins total for counter bets
+        \item Then the player is presented an error message
+    \end{enumerate}
+
+    
 
 \end{enumerate}
 
 \subsection{COULD}
-\item  \textbf{View forecasts}: As a Player, I want a current chart of the betting trends of other paricipants, so that I can better assess my chances of winning.
+
+\begin{enumerate}[{USC}1]
+
+    \item  \textbf{View forecast for placed bets}: As a player, I want a forecast for my placed bets to see how my bets are performing.
     \begin{enumerate}
-    \item The system aggregates all existing bets for a connection.
-    \item Before placing the bet, the player is shown the percentage of winning
+    \item Given the player is logged into the system \\
+          And the player has placed at least one bet
+    \item When the player navigates to the bet overview page
+    \item Then the player sees a forecast for each placed bet
     \end{enumerate}
 
-\item  \textbf{Registry and Login}: As a careful player I want to protect my account with a password so that my coins are preserved across different accounts.
-    \begin{enumerate}
-    \item The player can provide an email address and a password for their profile.
-    \item Once configured, logging in on multiple devices using these credentials is enabled.
-    \end{enumerate}
-\subsection{WONT}
-$\ldots$
-Optional: Technical Key Components \textbar{} 
-\section{Optional: Non-Functional Requirements}
-\lipsum[3]
+\end{enumerate}
+
 
 \section{Technology Stack}
 \subsection{Database}
