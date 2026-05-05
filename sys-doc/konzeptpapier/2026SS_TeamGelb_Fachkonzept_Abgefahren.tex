@@ -144,22 +144,22 @@ It is composed of a frontend and backend communicating via a REST \cite{restful}
 
 \section{Background and Motivation}
 
-Deutsche Bahn is widely known for its lack of punctuality, which has caused quite a bit of frustration and longer travel times for many passengers. To help alleviate and minimize this frustration, we came up with a unique solution: A game. Abgefahren is a competitive experience in which players bet with and against others on the punctuality or unpunctuality of local public transport connections in the Nuremberg metropolitan area. The goal of the game is to distribute their wagers among the connections in such a way that they achieve the best possible winnings.
+Deutsche Bahn is widely known for its lack of punctuality, which has caused quite a bit of frustration and longer travel times for many passengers. To help alleviate and minimize this frustration, we came up with a unique solution: A game. Abgefahren is a competitive experience in which players bet with and against others on the punctuality or unpunctuality of local public transport connections in the Nuremberg metropolitan area. The goal of the game is to distribute wagers among connections in such a way that they achieve the best possible winnings.
 
 Unlike other betting platforms, however, Abgefahren does not use real money, so the game’s potential addictive nature does not pose a risk to players. Instead, each player receives a fixed virtual amount each day that they can use as they please.
 
 \section{Functional Design}
 \subsection{Roles}
 \begin{enumerate}[1{)}]
-	\item \textbf{Player}: A regular, somewhat competitive, visitor to the site, who wants to bet virtual points on regional and wants to compare himself with others.
+	\item \textbf{Player}: A regular, somewhat competitive, visitor to the site, who wants to bet virtual points on regional train connections and wants to compare himself with others.
 \end{enumerate}
 
 \subsection{Process}
 \begin{enumerate}[1{)}]
-	\item \textbf{Coin}: The smallest amount a \textit{player} can bet. Each \textit{player} receives 50 Coins on a daily basis. \textit{Coins} do not carry over from previous days.
-	\item \textbf{Bet}: A bet is placed on a connection which was assigned from the system to the user. A bet is either \textit{on time} or \textit{delayed}. A player can bet in fixed steps. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the wager times a multiplier, which defaults to 2.
-	\item \textbf{Delay}: A train arrives \textit{delayed} when its arrival is at least 6 minutes behind schedule. Subsequently, a train is \textit{on time} when it is a maximum of 5 minutes and 59 seconds behind schedule.
-	\item \textbf{Leaderboard}: A daily leaderboard is kept and updated automatically. It shows the players with the most coins and the current player's position, even if he is not in the number of shown players.
+	\item \textbf{Coin}: The smallest unit a \textit{player} can bet. Each \textit{player} receives 50 Coins on a daily basis. \textit{Coins} do not carry over from previous days.
+	\item \textbf{Bet}: A bet is placed on a connection which was assigned to the \textit{player} by the system. A bet is either \textit{on time} or \textit{delayed}. A player can only wager fixed amounts of coins. These steps are 1, 5, 10, 20 \textit{coins}. The payout for a successful bet is the wager times a multiplier, which defaults to 2.
+	\item \textbf{Delay}: A train arrives \textit{delayed} when its arrival is at least 6 minutes behind schedule. Subsequently, a train is \textit{on time} when it is a maximum of 5 minutes and 59 seconds behind schedule, punctual or arrives early.
+	\item \textbf{Leaderboard}: A daily leaderboard is kept and updated automatically. It shows the players with the most coins and the current player's position, even if it is not in the number of shown players.
 	\item \textbf{Counter Bet}: A counter bet can be placed if one is confident the bet of another \textit{player} is wrong. The sum of the wagers of all counter bets of a player cannot exceed 20 \textit{coins} (counter bet limit). The winner of a bet with two involved players receives both wagers times the multiplier as pay-out.
 \end{enumerate}
 
