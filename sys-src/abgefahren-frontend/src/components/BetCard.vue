@@ -55,6 +55,14 @@ const emit = defineEmits(['on_time', 'delayed'])
 
 const isDelayed = computed(() => props.connection.delayMinutes >= 6)
 
+const isActualTimeValid = computed(() => {
+  return props.connection.departureActual && props.connection.arrivalActual;
+})
+
+const isBrowse = computed(() => props.mode === 'browse')
+
+const isPlaced = computed(() => props.mode === 'placed')
+
 const isResolved = computed(() => props.mode === 'resolved')
 
 const hasWon = computed(() => props.winnings > 0)
@@ -102,7 +110,7 @@ const predictionLabel = computed(() => {
     <!-- Header row: line ID + optional tags ── -->
     <div class="flex items-center uppercase font-semibold text-fg-muted">
       <span class="flex-1 text-sm">{{ connection.line }}</span>
-      <span v-if="tagLabel && props.mode !== 'browse'" class="px-3 py-1 rounded-full text-xs border" :class="tagClass">{{ tagLabel }}</span>
+      <span v-if="!isBrowse" class="px-3 py-1 rounded-full text-xs border" :class="tagClass">{{ tagLabel }}</span>
     </div>
 
     <!-- Route row ── -->
@@ -112,6 +120,7 @@ const predictionLabel = computed(() => {
       <div class="flex-1 max-w-24 font-bold">
         <h1 class="tracking-wide mb-1">{{ connection.from }}</h1>
         <h2 class="text-xl font-mono tracking-tighter">{{ connection.departureScheduled }}</h2>
+        <h2 v-if="isActualTimeValid && !isBrowse" class="text-xl font-mono tracking-tighter -mt-2" :class="isDelayed ? 'text-error' : 'text-success'">{{ connection.departureActual }}</h2>
       </div>
 
       <!-- Arrow + meta -->
@@ -124,6 +133,7 @@ const predictionLabel = computed(() => {
       <div class="flex-1 max-w-24 font-bold text-right">
         <h1 class="tracking-wide mb-1">{{ connection.to }}</h1>
         <h2 class="text-xl font-mono tracking-tighter">{{ connection.arrivalScheduled }}</h2>
+        <h2 v-if="isActualTimeValid && !isBrowse" class="text-xl font-mono tracking-tighter -mt-2" :class="isDelayed ? 'text-error' : 'text-success'">{{ connection.arrivalActual }}</h2>
       </div>
 
     </div>
@@ -132,7 +142,7 @@ const predictionLabel = computed(() => {
     <hr class="border-fg-muted" />
 
     <!-- Buttons ── -->
-    <span v-if="mode === 'browse'" class="flex gap-2 self-end">
+    <span v-if="isBrowse" class="flex gap-2 self-end">
       <button class="px-3 py-1 bg-success text-fg-primary rounded-lg font-bold" @click="emit('on_time', connection)">
         On Time
       </button>
@@ -142,7 +152,7 @@ const predictionLabel = computed(() => {
     </span>
 
     <!-- Placed bet summary -->
-    <div v-if="mode === 'placed' || isResolved && bet" class="flex gap-2 items-center">
+    <div v-if="!isBrowse && bet" class="flex gap-2 items-center">
       <!-- Profile picture -->
       <div class="bg-surface-raised border border-border size-12 shrink-0 rounded-full flex items-center justify-center">
         <span class="text-4xl font-extrabold text-fg-muted">P</span>
