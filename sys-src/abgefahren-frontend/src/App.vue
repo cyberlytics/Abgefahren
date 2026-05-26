@@ -8,10 +8,9 @@ import BottomNavBar from "@/components/BottomNavBar.vue";
   <HeaderBar :winnings="10"
              :remaining="40"
              :logged_in="true" />
-  <main class="top-12 relative">
-    <BetCardDemo/>
+  <main class="top-15 relative flex flex-col justify-center mb-24 sm:mb-28">
+    <RouterView />
   </main>
-  <div aria-hidden="true" class="h-21 sm:h-25"></div>
   <BottomNavBar />
 </template>
 

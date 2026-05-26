@@ -38,16 +38,6 @@ const resolvedConnection = {
   stops: 5,
   delayMinutes: 1,
 }
-
-// ── Handlers ───────────────────────────────────────────────
-
-function onPlaceBet(connection) {
-  alert(`Opening bet dialog for ${connection.line}`)
-}
-
-function onDoubt(payload) {
-  alert(`Doubting ${payload.counter.playerName}'s bet on ${payload.connection.line}`)
-}
 </script>
 
 <template>
@@ -61,13 +51,11 @@ function onDoubt(payload) {
     <BetCard
       mode="browse"
       :connection="onTimeConnection"
-      @place-bet="onPlaceBet"
     />
 
     <BetCard
       mode="browse"
       :connection="delayedConnection"
-      @place-bet="onPlaceBet"
     />
 
     <div style="border-top: 1px solid #2E3830; margin: 1.5rem 0;" />

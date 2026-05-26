@@ -35,7 +35,7 @@ const props = defineProps({
   mode: {
     type: String,
     default: 'browse',
-    validator: v => ['browse', 'placed', 'counter', 'won'].includes(v),
+    validator: v => ['browse', 'placed', 'resolved'].includes(v),
   },
   connection: {
     type: Object,
