@@ -14,11 +14,11 @@ const routes = [
 ]
 
 const positionClass = computed(() => ({
-  "col-1 left-1/10": route.path === routes[0],
-  "col-2 left-1/8":  route.path === routes[1],
-  "col-3 left-1/6":  route.path === routes[2],
-  "col-4 left-1/4":  route.path === routes[3],
-  "col-5 left-1/2":  route.path === routes[4],
+  "left-1/10": route.path === routes[0],
+  "left-3/10":  route.path === routes[1],
+  "left-1/2":  route.path === routes[2],
+  "left-7/10":  route.path === routes[3],
+  "left-9/10":  route.path === routes[4],
   "hidden":          !routes.includes(route.path),
 }))
 </script>
@@ -26,7 +26,7 @@ const positionClass = computed(() => ({
 <template>
 <nav class="shadow-2xl rounded-full">
   <div class="fixed top-0 left-0 grid grid-cols-5 w-full">
-    <div class="w-10 h-1 bg-white absolute top-0 -translate-x-1/2 rounded-b-full" :class="positionClass"/>
+    <div class="w-10 h-1 bg-white absolute top-0 -translate-x-1/2 rounded-b-full transition-all duration-300 ease-out" :class="positionClass"/>
   </div>
   <div class="grid grid-cols-5 items-stretch h-full">
     <RouterLink class="button left" to="/bets">
