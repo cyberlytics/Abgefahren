@@ -1,17 +1,11 @@
 <script setup>
-import BetCardDemo from "@/views/BetCardDemo.vue";
-import HeaderBar from "@/components/HeaderBar.vue";
-import BottomNavBar from "@/components/BottomNavBar.vue";
+import { RouterView } from "vue-router";
 </script>
 
 <template>
-  <HeaderBar :winnings="10"
-             :remaining="40"
-             :logged_in="true" />
-  <main class="top-15 relative flex flex-col justify-center mb-24 sm:mb-28">
-    <RouterView />
-  </main>
-  <BottomNavBar />
+  <RouterView name="header" class="fixed w-full top-0 h-15"/>
+  <RouterView class="mt-19 mb-19 sm:mb-23 mx-4"/>
+  <RouterView name="footer" class="fixed mb-0 sm:mb-4 w-full -translate-x-1/2 left-1/2 bg-vgn max-w-lg bottom-0 h-15" />
 </template>
 
 <style scoped>

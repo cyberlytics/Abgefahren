@@ -105,7 +105,7 @@ const predictionLabel = computed(() => {
 </script>
 
 <template>
-  <article class="my-4 border rounded-xl p-3 max-w-100 flex flex-col gap-2 transition" :class="cardClass" role="region" :aria-label="`${connection.line} — ${connection.from} to ${connection.to}`">
+  <article class="my-4 first:mt-0 last:mb-0 border rounded-xl p-3 max-w-100 flex flex-col gap-2 transition" :class="cardClass" role="region" :aria-label="`${connection.line} — ${connection.from} to ${connection.to}`">
 
     <!-- Header row: line ID + optional tags ── -->
     <div class="flex items-center uppercase font-semibold text-fg-muted">

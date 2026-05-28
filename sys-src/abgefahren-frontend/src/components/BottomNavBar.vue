@@ -1,6 +1,7 @@
 <script setup>
 import {computed} from "vue";
 import {useRoute} from "vue-router";
+import {headerProps} from "@/main.js"; // for fun, remove later
 
 const route = useRoute();
 
@@ -23,7 +24,7 @@ const positionClass = computed(() => ({
 </script>
 
 <template>
-<nav class="fixed mb-0 sm:mb-4 w-full -translate-x-1/2 left-1/2 bg-vgn max-w-lg bottom-0 h-15 shadow-2xl rounded-full">
+<nav class="shadow-2xl rounded-full">
   <div class="fixed top-0 left-0 grid grid-cols-5 w-full">
     <div class="w-10 h-1 bg-white absolute top-0 -translate-x-1/2 rounded-b-full" :class="positionClass"/>
   </div>
@@ -34,7 +35,7 @@ const positionClass = computed(() => ({
     <RouterLink class="button" to="/new-counter-bet">
       <img alt="counter-bets" src="@/assets/lightning-svgrepo-com.svg" class="size-9">
     </RouterLink>
-    <RouterLink class="button new" to="/new-bet">
+    <RouterLink class="button new" to="/new-bet" @click="headerProps.winnings++">
       <img alt="new-bet" src="@/assets/plus-svgrepo-com.svg" class="size-12">
     </RouterLink>
     <RouterLink class="button" to="/leaderboard">

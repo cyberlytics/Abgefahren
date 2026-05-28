@@ -1,11 +1,20 @@
-import { createApp } from 'vue'
+import {createApp, reactive, ref} from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+
 import App from './App.vue'
 import BetCardDemo from "@/views/BetCardDemo.vue";
 import NewCounterBet from "@/views/NewCounterBet.vue";
 import NewBet from "@/views/NewBet.vue";
 import Leaderboard from "@/views/Leaderboard.vue";
 import Profile from "@/views/Profile.vue";
+import HeaderBar from "@/components/HeaderBar.vue";
+import BottomNavBar from "@/components/BottomNavBar.vue";
+import Login from "@/views/Login.vue";
+
+export const headerProps = reactive({
+    remaining: 40,
+    winnings:  10,
+})
 
 const router = createRouter({
     history: createWebHistory(),
@@ -18,27 +27,67 @@ const router = createRouter({
         {
             path: '/bets',
             name: 'Bets',
-            component: BetCardDemo, // Enough for now
+            components: {
+                header: HeaderBar,
+                default: BetCardDemo,
+                footer: BottomNavBar,
+            },
+            props: {
+                header: headerProps,
+            }
         },
         {
             path: '/new-counter-bet',
             name: 'New Counter Bet',
-            component: NewCounterBet,
+            components: {
+                header: HeaderBar,
+                default: NewCounterBet,
+                footer: BottomNavBar,
+            },
+            props: {
+                header: headerProps,
+            }
         },
         {
             path: '/new-bet',
             name: 'New Bet',
-            component: NewBet,
+            components: {
+                header: HeaderBar,
+                default: NewBet,
+                footer: BottomNavBar,
+            },
+            props: {
+                header: headerProps,
+            }
         },
         {
             path: '/leaderboard',
             name: 'Leaderboard',
-            component: Leaderboard,
+            components: {
+                header: HeaderBar,
+                default: Leaderboard,
+                footer: BottomNavBar,
+            },
+            props: {
+                header: headerProps,
+            }
         },
         {
             path: '/profile',
             name: 'Profile',
-            component: Profile,
+            components: {
+                header: HeaderBar,
+                default: Profile,
+                footer: BottomNavBar,
+            },
+            props: {
+                header: headerProps,
+            }
+        },
+        {
+            path: '/login',
+            name: 'Login',
+            component: Login,
         }
     ]
 })
