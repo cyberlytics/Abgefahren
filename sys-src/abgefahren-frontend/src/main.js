@@ -14,7 +14,12 @@ import Login from "@/views/Login.vue";
 export const headerProps = reactive({
     remaining: 40,
     winnings:  10,
+    logged_in: true,
 })
+
+export const onLogout = () => {
+    headerProps.logged_in = false;
+} // not really a good idea, but works for now
 
 const router = createRouter({
     history: createWebHistory(),

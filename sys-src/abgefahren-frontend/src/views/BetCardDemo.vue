@@ -41,7 +41,6 @@ const resolvedConnection = {
 </script>
 
 <template>
-  <div class="mt-4">
 
     <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
                 color: #6A6A5E; margin-bottom: 1rem;">
@@ -81,7 +80,7 @@ const resolvedConnection = {
 
     <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
                 color: #6A6A5E; margin-bottom: 1rem;">
-      Bets — resolved
+      Bets - resolved
     </h2>
 
     <BetCard
@@ -98,5 +97,4 @@ const resolvedConnection = {
         :winnings="0"
     />
 
-  </div>
 </template>

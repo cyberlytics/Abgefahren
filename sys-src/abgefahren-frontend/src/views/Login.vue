@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <p>Login</p>
+  <p>Login.</p>
 </template>
 
 <style scoped>
