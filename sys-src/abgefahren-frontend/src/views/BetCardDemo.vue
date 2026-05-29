@@ -42,8 +42,7 @@ const resolvedConnection = {
 
 <template>
 
-    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-                color: #6A6A5E; margin-bottom: 1rem;">
+    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;margin-bottom: 1rem;" class="text-fg-muted" >
       Browse - connection picker
     </h2>
 
@@ -59,8 +58,7 @@ const resolvedConnection = {
 
     <div style="border-top: 1px solid #2E3830; margin: 1.5rem 0;" />
 
-    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-                color: #6A6A5E; margin-bottom: 1rem;">
+    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;margin-bottom: 1rem;" class="text-fg-muted">
       Bets - placed bet
     </h2>
 
@@ -78,8 +76,7 @@ const resolvedConnection = {
 
     <div style="border-top: 1px solid #2E3830; margin: 1.5rem 0;" />
 
-    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em;
-                color: #6A6A5E; margin-bottom: 1rem;">
+    <h2 style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;" class="text-fg-muted">
       Bets - resolved
     </h2>
 
