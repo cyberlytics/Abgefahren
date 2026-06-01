@@ -8,68 +8,47 @@
     <div class="w-20"></div>
   </div>
 
+  <h2 class="my-4 stat-section pl-4 py-2 font-bold">General</h2>
 
-  <div class="pt-4">
-    <div class="stat-subtitle pl-4 pt-2 pb-2 font-bold">General</div>
-    <div>
-      <div class="stat-row">
-        <span>Bets Won</span>
-        <span class="stat-num">{{ profile.betsWon }}</span>
-      </div>
-      <div class="stat-row">
-        <span>Wager placed</span>
-        <span class="stat-num">{{ profile.wagerPlaced }}coins</span>
-      </div>
-      <div class="stat-row">
-        <span>Coins won</span>
-        <span class="stat-num">{{ profile.coinsWon }}coins</span>
-      </div>
-      <div class="stat-row">
-        <span>Winrate</span>
-        <span class="stat-num">{{ profile.winrate }}%</span>
-      </div>
-      <div class="stat-row">
-        <span>Profit</span>
-        <span class="stat-num" :class="profile.profit >= 0 ? 'positive' : 'negative'">
-            {{ profile.profit >= 0 ? '+' : '' }}{{ profile.profit }}coins
-          </span>
-      </div>
-    </div>
-    <div class="stat-subtitle pl-4 pt-2 pb-2 font-bold">Counterbets</div>
+  <table class="min-w-full">
+    <tbody>
+    <tr v-for="item in general_items" :key="item.label">
+      <th
+          scope="row"
+          class="w-1/3 stat-row text-left"
+      >
+        {{ item.label }}
+      </th>
+      <td class="stat-row text-right font-semibold">
+        {{ item.value }}
+      </td>
+    </tr>
+    </tbody>
+  </table>
 
-    <div class="stats-grid">
-      <div class="stat-row">
-        <span>Counterbets placed</span>
-        <span class="stat-num">{{ profile.counterbetsPlaced }}</span>
-      </div>
-      <div class="stat-row">
-        <span>Counterbets against you</span>
-        <span class="stat-num">{{ profile.counterbetsAgainst }}</span>
-      </div>
-      <div class="stat-row">
-        <span>Total</span>
-        <span class="stat-num">{{ profile.counterbetsPlaced + profile.counterbetsAgainst }}</span>
-      </div>
-      <div class="stat-row">
-        <span>Won (rate additionally)</span>
-        <span class="stat-num">{{ profile.wonRateAdditional }}</span>
-      </div>
-      <div class="stat-row" style="color: var(--color-success-fg)">
-        <span>Worst Nemesis</span>
-        <span class="stat-num">{{ profile.worstNemesis }}</span>
-      </div>
-      <div class="stat-row" style="color: var(--color-error-fg)">
-        <span>Worst Victim</span>
-        <span class="stat-num">{{ profile.worstVictim }}</span>
-      </div>
-    </div>
 
-  </div>
+  <h2 class="my-4 stat-section pl-4 py-2 font-bold">Counterbets</h2>
+
+  <table class="min-w-full">
+    <tbody>
+    <tr v-for="item in counterbet_items" :key="item.label">
+      <th
+          scope="row"
+          class="stat-row text-left"
+      >
+        {{ item.label }}
+      </th>
+      <td class="stat-row text-right font-semibold">
+        {{ item.value }}
+      </td>
+    </tr>
+    </tbody>
+  </table>
 </template>
 
 <style scoped>
 
-.stat-subtitle {
+.stat-section {
   font-size: 0.8rem;
   color: var(--text-muted);
   text-transform: uppercase;
@@ -80,40 +59,38 @@
 }
 
 .stat-row {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
   padding: 8px 14px;
   font-size: 0.75rem;
   color: var(--text-muted);
   border-bottom: 1px solid var(--color-border);
   transition: background 0.1s;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+  padding-left: 1rem;
+  padding-right: 0.5rem;
 }
 .stat-row:hover { background: rgba(255,255,255,0.02); }
-
-.stat-row:last-child { border-bottom: none; }
-
-.stat-num {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text);
-}
 </style>
 
 <script setup>
+const general_items = [
+  { label: 'Bets won', value: 100 },
+  { label: 'Wager placed', value: '500 coins' },
+  { label: 'Coins won', value: '512 coins' },
+  { label: 'Winrate', value: '60%' },
+  { label: 'Profit', value: '+12 coins' }
+]
+const counterbet_items = [
+  { label: 'Counterbets placed', value: 50 },
+  { label: 'Counterbets against', value: 10 },
+  { label: 'Total', value: 60 },
+  { label: 'Winrate', value: '45%' },
+  { label: 'Worst Nemesis', value: 'Rainer Ernst' },
+  { label: 'Worst Victim', value: 'Mykos Mausos'}
+]
 const profile = {
   name: 'Neil Amstrong',
   handle: '4821',
-  betsWon: 100,
-  wagerPlaced: 500,
-  coinsWon: 512,
-  winrate: 60,
-  profit: 12,
-  counterbetsPlaced: 50,
-  counterbetsAgainst: 10,
-  wonRateAdditional: 20,
-  worstNemesis: 'Rainer Ernst',
-  worstVictim: 'Mykos Mausos',
 }
 </script>
