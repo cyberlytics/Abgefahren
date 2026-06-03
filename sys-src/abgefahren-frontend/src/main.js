@@ -10,6 +10,7 @@ import Profile from "@/views/Profile.vue";
 import HeaderBar from "@/components/HeaderBar.vue";
 import BottomNavBar from "@/components/BottomNavBar.vue";
 import Login from "@/views/Login.vue";
+import HeaderBarLogin from "@/components/HeaderBarLogin.vue";
 
 export const headerProps = reactive({
     remaining: 40,
@@ -92,7 +93,11 @@ const router = createRouter({
         {
             path: '/login',
             name: 'Login',
-            component: Login,
+            components:
+                {
+                    header: HeaderBarLogin,
+                    default: Login,
+                },
         }
     ]
 })
