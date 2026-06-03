@@ -46,3 +46,9 @@
     --color-border:         #2E3830;
     --color-border-strong:  #3E4A40;
 }
+
+:root {
+    --main-margin-top: 4.75rem;
+    --main-margin-bottom: 4.75rem;
+    --main-margin-bottom-sm: 5.75rem;
+}
