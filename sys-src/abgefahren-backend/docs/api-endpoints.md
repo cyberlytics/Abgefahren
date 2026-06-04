@@ -1,30 +1,30 @@
-# API-Endpunkte
+# API Endpoints
 
-## Basis
+## Basics
 
-*   Base-URL: `/api/v1.0/`
+*   Base URL: `/api/v1.0/`
 *   Format: `application/json`
-*   Authentifizierung: API-Key im Header `X-API-KEY: <api_key>`
-*   Oeffentliche Endpunkte: `POST /auth/login`, `POST /users`
-*   Geschuetzte Endpunkte: alle uebrigen Endpunkte
+*   Authentication: API key in the header `X-API-KEY: <api_key>`
+*   Public endpoints: `POST /auth/login`, `POST /users`
+*   Protected endpoints: all remaining endpoints
 
 <details>
 <summary><strong>POST /auth/login</strong></summary>
 
-Loggt einen Benutzer ein und gibt einen API-Key zurueck.
+Logs in a user and returns an API key.
 
-Response-Codes:
+Response codes:
 
-*   `400 Bad Request`: Ungueltige Attribute oder Anfrageparameter
-*   `200 OK`: Login erfolgreich
-*   `401 Unauthorized`: Benutzername oder Passwort falsch
+*   `400 Bad Request`: Invalid attributes or request parameters
+*   `200 OK`: Login successful
+*   `401 Unauthorized`: Username or password is incorrect
 
 Request:
 
 ```json
 {
-  "username": "spieler1",
-  "password": "passwort123"
+  "username": "player1",
+  "password": "password123"
 }
 ```
 
@@ -41,33 +41,33 @@ Response:
 <details>
 <summary><strong>POST /auth/logout</strong></summary>
 
-Loggt den aktuellen Benutzer aus und invalidiert den API-Key.
+Logs out the current user and invalidates the API key.
 
-Response-Codes:
+Response codes:
 
-*   `400 Bad Request`: Ungueltige Attribute oder Anfrageparameter
-*   `200 OK`: Logout erfolgreich
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `400 Bad Request`: Invalid attributes or request parameters
+*   `200 OK`: Logout successful
+*   `401 Unauthorized`: API key is missing or invalid
 
 </details>
 
 <details>
 <summary><strong>POST /users</strong></summary>
 
-Legt einen neuen Spieler an.
+Creates a new player.
 
-Response-Codes:
+Response codes:
 
-*   `201 Created`: Benutzer erfolgreich angelegt
-*   `400 Bad Request`: Anfrage ungueltig
-*   `409 Conflict`: Benutzername existiert bereits
+*   `201 Created`: User created successfully
+*   `400 Bad Request`: Invalid request
+*   `409 Conflict`: Username already exists
 
 Request:
 
 ```json
 {
-  "username": "spieler1",
-  "password": "passwort123",
+  "username": "player1",
+  "password": "password123",
   "profile_picture_base64": "base64-image-data"
 }
 ```
@@ -76,7 +76,7 @@ Response:
 
 ```json
 {
-  "username": "spieler1",
+  "username": "player1",
   "available_coins": 50,
   "reward_coins": 0,
   "profile_picture_base64": "base64-image-data"
@@ -88,20 +88,20 @@ Response:
 <details>
 <summary><strong>GET /users</strong></summary>
 
-Liefert das Profil des aktuell authentifizierten Spielers.
+Returns the profile of the currently authenticated player.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Benutzerprofil erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: User profile loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
-available_coins enthaelt dabei die Coins, die direkt fuer Einsaetze genutzt werden koennen. reward_coins enthaelt die Coins aus Gewinnen.
+`available_coins` contains the coins that can be used directly for bets. `reward_coins` contains the coins won from rewards.
 
 ```json
 {
-  "username": "spieler1",
+  "username": "player1",
   "available_coins": 50,
   "reward_coins": 0,
   "bet_count": 1,
@@ -115,19 +115,19 @@ available_coins enthaelt dabei die Coins, die direkt fuer Einsaetze genutzt werd
 <details>
 <summary><strong>GET /users/{user_id}</strong></summary>
 
-Liefert die oeffentlichen Profildaten eines Benutzers anhand seiner ID.
+Returns the public profile data of a user by their ID.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Benutzerprofil erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Benutzer nicht gefunden
+*   `200 OK`: User profile loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: User not found
 
 Response:
 
 ```json
 {
-  "username": "spieler1",
+  "username": "player1",
   "profile_picture_base64": "base64-image-data",
   "reward_coins": 0
 }
@@ -138,12 +138,12 @@ Response:
 <details>
 <summary><strong>GET /connections</strong></summary>
 
-Liefert alle Verbindungen, unabhaengig davon, ob sie noch wettbar sind.
+Returns all connections, regardless of whether they are still available for betting.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Alle Verbindungen erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: All connections loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -151,7 +151,7 @@ Response:
 [
   {
     "connection_id": 5,
-    "origin_name": "Nuernberg Hbf",
+    "origin_name": "Nuremberg Central Station",
     "destination_name": "Erlangen",
     "departure_planned_at": "2026-04-28T14:30:00Z",
     "arrival_planned_at": "2026-04-28T14:55:00Z",
@@ -170,15 +170,14 @@ Response:
 <details>
 <summary><strong>GET /connections/betable</strong></summary>
 
-Liefert nur die Verbindungen, auf die noch keine Wette platziert wurde und die noch wettbar sind.
+Returns only the connections for which no bet has been placed yet and that are still available for betting.
 
-'departure_actual_at' und 'arrival_actual_at' sind immer null.
+`departure_actual_at` and `arrival_actual_at` are always `null`.
 
+Response codes:
 
-Response-Codes:
-
-*   `200 OK`: Betable Verbindungen erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Betable connections loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -186,7 +185,7 @@ Response:
 [
   {
     "connection_id": 5,
-    "origin_name": "Nuernberg Hbf",
+    "origin_name": "Nuremberg Central Station",
     "destination_name": "Erlangen",
     "departure_planned_at": "2026-04-28T14:30:00Z",
     "arrival_planned_at": "2026-04-28T14:55:00Z",
@@ -205,20 +204,20 @@ Response:
 <details>
 <summary><strong>GET /connections/{connection_id}</strong></summary>
 
-Liefert eine einzelne Verbindung anhand ihrer ID.
+Returns a single connection by its ID.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Verbindung erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Verbindung nicht gefunden
+*   `200 OK`: Connection loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: Connection not found
 
 Response:
 
 ```json
 {
   "connection_id": 5,
-  "origin_name": "Nuernberg Hbf",
+  "origin_name": "Nuremberg Central Station",
   "destination_name": "Erlangen",
   "departure_planned_at": "2026-04-28T14:30:00Z",
   "arrival_planned_at": "2026-04-28T14:55:00Z",
@@ -235,13 +234,13 @@ Response:
 <details>
 <summary><strong>GET /connections/{connection_id}/last-train-station</strong></summary>
 
-Liefert die letzte bekannte Haltestelle einer Verbindung inklusive geplanter und tatsaechlicher Ankunftszeiten.
+Returns the last known station of a connection, including planned and actual arrival times.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Haltestelleninformationen erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Verbindung oder Haltestelleninformationen nicht gefunden
+*   `200 OK`: Station information loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: Connection or station information not found
 
 Response:
 
@@ -249,7 +248,7 @@ Response:
 {
   "id": 1,
   "connection_id": 5,
-  "train_station_name": "Nuernberg Hbf",
+  "train_station_name": "Nuremberg Central Station",
   "arrival_planned_at": "2026-04-28T14:55:00Z",
   "arrival_actual_at": "2026-04-28T14:58:00Z"
 }
@@ -260,15 +259,15 @@ Response:
 <details>
 <summary><strong>POST /bets</strong></summary>
 
-Legt eine normale Wette auf eine offene Verbindung an. Eine eingereichte Wette kann danach nicht mehr abgebrochen werden.
+Creates a regular bet on an open connection. Once submitted, a bet can no longer be canceled.
 
-Response-Codes:
+Response codes:
 
-*   `201 Created`: Wette erfolgreich angelegt
-*   `400 Bad Request`: Ungueltige Wettparameter
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Verbindung nicht gefunden oder nicht mehr offen
-*   `409 Conflict`: Nicht genug Coins vorhanden oder fuer diese Verbindung existiert bereits eine Wette des Spielers
+*   `201 Created`: Bet created successfully
+*   `400 Bad Request`: Invalid bet parameters
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: Connection not found or no longer open
+*   `409 Conflict`: Not enough coins available or a bet from the player already exists for this connection
 
 Request:
 
@@ -297,13 +296,13 @@ Response:
 <details>
 <summary><strong>GET /bets/{base_bet_id}</strong></summary>
 
-Liefert eine einzelne Wette anhand ihrer ID.
+Returns a single bet by its ID.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Wette erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Wette nicht gefunden
+*   `200 OK`: Bet loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: Bet not found
 
 Response:
 
@@ -322,12 +321,12 @@ Response:
 <details>
 <summary><strong>GET /bets/open</strong></summary>
 
-Liefert alle offenen Wetten des aktuellen Spielers.
+Returns all open bets of the current player.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Offene Wetten erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Open bets loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -349,12 +348,12 @@ Response:
 <details>
 <summary><strong>GET /bets/completed</strong></summary>
 
-Liefert alle abgeschlossenen Wetten des aktuellen Spielers.
+Returns all completed bets of the current player.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Abgeschlossene Wetten erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Completed bets loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -374,19 +373,18 @@ Response:
 
 </details>
 
-
 <details>
 <summary><strong>POST /counter-bets</strong></summary>
 
-Legt eine Gegenwette auf eine bestehende offene Wette an. Die benoetigte `base_bet_id` wird ueber `GET /counter-bets/betable` ermittelt.
+Creates a counter bet on an existing open bet. The required `base_bet_id` can be determined via `GET /counter-bets/betable`.
 
-Response-Codes:
+Response codes:
 
-*   `201 Created`: Gegenwette erfolgreich angelegt
-*   `400 Bad Request`: Gegenwette aktuell nicht erlaubt
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
-*   `404 Not Found`: Basiswette nicht gefunden
-*   `409 Conflict`: Nicht genug Coins vorhanden oder Gegenwette existiert bereits bzw. kann nicht mehr abgegeben werden
+*   `201 Created`: Counter bet created successfully
+*   `400 Bad Request`: Counter bet is currently not allowed
+*   `401 Unauthorized`: API key is missing or invalid
+*   `404 Not Found`: Base bet not found
+*   `409 Conflict`: Not enough coins available, or the counter bet already exists or can no longer be placed
 
 Request:
 
@@ -410,16 +408,15 @@ Response:
 
 </details>
 
-
 <details>
 <summary><strong>GET /counter-bets/betable</strong></summary>
 
-Liefert alle Wetten anderer Spieler, auf die aktuell noch eine Gegenwette abgegeben werden kann.
+Returns all bets from other players for which a counter bet can still currently be placed.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Betable Basiswetten erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Betable base bets loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -440,12 +437,12 @@ Response:
 <details>
 <summary><strong>GET /counter-bets/open</strong></summary>
 
-Liefert alle offenen Gegenwetten des aktuellen Spielers, die noch nicht abgeschlossen wurden.
+Returns all open counter bets of the current player that have not yet been completed.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Offene Gegenwetten erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Open counter bets loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -466,12 +463,12 @@ Response:
 <details>
 <summary><strong>GET /counter-bets/completed</strong></summary>
 
-Liefert alle abgeschlossenen Gegenwetten des aktuellen Spielers, bei denen die Auswertung bereits abgeschlossen ist.
+Returns all completed counter bets of the current player for which evaluation has already been finished.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Abgeschlossene Gegenwetten erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Completed counter bets loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
@@ -493,12 +490,12 @@ Response:
 <details>
 <summary><strong>GET /leaderboard</strong></summary>
 
-Liefert das aktuelle Leaderboard.
+Returns the current leaderboard.
 
-Response-Codes:
+Response codes:
 
-*   `200 OK`: Leaderboard erfolgreich geladen
-*   `401 Unauthorized`: API-Key fehlt oder ist ungueltig
+*   `200 OK`: Leaderboard loaded successfully
+*   `401 Unauthorized`: API key is missing or invalid
 
 Response:
 
