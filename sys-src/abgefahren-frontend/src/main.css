@@ -45,4 +45,11 @@
     /* === Borders === */
     --color-border:         #2E3830;
     --color-border-strong:  #3E4A40;
+
+    --animate-slide-in: slide-in 0.4s ease-out 1;
+    @keyframes slide-in {
+        0% {
+            transform: translateY(100%);
+        }
+    }
 }
