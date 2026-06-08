@@ -14,7 +14,7 @@ import Bets from "@/views/Bets.vue";
 import {createPinia} from "pinia";
 import {createAuthStore} from "@/stores/auth.js";
 import {createConnectionStore} from "@/stores/connection.js";
-import {auth_api} from '@/api/auth_mock.js'
+import {auth_api} from '@/api/auth.js'
 import * as connection_mock from '@/api/connection_mock.js'
 import * as bet_mock from '@/api/bet_mock.js';
 import {user_api} from './api/user.js';

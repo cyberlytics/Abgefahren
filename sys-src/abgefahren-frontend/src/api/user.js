@@ -2,7 +2,11 @@ export function user_api(apiUrl) {
 
     async function getCurrent(api_key) {
         try {
-            const response = await fetch(apiUrl + "/users/index");
+            const response = await fetch(apiUrl + "/users/index",{
+                headers: {
+                    'x-API-key': api_key,
+                }
+            });
             if (!response.ok) {
                 console.error(`Response status: ${response.status}`);
             }
@@ -15,7 +19,12 @@ export function user_api(apiUrl) {
 
     async function getById(api_key, userId) {
         try {
-            const response = await fetch(apiUrl + "/users/" + userId);
+            const response = await fetch(apiUrl + "/users/" + userId,
+                {
+                    headers: {
+                        'x-API-key': api_key,
+                    }
+                });
             if (!response.ok) {
                 console.error(`Response status: ${response.status}`);
             }
