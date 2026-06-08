@@ -1,0 +1,19 @@
+[
+  {
+    "id": 1,
+    "connection_id": 8,
+    "bet_type": "LATE",
+    "stake_coins": 20,
+    "result": "WON",
+    "placed_at": "2026-04-27T11:45:00Z"
+  },
+  {
+      "id": 2,
+      "connection_id": 8,
+      "bet_type": "LATE",
+      "stake_coins": 20,
+      "result": "WON",
+      "placed_at": "2026-04-27T11:45:00Z"
+    },
+]
+

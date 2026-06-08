@@ -1,0 +1,17 @@
+[
+  {
+    "id": 3,
+    "connection_id": 1,
+    "bet_type": "ON_TIME",
+    "stake_coins": 10,
+    "placed_at": "2026-04-28T13:00:00Z"
+  },
+  {
+      "id": 4,
+      "connection_id": 2,
+      "bet_type": "ON_TIME",
+      "stake_coins": 10,
+      "placed_at": "2026-04-28T13:00:00Z"
+    }
+]
+

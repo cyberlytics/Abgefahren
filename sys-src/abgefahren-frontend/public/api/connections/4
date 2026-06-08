@@ -1,0 +1,13 @@
+{
+  "connection_id": 4,
+  "origin_name": "Nuremberg Central Station",
+  "destination_name": "Erlangen",
+  "departure_planned_at": "2026-04-28T14:30:00Z",
+  "arrival_planned_at": "2026-04-28T14:55:00Z",
+  "departure_actual_at": "2026-04-28T14:32:00Z",
+  "arrival_actual_at": "2026-04-28T14:58:00Z",
+  "line_name": "RE 20",
+  "status": "ARRIVED",
+  "updated_at": "2026-04-28T13:55:00Z"
+}
+
