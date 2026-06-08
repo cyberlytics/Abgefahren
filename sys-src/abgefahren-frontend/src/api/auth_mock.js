@@ -1,5 +1,14 @@
-export async function login(user, password) {
-    return "mock"
-}
+export function auth_api(apiUrl) {
 
-export async function logout(authToken) {}
+    async function login(user, password) {
+        return "api"
+    }
+
+    async function logout(authToken) {
+    }
+
+    return {
+        login,
+        logout
+    }
+}

@@ -81,7 +81,7 @@ const general_items = [
   { label: 'Wager placed', value: '500 coins' },
   { label: 'Coins won', value: '512 coins' },
   { label: 'Winrate', value: '60%' },
-  { label: 'Profit', value: '+12 coins' }
+  { label: 'Profit', value: '+5 coins' }
 ]
 const counterbet_items = [
   { label: 'Counterbets placed', value: 50 },

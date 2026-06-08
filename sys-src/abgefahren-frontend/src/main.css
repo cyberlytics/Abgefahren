@@ -54,9 +54,7 @@
             transform: translateY(100%);
         }
     }
-}
 
-:root {
     --main-margin-top: 3.75rem;
     --main-margin-bottom: 3.75rem;
     --main-margin-bottom-sm: 4.75rem;

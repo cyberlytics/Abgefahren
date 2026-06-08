@@ -14,19 +14,23 @@ import Bets from "@/views/Bets.vue";
 import {createPinia} from "pinia";
 import {createAuthStore} from "@/stores/auth.js";
 import {createConnectionStore} from "@/stores/connection.js";
-import * as auth_mock from '@/api/auth_mock.js'
+import {auth_api} from '@/api/auth_mock.js'
 import * as connection_mock from '@/api/connection_mock.js'
 import * as bet_mock from '@/api/bet_mock.js';
-import * as user_mock from '@/api/user_mock.js';
+import {user_api} from './api/user.js';
+import {leaderboard_api} from './api/leaderboard.js';
 import {createBetStore} from "@/stores/bet.js";
 import {createUserStore} from "@/stores/user.js";
+import {createLeaderBoardStore} from "@/stores/leaderboard.js";
+import {apiUrl} from "@/api/constants.js";
 
 const pinia = createPinia()
 
-export const useAuthStore = createAuthStore(auth_mock);
+export const useLeaderboardStore = createLeaderBoardStore(leaderboard_api(apiUrl), user_api(apiUrl));
+export const useAuthStore = createAuthStore(auth_api(apiUrl));
 export const useConnectionStore = createConnectionStore(connection_mock);
 export const useBetStore = createBetStore(bet_mock, connection_mock);
-export const useUserStore = createUserStore(user_mock);
+export const useUserStore = createUserStore(user_api(apiUrl));
 
 const router = createRouter({
     history: createWebHistory(),
@@ -75,7 +79,7 @@ const router = createRouter({
                 default: Leaderboard,
                 footer: BottomNavBar,
             },
-            meta: { authRequired: false },
+            meta: { authRequired: true },
         },
         {
             path: '/profile',
