@@ -1,6 +1,6 @@
 {
   "connection_id": 2,
-  "origin_name": "Nuremberg Central Station",
+  "origin_name": "Nürnberg HBF",
   "destination_name": "Erlangen",
   "departure_planned_at": "2026-04-28T14:30:00Z",
   "arrival_planned_at": "2026-04-28T14:55:00Z",

@@ -15,8 +15,8 @@ import {createPinia} from "pinia";
 import {createAuthStore} from "@/stores/auth.js";
 import {createConnectionStore} from "@/stores/connection.js";
 import {auth_api} from '@/api/auth.js'
-import * as connection_mock from '@/api/connection_mock.js'
-import * as bet_mock from '@/api/bet_mock.js';
+import {connection_api} from '@/api/connection.js'
+import {bet_api} from '@/api/bet.js';
 import {user_api} from './api/user.js';
 import {leaderboard_api} from './api/leaderboard.js';
 import {createBetStore} from "@/stores/bet.js";
@@ -28,8 +28,8 @@ const pinia = createPinia()
 
 export const useLeaderboardStore = createLeaderBoardStore(leaderboard_api(apiUrl), user_api(apiUrl));
 export const useAuthStore = createAuthStore(auth_api(apiUrl));
-export const useConnectionStore = createConnectionStore(connection_mock);
-export const useBetStore = createBetStore(bet_mock, connection_mock);
+export const useConnectionStore = createConnectionStore(connection_api(apiUrl));
+export const useBetStore = createBetStore(bet_api(apiUrl), connection_api(apiUrl));
 export const useUserStore = createUserStore(user_api(apiUrl));
 
 const router = createRouter({

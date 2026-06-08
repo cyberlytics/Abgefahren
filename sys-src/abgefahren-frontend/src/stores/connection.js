@@ -1,6 +1,7 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 import {useAuthStore} from "@/main.js";
+import {convertConnections} from "@/utils.js";
 
 export const createConnectionStore = (api) => defineStore('connection', () => {
     const authStore = useAuthStore()
@@ -13,7 +14,13 @@ export const createConnectionStore = (api) => defineStore('connection', () => {
 
     async function fetchBettableConnections() {
         try {
-            bettableConnections.value = await api.getBettableConnections(authStore.authToken);
+            bettableConnections.value =  [];
+            let bcs = await api.getBettableConnections(authStore.authToken);
+
+            for (const bc of bcs) {
+                bettableConnections.value.push(convertConnections(bc));
+            }
+
         } catch (error) {
             console.error(error);
             return false;
