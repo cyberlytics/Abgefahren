@@ -7,6 +7,24 @@ const items = [
   { rank: 2, name: "Karel z Luxembursky", won_bets: 100, won_coins: 500, },
   { rank: 3, name: "Mykos Mausos", won_bets: 100, won_coins: 500, },
   { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
+  { rank: 4, name: "Kaiser Franz Josef der zweite von Habsburg", won_bets: 100, won_coins: 500, },
   { rank: 5, name: "Valentino Rossi", won_bets: 100, won_coins: 500, },
   { rank: 6, name: "Horatio Nelson", won_bets: 100, won_coins: 500,},
   { rank: 7, name: "Queen Elizabeth II", won_bets: 100, won_coins: 500, },
@@ -23,11 +41,11 @@ const player_name = "Valentino Rossi"
 
 <template>
 
-  <h2 class="text-fg-primary mb-4 uppercase text-sm tracking-widest" >
-    Daily Leaderboard
-  </h2>
-  <div v-for="(item, index) in items" :key="index">
-    <LeaderboardItem
+
+  <h1 class="text-xl font-bold text-fg-secondary uppercase">Daily Leaderboard</h1>
+
+  <div>
+    <LeaderboardItem v-for="(item, index) in items" :key="index"
         :rank="item.rank"
         :name="item.name"
         :won_bets="item.won_bets"

@@ -18,7 +18,7 @@ const border_win = computed(() => {
 })
 
 const bg_player = computed(() => {
-  if (props.player_name === props.name) return 'bg-(--color-background)'
+  if (props.player_name === props.name) return 'bg-(--color-background) border-fg-primary sticky bottom-[calc(var(--main-margin-bottom)+1rem)] sm:bottom-[calc(var(--main-margin-bottom-sm)+1rem)]'
   else return 'bg-surface'
 })
 
@@ -41,8 +41,7 @@ const border_r_win = computed(() => {
 
 <style scoped>
 div {
-  font-size: 0.75rem;
-  color: var(--text-muted);
+  font-size: var(--text-sm);
 }
 
 </style>
