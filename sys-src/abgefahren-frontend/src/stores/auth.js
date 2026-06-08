@@ -1,8 +1,7 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
-import * as api_mock from "@/api/auth_mock.js";
 
-const createAuthStore = (auth) => defineStore('auth', () => {
+export const createAuthStore = (auth) => defineStore('auth', () => {
     const authToken = ref(localStorage.getItem('auth_token'));
     const isLoggedIn = computed(() => authToken.value !== null)
 
@@ -31,5 +30,3 @@ const createAuthStore = (auth) => defineStore('auth', () => {
 
     return {authToken, isLoggedIn, login, logout}
 });
-
-export const useAuthStore = createAuthStore(api_mock);

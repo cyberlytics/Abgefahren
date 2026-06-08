@@ -1,7 +1,7 @@
 <script setup>
 
 import {reactive} from "vue";
-import {useAuthStore} from "@/stores/auth.js";
+import {useAuthStore} from "@/main.js";
 import {useRouter} from "vue-router";
 
 const authStore = useAuthStore();

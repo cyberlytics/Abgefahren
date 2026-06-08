@@ -73,6 +73,9 @@
 </style>
 
 <script setup>
+import {useUserStore} from "@/main.js";
+import {computed, onMounted} from "vue";
+
 const general_items = [
   { label: 'Bets won', value: 100 },
   { label: 'Wager placed', value: '500 coins' },
@@ -85,11 +88,18 @@ const counterbet_items = [
   { label: 'Counterbets against', value: 10 },
   { label: 'Total', value: 60 },
   { label: 'Winrate', value: '45%' },
-  { label: 'Worst Nemesis', value: 'Rainer Ernst' },
-  { label: 'Worst Victim', value: 'Mykos Mausos'}
+  { label: 'Worst Nemesis', value: 'rainer.ernst' },
+  { label: 'Worst Victim', value: 'mykos.mausos'}
 ]
-const profile = {
-  name: 'Neil Amstrong',
-  handle: '4821',
-}
+
+const userStore = useUserStore()
+
+const profile = computed(() => ({
+  name: userStore.current.username,
+  handle: 4821,
+}), )
+
+onMounted(async () => {
+  await userStore.fetchCurrent();
+})
 </script>

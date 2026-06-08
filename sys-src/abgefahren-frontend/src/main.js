@@ -1,8 +1,7 @@
-import {createApp, reactive} from 'vue'
+import {createApp} from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import App from './App.vue'
-import BetCardDemo from "@/views/BetCardDemo.vue";
 import NewCounterBet from "@/views/NewCounterBet.vue";
 import NewBet from "@/views/NewBet.vue";
 import Leaderboard from "@/views/Leaderboard.vue";
@@ -13,9 +12,21 @@ import Login from "@/views/Login.vue";
 import HeaderBarLogin from "@/components/HeaderBarLogin.vue";
 import Bets from "@/views/Bets.vue";
 import {createPinia} from "pinia";
-import {useAuthStore} from "@/stores/auth.js";
+import {createAuthStore} from "@/stores/auth.js";
+import {createConnectionStore} from "@/stores/connection.js";
+import * as auth_mock from '@/api/auth_mock.js'
+import * as connection_mock from '@/api/connection_mock.js'
+import * as bet_mock from '@/api/bet_mock.js';
+import * as user_mock from '@/api/user_mock.js';
+import {createBetStore} from "@/stores/bet.js";
+import {createUserStore} from "@/stores/user.js";
 
 const pinia = createPinia()
+
+export const useAuthStore = createAuthStore(auth_mock);
+export const useConnectionStore = createConnectionStore(connection_mock);
+export const useBetStore = createBetStore(bet_mock, connection_mock);
+export const useUserStore = createUserStore(user_mock);
 
 const router = createRouter({
     history: createWebHistory(),
@@ -26,17 +37,6 @@ const router = createRouter({
             redirect: '/leaderboard',
             meta: { authRequired: false },
         },
-        {
-            path: '/demo',
-            name: 'BetsDemo',
-            components: {
-                header: HeaderBar,
-                default: BetCardDemo,
-                footer: BottomNavBar,
-            },
-            meta: { authRequired: false },
-        },
-
         {
             path: '/bets',
             name: 'Bets',
