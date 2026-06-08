@@ -21,6 +21,8 @@
     --color-gold-bg:        #2E2500;
     --color-gold:           #E8C547;
     --color-gold-dim:       #B8982E;
+    --color-silver: #D7D7D7;
+    --color-bronze: #6A3805;
 
     /* === Semantic: success / on-time === */
     --color-success:        #00A06B;
@@ -52,4 +54,10 @@
             transform: translateY(100%);
         }
     }
+}
+
+:root {
+    --main-margin-top: 4.75rem;
+    --main-margin-bottom: 4.75rem;
+    --main-margin-bottom-sm: 5.75rem;
 }
