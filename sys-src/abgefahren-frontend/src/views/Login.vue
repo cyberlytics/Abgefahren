@@ -1,12 +1,46 @@
 <script setup>
+
+import {reactive} from "vue";
+import {useAuthStore} from "@/main.js";
+import {useRouter} from "vue-router";
+
+const authStore = useAuthStore();
+const router = useRouter();
+
+const model = reactive({
+  username: "",
+  password: "",
+})
+
+async function onLogin(event) {
+  event.preventDefault();
+  console.debug(`logging in with username=${model.username}, password=${model.password}`);
+
+  await authStore.login(model.username, model.password)
+
+  if (authStore.isLoggedIn) {
+    console.debug("login successful");
+    await router.push("/new-bet");
+  } else {
+    console.debug("login failed");
+  }
+}
+
 </script>
 
 <template>
-  <div class="flex flex-col justify-center h-[calc(100vh-152px)] sm:h-[calc(100vh-168px)]">
-  <input class="border rounded-xl p-3 mt-10 mb-4 block"
-         placeholder="Username"
-         autocomplete="on"/>
-  <button class="items-center border rounded-xl p-3 bg-surface border-border hover:border-border-strong w-full">Login</button>
+  <div class="flex flex-col justify-center flex-1">
+    <form method="dialog" class="flex flex-col gap-4" @submit="onLogin" @submit.prevent>
+      <input class="border rounded-xl p-3 border-border"
+            placeholder="Username"
+            autocomplete="on"
+            v-model="model.username"/>
+      <input class="border rounded-xl p-3 border-border"
+             placeholder="Password"
+             type="password"
+             v-model="model.password"/>
+      <button class="border rounded-xl py-3 px-10 bg-surface border-border hover:border-border-strong min-w-1/2 self-center font-bold" type="submit">Login</button>
+    </form>
   </div>
 </template>
 

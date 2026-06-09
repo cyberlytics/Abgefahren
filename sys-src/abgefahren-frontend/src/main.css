@@ -21,6 +21,8 @@
     --color-gold-bg:        #2E2500;
     --color-gold:           #E8C547;
     --color-gold-dim:       #B8982E;
+    --color-silver: #D7D7D7;
+    --color-bronze: #6A3805;
 
     /* === Semantic: success / on-time === */
     --color-success:        #00A06B;
@@ -45,4 +47,15 @@
     /* === Borders === */
     --color-border:         #2E3830;
     --color-border-strong:  #3E4A40;
+
+    --animate-slide-in: slide-in 0.2s ease-out 1;
+    @keyframes slide-in {
+        0% {
+            transform: translateY(100%);
+        }
+    }
+
+    --main-margin-top: 3.75rem;
+    --main-margin-bottom: 3.75rem;
+    --main-margin-bottom-sm: 4.75rem;
 }

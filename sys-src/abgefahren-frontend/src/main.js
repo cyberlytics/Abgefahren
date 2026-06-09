@@ -1,8 +1,7 @@
-import {createApp, reactive} from 'vue'
+import {createApp} from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 import App from './App.vue'
-import BetCardDemo from "@/views/BetCardDemo.vue";
 import NewCounterBet from "@/views/NewCounterBet.vue";
 import NewBet from "@/views/NewBet.vue";
 import Leaderboard from "@/views/Leaderboard.vue";
@@ -11,16 +10,27 @@ import HeaderBar from "@/components/HeaderBar.vue";
 import BottomNavBar from "@/components/BottomNavBar.vue";
 import Login from "@/views/Login.vue";
 import HeaderBarLogin from "@/components/HeaderBarLogin.vue";
+import Bets from "@/views/Bets.vue";
+import {createPinia} from "pinia";
+import {createAuthStore} from "@/stores/auth.js";
+import {createConnectionStore} from "@/stores/connection.js";
+import {auth_api} from '@/api/auth.js'
+import {connection_api} from '@/api/connection.js'
+import {bet_api} from '@/api/bet.js';
+import {user_api} from './api/user.js';
+import {leaderboard_api} from './api/leaderboard.js';
+import {createBetStore} from "@/stores/bet.js";
+import {createUserStore} from "@/stores/user.js";
+import {createLeaderBoardStore} from "@/stores/leaderboard.js";
+import {apiUrl} from "@/api/constants.js";
 
-export const headerProps = reactive({
-    remaining: 40,
-    winnings:  10,
-    logged_in: true,
-})
+const pinia = createPinia()
 
-export const onLogout = () => {
-    headerProps.logged_in = false;
-} // not really a good idea, but works for now
+export const useLeaderboardStore = createLeaderBoardStore(leaderboard_api(apiUrl), user_api(apiUrl));
+export const useAuthStore = createAuthStore(auth_api(apiUrl));
+export const useConnectionStore = createConnectionStore(connection_api(apiUrl));
+export const useBetStore = createBetStore(bet_api(apiUrl), connection_api(apiUrl));
+export const useUserStore = createUserStore(user_api(apiUrl));
 
 const router = createRouter({
     history: createWebHistory(),
@@ -29,18 +39,17 @@ const router = createRouter({
             path: '/',
             name: 'Default',
             redirect: '/leaderboard',
+            meta: { authRequired: false },
         },
         {
             path: '/bets',
             name: 'Bets',
             components: {
                 header: HeaderBar,
-                default: BetCardDemo,
+                default: Bets,
                 footer: BottomNavBar,
             },
-            props: {
-                header: headerProps,
-            }
+            meta: { authRequired: true },
         },
         {
             path: '/new-counter-bet',
@@ -50,9 +59,7 @@ const router = createRouter({
                 default: NewCounterBet,
                 footer: BottomNavBar,
             },
-            props: {
-                header: headerProps,
-            }
+            meta: { authRequired: true },
         },
         {
             path: '/new-bet',
@@ -62,9 +69,7 @@ const router = createRouter({
                 default: NewBet,
                 footer: BottomNavBar,
             },
-            props: {
-                header: headerProps,
-            }
+            meta: { authRequired: true },
         },
         {
             path: '/leaderboard',
@@ -74,9 +79,7 @@ const router = createRouter({
                 default: Leaderboard,
                 footer: BottomNavBar,
             },
-            props: {
-                header: headerProps,
-            }
+            meta: { authRequired: true },
         },
         {
             path: '/profile',
@@ -86,20 +89,30 @@ const router = createRouter({
                 default: Profile,
                 footer: BottomNavBar,
             },
-            props: {
-                header: headerProps,
-            }
+            meta: { authRequired: true },
         },
         {
             path: '/login',
             name: 'Login',
-            components:
-                {
-                    header: HeaderBarLogin,
-                    default: Login,
-                },
+            components: {
+                header: HeaderBarLogin,
+                default: Login,
+            },
+            meta: { authRequired: false },
         }
     ]
 })
 
-createApp(App).use(router).mount('#app')
+router.beforeEach( (to) => {
+    const authStore = useAuthStore();
+
+    if (to.meta.authRequired === true && !authStore.isLoggedIn) {
+        console.debug("Redirecting to login page due to missing credentials.");
+        return '/login';
+    }
+})
+
+createApp(App)
+    .use(router)
+    .use(pinia)
+    .mount('#app')

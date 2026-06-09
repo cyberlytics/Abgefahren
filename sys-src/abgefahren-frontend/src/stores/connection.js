@@ -1,0 +1,40 @@
+import {defineStore} from "pinia";
+import {computed, ref} from "vue";
+import {useAuthStore} from "@/main.js";
+import {convertConnections} from "@/utils.js";
+
+export const createConnectionStore = (api) => defineStore('connection', () => {
+    const authStore = useAuthStore()
+
+    console.log(api)
+
+    const bettableConnections = ref([]);
+
+    const noConnections = computed(() => bettableConnections.value.length <= 0);
+
+    async function fetchBettableConnections() {
+        try {
+            bettableConnections.value =  [];
+            let bcs = await api.getBettableConnections(authStore.authToken);
+
+            for (const bc of bcs) {
+                bettableConnections.value.push(convertConnections(bc));
+            }
+
+        } catch (error) {
+            console.error(error);
+            return false;
+        }
+        return true;
+    }
+
+    function dropConnection(connection) {
+        bettableConnections.value = bettableConnections.value.filter(c => c.id !== connection.id);
+    }
+
+    return {
+        bettableConnections,
+        noConnections,
+        fetchBettableConnections,
+        dropConnection};
+})
