@@ -8,6 +8,8 @@ from sqlmodel import Session, select
 from api.schemas.auth import LoginRequest, LoginResponse
 from db.base import get_session
 from db.models.users import User
+from db.crud.auth import set_api_key, get_user_by_api_key
+from db.crud.users import read_user_by_uname
 
 
 router = APIRouter(prefix="/auth", tags=["auth"])   #Complete URL: /api/v1.0/auth/login
@@ -21,19 +23,14 @@ def login(
 ):
     password_hash = hashlib.sha256(data.password.encode()).hexdigest()
 
-    user = session.exec(select(User).where
-                        (User.username == data.username,
-                        User.password_hash == password_hash)
-                        ).first()
-    if not user:
+    user = read_user_by_uname(session, data.username)
+    if not user or user.password_hash != password_hash:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid attributes or request parameters")
     
     api_key = secrets.token_hex(32) # Generate a random API key
-    session.add(user)   # Add the user to the session to track changes
-    session.commit()    # Commit the update to the database
-    session.refresh(user)   # Refresh the user instance to get the updated API key from the database
-
-    return LoginResponse(api_key=user.api_key)
+    set_api_key(session, user, api_key)
+    
+    return LoginResponse(api_key=api_key)
 
 
 
@@ -50,11 +47,9 @@ def logout(
             detail="API key is missing or invalid"
         )
 
-    user = session.exec(select(User).where(User.api_key == x_api_key)).first()
+    user = get_user_by_api_key(session, x_api_key)
 
     if not user:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="API key is missing or invalid")
     
-    user.api_key = None
-    session.add(user)
-    session.commit()
+    set_api_key(session, user, None)
