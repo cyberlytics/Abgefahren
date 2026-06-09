@@ -13,18 +13,24 @@ export function auth_api(apiUrl) {
                 console.error(`Response status: ${response.status}`);
             }
 
-            return await response.json();
+            const data = await response.json();
+
+            if (typeof data.api_key !== "string" || data.api_key.length === 0) {
+                throw new Error("Login response does not contain an API key.");
+            }
+
+            return data.api_key;
         } catch (error) {
             console.error(error.message);
         }
     }
 
-    async function logout(authToken) {
+    async function logout(api_key) {
         try {
             const response = await fetch(apiUrl + "/auth/logout", {
                 method: 'POST',
                 headers: {
-                    'X-API-KEY': authToken,
+                    'X-API-KEY': api_key,
                 }
             });
             if (!response.ok) {
