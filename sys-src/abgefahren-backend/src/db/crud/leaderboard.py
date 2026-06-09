@@ -2,8 +2,10 @@ from sqlalchemy import case, func, text, union_all
 from sqlmodel import Session, select
 
 from db.models.connections import Connection
+from db.models.users import User
+from db.models.bets import Bet
 # Todo: change following import to actual User model after merge with other endpoint branches. Fixes the issue so that it runs in the backend_#3_API_connections_Endpoint branch.
-from db.runtime_models import Bet, CounterBet, User
+from db.runtime_models import CounterBet
 
 
 def read_leaderboard(session: Session) -> list[User]:

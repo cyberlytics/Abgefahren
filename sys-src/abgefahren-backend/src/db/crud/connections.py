@@ -5,9 +5,8 @@ from sqlmodel import Session, select
 
 from db.models.connection_train_stations import ConnectionTrainStation
 from db.models.connections import Connection
+from db.models.bets import Bet
 
-# Todo: change following import to actual Bet model after merge with other endpoint branches. Fixes the issue so that it runs in the backend_#3_API_connections_Endpoint branch.
-from db.runtime_models import Bet
 
 
 def read_connections(session: Session) -> list[Connection]:
