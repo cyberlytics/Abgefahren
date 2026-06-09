@@ -2,23 +2,30 @@ services:
   abgefahren-backend:
     build: .
     ports:
-      - "8000:8080"
+      - "8000:8000"
     environment:
       - DATABASE_URL=mysql+pymysql://user:password@db/abgefahren
     depends_on:
-      - db
+      db:
+        condition: service_healthy
+    restart: on-failure
 
   db:
     image: mysql:8
     environment:
-      - MYSQL_DATABASE: abgefahren
-      - MYSQL_USER: user
-      - MYSQL_PASSWORD: password
-      - MYSQL_ROOT_PASSWORD: rootpassword
+      - MYSQL_DATABASE=abgefahren
+      - MYSQL_USER=user
+      - MYSQL_PASSWORD=password
+      - MYSQL_ROOT_PASSWORD=rootpassword
     volumes:
       - mysql-data:/var/lib/mysql
     ports:
       - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
-    volumes:
-      - mysql-data:
+volumes:
+  mysql-data:
