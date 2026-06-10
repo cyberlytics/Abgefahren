@@ -3,6 +3,7 @@ export function connection_api(apiUrl) {
     async function getBettableConnections(api_key) {
         try {
             const response = await fetch(apiUrl + "/connections/betable",{
+                method: 'GET',
                 headers: {
                     'X-API-KEY': api_key,
                 }

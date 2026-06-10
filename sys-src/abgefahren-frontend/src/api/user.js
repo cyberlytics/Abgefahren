@@ -2,9 +2,10 @@ export function user_api(apiUrl) {
 
     async function getCurrent(api_key) {
         try {
-            const response = await fetch(apiUrl + "/users/index",{
+            const response = await fetch(apiUrl + "/users",{
+                method: 'GET',
                 headers: {
-                    'x-API-key': api_key,
+                    'X-API-KEY': api_key,
                 }
             });
             if (!response.ok) {
@@ -21,8 +22,9 @@ export function user_api(apiUrl) {
         try {
             const response = await fetch(apiUrl + "/users/" + userId,
                 {
+                    method: 'GET',
                     headers: {
-                        'x-API-key': api_key,
+                        'X-API-KEY': api_key,
                     }
                 });
             if (!response.ok) {

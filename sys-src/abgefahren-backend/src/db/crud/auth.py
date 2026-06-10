@@ -1,5 +1,5 @@
 from sqlmodel import Session
-from src.db.models.users import User
+from db.models.users import User
 
 
 def set_api_key(session: Session, user: User, api_key: str | None) -> None:
