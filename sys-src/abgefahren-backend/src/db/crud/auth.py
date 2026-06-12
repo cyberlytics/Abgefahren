@@ -1,4 +1,5 @@
-from sqlmodel import Session
+from sqlmodel import Session, select
+
 from db.models.users import User
 
 
@@ -8,5 +9,6 @@ def set_api_key(session: Session, user: User, api_key: str | None) -> None:
     session.commit() # Commit the update to the database
     session.refresh(user) # Refresh the user instance to get the updated API key from the database
 
+
 def get_user_by_api_key(session: Session, api_key: str) -> User | None:
-    return session.exec(select(User).where(User.api_key == api_key)).first
+    return session.exec(select(User).where(User.api_key == api_key)).first()
