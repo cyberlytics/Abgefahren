@@ -2,10 +2,11 @@ import hashlib
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
-from sqlmodel import Session, select
+from sqlmodel import Session
 
 from api.schemas.users import UserCreate, UserResponse, UserProfileResponse, UserPublicResponse
 from db.base import get_session
+from db.crud.auth import get_user_by_api_key
 from db.crud.users import read_user_by_uname, read_user_by_id, store_user
 from db.models.users import User
 
@@ -28,10 +29,7 @@ def get_current_user(
             detail="API key is missing or invalid",
         )
 
-    statement = select(User).where(
-        (User.api_key == x_api_key) | (User.username == x_api_key)
-    )
-    user = session.exec(statement).first()
+    user = get_user_by_api_key(session, x_api_key)
 
     if not user:
         raise HTTPException(
