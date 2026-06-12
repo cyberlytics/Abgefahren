@@ -61,7 +61,6 @@
   align-items: center;
   padding: 8px 14px;
   font-size: 0.75rem;
-  color: var(--color-fg-muted);
   border-bottom: 1px solid var(--color-border);
   transition: background 0.1s;
   padding-top: 0.5rem;
