@@ -1,4 +1,6 @@
 <template>
+  <h1 class="heading">Profile</h1>
+
   <div class="w-full flex gap-4 items-center border rounded-xl p-3 bg-surface border-border hover:border-border-strong" >
     <img src="@/assets/profile-round-1342-svgrepo-com.svg" class="border-3 border-border-strong rounded-full size-15 p-2" alt="Profile Picture">
     <div>
@@ -61,7 +63,6 @@
   align-items: center;
   padding: 8px 14px;
   font-size: 0.75rem;
-  color: var(--color-fg-muted);
   border-bottom: 1px solid var(--color-border);
   transition: background 0.1s;
   padding-top: 0.5rem;

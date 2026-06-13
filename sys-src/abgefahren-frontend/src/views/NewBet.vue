@@ -49,7 +49,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <h1 class="text-xl font-bold text-fg-secondary">Place a new bet</h1>
+  <h1 class="heading">Place a new bet</h1>
 
   <div v-if="connectionStore.noConnections" class="border bg-warning-bg border-warning text-warning-fg p-4 rounded-xl flex items-center gap-4">
     <div class="rounded-full border size-10 flex justify-center items-center font-mono text-xl font-black"><span>!</span></div>

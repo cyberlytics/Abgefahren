@@ -19,7 +19,7 @@ const border_win = computed(() => {
 })
 
 const bg_player = computed(() => {
-  if (props.player_name === props.name) return 'bg-(--color-background) sticky bottom-[calc(var(--main-margin-bottom)+1rem)] sm:bottom-[calc(var(--main-margin-bottom-sm)+1rem)]'
+  if (props.player_name === props.name) return 'bg-(--color-background) sticky top-[calc(var(--main-margin-top)+42px)]  bottom-[calc(var(--main-margin-bottom)+1rem)] sm:bottom-[calc(var(--main-margin-bottom-sm)+1rem)]'
   else return 'bg-surface'
 })
 
@@ -33,10 +33,10 @@ const border_r_win = computed(() => {
 
 <template>
   <div class="border-2 flex items-stretch" :class="bg_player, border_win">
-    <div class="border-r-2 p-2 font-mono w-[50px] flex justify-end items-center" :class="border_r_win">#{{rank}}</div>
-    <div class="border-r-2 p-2 w-full max-w-[calc(100vw-50px*3-32px)] items-center break-words" :class="border_r_win">{{name}}</div>
-    <div class="border-r-2 p-2 w-[50px] flex justify-end items-center" :class="border_r_win">{{won_bets}}</div>
-    <div class="p-2 w-[50px] flex justify-end items-center">{{won_coins}}</div>
+    <div class="border-r-2 p-2 font-mono sm:w-[85px] w-[56px] flex justify-end items-center" :class="border_r_win">#{{rank}}</div>
+    <div class="border-r-2 p-2 w-full sm:max-w-[calc(100vw-90px*2-85px-32px) max-w-[calc(100vw-60px*2-56px-32px)] items-center break-words" :class="border_r_win">{{name}}</div>
+    <div class="border-r-2 p-2 sm:w-[90px] w-[60px] flex justify-end items-center" :class="border_r_win">{{won_bets}}</div>
+    <div class="p-2 sm:w-[90px] w-[60px] flex justify-end items-center">{{won_coins}}</div>
   </div>
 </template>
 

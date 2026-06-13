@@ -59,3 +59,7 @@
     --main-margin-bottom: 3.75rem;
     --main-margin-bottom-sm: 4.75rem;
 }
+
+.heading {
+    @apply text-xl font-bold text-fg-secondary uppercase tracking-widest;
+}
