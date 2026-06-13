@@ -40,6 +40,7 @@ async function onLogin(event) {
              type="password"
              v-model="model.password"/>
       <button class="border rounded-xl py-3 px-10 bg-surface border-border hover:border-border-strong min-w-1/2 self-center font-bold" type="submit">Login</button>
+      <RouterLink class="text-fg-muted underline self-center" to="/createaccount">or Sign up</RouterLink>
     </form>
   </div>
 </template>
