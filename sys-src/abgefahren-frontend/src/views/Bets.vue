@@ -13,14 +13,14 @@ onMounted(async () => {
 </script>
 
 <template>
-  <h1 class="text-xl font-bold text-fg-secondary">Open bets</h1>
+  <h1 class="heading">Open bets</h1>
 
   <BetCard v-for="open in betStore.openBets"
            :connection="open.connection"
            :bet="{ prediction: open.bet.betType, wager: open.bet.stake }"
            mode="placed"/>
 
-  <h1 class="text-xl font-bold text-fg-secondary">Resolved bets</h1>
+  <h1 class="heading">Resolved bets</h1>
 
   <BetCard v-for="resolved in betStore.resolvedBets"
            :connection="resolved.connection"

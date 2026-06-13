@@ -20,7 +20,7 @@ onMounted(async () => {
 <template>
 
 
-  <h1 class="text-xl font-bold text-fg-secondary uppercase">Daily Leaderboard</h1>
+  <h1 class="heading">Daily Leaderboard</h1>
 
   <div>
 

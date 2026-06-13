@@ -13,7 +13,7 @@ onMounted(async () => {
 
 <template>
 
-  <h1 class="text-xl font-bold text-fg-secondary">Place a new <span class="underline decoration-2 decoration-gold">counter</span> bet</h1>
+  <h1 class="heading">Place a new <span class="underline decoration-2 decoration-gold">counter</span> bet</h1>
 
   <div class="border bg-success-bg border-success p-4 rounded-xl flex items-center gap-4 sticky top-19">
     <div class="rounded-full border text-success-fg size-10 flex justify-center items-center font-mono text-xl font-black"><span>c</span></div>
