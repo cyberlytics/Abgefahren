@@ -28,5 +28,27 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
         return true;
     }
 
-    return {authToken, isLoggedIn, login, logout}
+    async function signup(username, password) {
+        try {
+            const response = await auth.create(username, password);
+            console.log('creation response' + response.status)
+
+            if (response.status === 409) {
+                return 409
+            }
+
+            if (!response.ok) {
+                return response.status
+            }
+
+            authToken.value = await auth.login(username, password);
+            localStorage.setItem('auth_token', authToken.value);
+        } catch (error) {
+            console.error(error);
+            return false;
+        }
+        return 200;
+    }
+
+    return {authToken, isLoggedIn, login, logout, signup}
 });

@@ -37,15 +37,38 @@ export function auth_api(apiUrl) {
                 console.error(`Response status: ${response.status}`);
             }
 
-            return false;
+            const data = await response.json();
+
+            return data.ok;
         } catch (error) {
             console.error(error.message);
         }
         return false;
     }
 
+    async function create(username, password) {
+        try {
+            const response = await fetch(apiUrl + "/users", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({username: username, password: password }),
+            });
+
+            if (!response.ok) {
+                console.error(`Response status: ${response.status}`);
+            }
+
+            return response;
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+
     return {
         login,
-        logout
+        logout,
+        create
     }
 }
