@@ -39,7 +39,7 @@ const router = createRouter({
         {
             path: '/',
             name: 'Default',
-            redirect: '/leaderboard',
+            redirect: '/login',
             meta: { authRequired: false },
         },
         {

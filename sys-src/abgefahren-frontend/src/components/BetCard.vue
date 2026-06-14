@@ -143,10 +143,10 @@ const predictionLabel = computed(() => {
 
     <!-- Buttons ── -->
     <span v-if="isBrowse" class="flex gap-2 self-end">
-      <button class="px-3 py-1 bg-success text-fg-primary rounded-lg font-bold" @click="emit('on_time', connection)">
+      <button class="px-3 py-1 bg-success text-fg-primary rounded-lg font-bold cursor-pointer" @click="emit('on_time', connection)">
         On Time
       </button>
-      <button class="px-3 py-1 bg-error text-fg-primary rounded-lg font-bold" @click="emit('delayed', connection)">
+      <button class="px-3 py-1 bg-error text-fg-primary rounded-lg font-bold cursor-pointer" @click="emit('delayed', connection)">
         Delayed
       </button>
     </span>
