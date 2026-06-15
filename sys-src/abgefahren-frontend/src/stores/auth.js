@@ -1,6 +1,12 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 
+export const constants = {
+    SUCCESS: 200,
+    FAILURE: 400,
+    CONFLICT: 409,
+}
+
 export const createAuthStore = (auth) => defineStore('auth', () => {
     const authToken = ref(localStorage.getItem('auth_token'));
     const isLoggedIn = computed(() => authToken.value !== null)
@@ -46,23 +52,23 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
     async function signup(username, password) {
         try {
             const response = await auth.create(username, password);
-            console.log('creation response' + response.status)
 
             if (response.status === 409) {
-                return 409
+                return constants.CONFLICT;
             }
 
             if (!response.ok) {
                 return response.status
             }
 
-            authToken.value = await auth.login(username, password);
-            localStorage.setItem('auth_token', authToken.value);
+            if (!await login(username, password)) {
+                return constants.FAILURE;
+            }
         } catch (error) {
             console.error(error);
-            return false;
+            return constants.FAILURE;
         }
-        return 200;
+        return constants.SUCCESS;
     }
 
     return {authToken, isLoggedIn, login, logout, signup}
