@@ -12,7 +12,7 @@
       "connection_id": 2,
       "bet_type": "LATE",
       "stake_coins": 20,
-      "result": "WON",
+      "result": "LOST",
       "placed_at": "2026-04-27T11:45:00Z"
   }
 ]
