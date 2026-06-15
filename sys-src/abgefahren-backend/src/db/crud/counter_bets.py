@@ -73,7 +73,7 @@ def read_open_counter_bets(
 
 
 def read_completed_counter_bets(session: Session, user_id: int) -> list[dict]:
-    """Read all completed counter bets of a user with dynamically calculated result."""
+    """Read all completed counter bets of a user, returning combined connection data."""
     statement = (
         select(CounterBet, Bet, Connection)
         .join(Bet, CounterBet.base_bet_id == Bet.id)
@@ -85,13 +85,14 @@ def read_completed_counter_bets(session: Session, user_id: int) -> list[dict]:
 
     completed = []
     for counter_bet, bet, conn in results:
-        #Code missing
-
         completed.append({
             "id": counter_bet.id,
             "base_bet_id": counter_bet.base_bet_id,
             "stake_coins": counter_bet.stake_coins,
             "placed_at": counter_bet.placed_at,
-            "result": result,
+            "bet_type": bet.bet_type,
+            "arrival_planned_at": conn.arrival_planned_at,
+            "arrival_actual_at": conn.arrival_actual_at,
+            "status": conn.status,
         })
     return completed
