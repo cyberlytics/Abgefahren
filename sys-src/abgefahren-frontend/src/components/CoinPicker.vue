@@ -17,7 +17,7 @@ import {computed, onMounted, watch} from "vue";
     type: Number,
   })
 
-  const values = computed(() => [1, 5, 10, 15, 20].filter(n => n >= props.minimum && n <= props.maximum))
+  const values = computed(() => [1, 5, 10, 20].filter(n => n >= props.minimum && n <= props.maximum))
 
 function setWagerSafe() {
   wager.value = values.value.length > 0 ? values.value[0] : undefined

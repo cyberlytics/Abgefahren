@@ -27,8 +27,8 @@ async function onLogout() {
 
     <div class="flex gap-2 items-center">
       <div v-if="authStore.isLoggedIn" class="grid grid-cols-2 rounded-full font-bold text-lg">
-        <span class="bg-success rounded-l-xl p-1 px-2 pl-3">{{ userStore.current.available_coins }}</span>
-        <span class="bg-gold text-gold-bg rounded-r-xl p-1 px-2 pr-3 text-center">{{ userStore.current.reward_coins }}</span>
+        <span class="bg-success rounded-l-lg p-0.5 px-2 pl-3">{{ userStore.current.available_coins }}</span>
+        <span class="bg-gold text-gold-bg rounded-r-lg p-0.5 px-2 pr-3 text-center">{{ userStore.current.reward_coins }}</span>
       </div>
       <button v-if="authStore.isLoggedIn" @click="onLogout()" class="px-3 py-1 bg-vgn rounded-lg cursor-pointer">Logout</button>
       <RouterLink v-else class="px-3 py-1 bg-vgn rounded-lg" to="/login">Login</RouterLink>
