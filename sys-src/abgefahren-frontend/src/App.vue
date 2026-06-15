@@ -1,5 +1,13 @@
 <script setup>
 import { RouterView } from "vue-router";
+import {useUserStore} from "@/main.js";
+import {onMounted} from "vue";
+
+const userStore = useUserStore();
+
+onMounted(async () => {
+  await userStore.fetchCurrent()
+})
 </script>
 
 <template>

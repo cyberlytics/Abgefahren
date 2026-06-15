@@ -28,8 +28,8 @@ export const createConnectionStore = (api) => defineStore('connection', () => {
         return true;
     }
 
-    function dropConnection(connection) {
-        bettableConnections.value = bettableConnections.value.filter(c => c.id !== connection.id);
+    function dropConnection(connectionId) {
+        bettableConnections.value = bettableConnections.value.filter(c => c.id !== connectionId);
     }
 
     return {

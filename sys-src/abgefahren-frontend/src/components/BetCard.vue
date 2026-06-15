@@ -100,7 +100,7 @@ const cardClass = computed(() => ({
 
 const predictionLabel = computed(() => {
   if (!props.bet) return null
-  return props.bet.prediction === 'on_time' ? 'on time' : 'delayed'
+  return props.bet.prediction === 'ON_TIME' ? 'on time' : 'delayed'
 })
 </script>
 
@@ -117,7 +117,7 @@ const predictionLabel = computed(() => {
     <div class="flex items-end">
 
       <!-- Departure -->
-      <div class="flex-1 max-w-24 font-bold">
+      <div class="flex-1 max-w-28 font-bold">
         <h1 class="tracking-wide mb-1">{{ connection.from }}</h1>
         <h2 class="text-xl font-mono tracking-tighter">{{ connection.departureScheduled }}</h2>
         <h2 v-if="isActualTimeValid && !isBrowse" class="text-xl font-mono tracking-tighter -mt-2" :class="isDelayed ? 'text-error' : 'text-success'">{{ connection.departureActual }}</h2>
@@ -130,7 +130,7 @@ const predictionLabel = computed(() => {
       </div>
 
       <!-- Arrival -->
-      <div class="flex-1 max-w-24 font-bold text-right">
+      <div class="flex-1 max-w-28 font-bold text-right">
         <h1 class="tracking-wide mb-1">{{ connection.to }}</h1>
         <h2 class="text-xl font-mono tracking-tighter">{{ connection.arrivalScheduled }}</h2>
         <h2 v-if="isActualTimeValid && !isBrowse" class="text-xl font-mono tracking-tighter -mt-2" :class="isDelayed ? 'text-error' : 'text-success'">{{ connection.arrivalActual }}</h2>
@@ -157,8 +157,8 @@ const predictionLabel = computed(() => {
       <div class="bg-surface-raised border border-border size-12 shrink-0 rounded-full flex items-center justify-center">
         <span class="text-4xl font-extrabold text-fg-muted">P</span>
       </div>
-      <p><strong>You</strong> bet <strong class="text-gold">{{ bet.wager }} Coins</strong> that this train
-        arrives <strong :class="bet.prediction === 'on_time' ? 'text-success' : 'text-error'">{{ predictionLabel }}</strong></p>
+      <p><strong>You</strong> bet <strong class="text-gold">{{ bet.wager }} Coin{{ bet.wager !== 1 ? 's' : '' }}</strong> that this train
+        arrives <strong :class="bet.prediction === 'ON_TIME' ? 'text-success' : 'text-error'">{{ predictionLabel }}</strong></p>
       <span v-if="isResolved && hasWon" class="text-2xl font-black tracking-wider text-gold">+{{ winnings }}</span>
     </div>
 

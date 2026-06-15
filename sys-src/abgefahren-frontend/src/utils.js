@@ -3,6 +3,7 @@ export function convertConnections(apiConnection)
     const timeOpts =  {hour: '2-digit', minute:'2-digit'};
 
     return {
+        id: apiConnection.connection_id,
         line: apiConnection.line_name,
         from: apiConnection.origin_name,
         to: apiConnection.destination_name,
