@@ -3,7 +3,7 @@ from datetime import datetime
 
 class CounterBetCreate(BaseModel):
     base_bet_id: int
-    stake_coins: int = FIeld(..., description="Maximum 20 coins per counter bet")
+    stake_coins: int = Field(..., description="Maximum 20 coins per counter bet")
 
 class CounterBetResponse(BaseModel):
     id: int

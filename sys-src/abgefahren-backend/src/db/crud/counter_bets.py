@@ -8,8 +8,8 @@ def store_counter_bet(
         session: Session, user_id: int, base_bet_id: int, stake_coins: int
 ) -> CounterBet:
     db_counter_bet = CounterBet(
-        user_id=user_id
-        base_bet_id=base_bet_id
+        user_id=user_id,
+        base_bet_id=base_bet_id,
         stake_coins=stake_coins
     )
     session.add(db_counter_bet)
@@ -18,11 +18,13 @@ def store_counter_bet(
     return db_counter_bet
 
 def read_counter_bet_by_user_and_base(
-    session: Session, user_id: int, base_bet_id: int
+    session: Session, 
+    user_id: int, 
+    base_bet_id: int
 ) -> CounterBet | None:
     return session.exec(
         select(CounterBet).where(
-            CounterBet.user_id == user_id
+            CounterBet.user_id == user_id,
             CounterBet.base_bet_id == base_bet_id
         )
     )

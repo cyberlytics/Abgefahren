@@ -11,13 +11,11 @@ from api.schemas.counter_bets import (
 )
 from db.base import get_session
 from db.crud.counter_bets import (
-    get_counter_bet_by_user_and_base,
-    create_counter_bet,
+    read_counter_bet_by_user_and_base,
     get_betable_base_bets,
-    get_open_counter_bets,
+    read_open_counter_bets,
     read_completed_counter_bets,
 )
-from db.crud.users import get_user_by_api_key
 from db.models.bets import Bet
 from db.models.connections import Connection
 from api.routes.users import get_current_user
@@ -46,7 +44,7 @@ def place_counter_bet(
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Counter bet is currently not allowed")
 
     # Already existing counter bet on this bet
-    existing = get_counter_bet_by_user_and_base(session, current_user.id, data.base_bet_id)
+    existing = read_counter_bet_by_user_and_base(session, current_user.id, data.base_bet_id)
     if existing:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Counter bet already exists")
 
@@ -61,12 +59,12 @@ def get_betable(
 ):
     return get_betable_base_bets(session, current_user.id)
 
-@router.get("/open", response_model=[CounterBetResponse])
+@router.get("/open", response_model=list[CounterBetResponse])
 def get_open(
     session: Annotated[Session, Depends(get_session)],
     current_user: Annotated[User, Depends(get_current_user)],
 ):
-    return get_open_counter_bets(session, current_user.id)
+    return read_open_counter_bets(session, current_user.id)
 
 @router.get("/completed", response_model=list[CompletedCounterBetResponse])
 def get_completed_counter_bets(
@@ -86,10 +84,10 @@ def get_completed_counter_bets(
                 if diff_seconds < 360:
                     outcome = "ON_TIME"
 
-        # Basiswette gewinnt, wenn bet_type == outcome
+        # Base bet wins, if bet_type = outcome
         base_bet_won = (cb["bet_type"] == outcome)
 
-        # Gegenwette gewinnt, wenn Basiswette verliert
+        # Counter Bets wins, if base bet loose
         result = "LOST" if base_bet_won else "WON"
 
         completed.append({
