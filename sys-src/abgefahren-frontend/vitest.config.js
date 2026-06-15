@@ -1,9 +1,21 @@
 import { defineConfig } from 'vitest/config'
+import vue from '@vitejs/plugin-vue'
 
 export default defineConfig({
+    plugins: [vue()],
+
     test: {
         coverage: {
-            include: ['*']
+            provider: 'v8',
+            reporter: ['text', 'html'],
+            alL: true,
+            include: [
+                'src/**/*.js',
+                'src/**/*.vue'
+            ],
+            exclude: [
+                'src/main.js',
+            ]
         },
     },
 })
