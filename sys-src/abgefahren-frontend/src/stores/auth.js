@@ -7,7 +7,22 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
 
     async function login(username, password) {
         try {
-            authToken.value = await auth.login(username, password);
+            const response = await auth.login(username, password);
+
+            if (!response.ok) {
+                console.error(`Response status: ${response.status}`);
+                return false;
+            }
+
+            const data = await response.json();
+
+            if (typeof data.api_key !== "string" || data.api_key.length === 0) {
+                console.error(`Response contained no API key: ${data}`);
+                return false;
+            }
+
+            authToken.value = data.api_key;
+
             localStorage.setItem('auth_token', authToken.value);
         } catch (error) {
             console.error(error);
