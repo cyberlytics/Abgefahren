@@ -13,13 +13,7 @@ export function auth_api(apiUrl) {
                 console.error(`Response status: ${response.status}`);
             }
 
-            const data = await response.json();
-
-            if (typeof data.api_key !== "string" || data.api_key.length === 0) {
-                throw new Error("Login response does not contain an API key.");
-            }
-
-            return data.api_key;
+            return response;
         } catch (error) {
             console.error(error.message);
         }
