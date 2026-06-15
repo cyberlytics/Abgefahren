@@ -15,9 +15,11 @@ logger = logging.getLogger("uvicorn.error")
 
 # Stations that are synced on every background cycle.
 STATIONS = [
-    "Nürnberg Hbf",
-    "Fürth",
-    "Erlangen",
+    "Nürnberg Hbf",         # haltid: 510
+    "Nürnberg Ost",         # haltid: 1310
+    "Nürnberg-Erlenstegen", # haltid: 1311
+    "Nürnberg Nordost",     # haltid: 1335
+    "Fürth Hauptbahnhof"    # haltid: 2110
 ]
 
 
