@@ -1,0 +1,312 @@
+\PassOptionsToPackage{type=CC,modifier=by,version=4.0}{doclicense}
+\documentclass[conference,a4paper]{cs-techrep}
+\pdfoutput=1 % pdflatex hint for arxiv.org (within first 5 lines)
+
+% Class cs-techrep.cls loads biblatex / biber with predefined options
+\addbibresource{embedded.bib}       % its content is declared below, embedded within this tex-file
+\addbibresource{webdev_commons.bib} % includes REST, React, Angular, Vue, Svelte, Docker, AWS-*, Socket.IO, and many more!
+\addbibresource{cpn_all_all.bib}    % includes all previous CyberLytics@OTH-AW technical reports
+
+% ======================================================================
+% EDIT THESE:
+
+\cstechrepAuthorListTex{Jacob Mekelburg, Paul L. Fröhlich, David M. Gerhardinger, Lukas Greiner,\\ Jannis Stascheit, Christoph P.\ Neumann\,\orcidlink{0000-0002-5936-631X}}
+\cstechrepAuthorListBib{Jacob Mekelburg and Paul L. Fröhlich and David M. Gerhardinger and Lukas Greiner and Jannis Stascheit and Christoph P. Neumann}
+
+% Capitalization: https://capitalizemytitle.com/style/Chicago/
+\cstechrepTitleTex{Abgefahren: A Cloud-Native Betting Site for Local Public Transport Connections in the VGN}
+% IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
+\cstechrepTitleBib{{\cstechrepTitleTex}}
+
+\cstechrepDepartment{CyberLytics\-/Lab at the Department of Electrical Engineering, Media, and Computer Science}
+%\cstechrepDepartment{CyberLytics\-/Lab an der Fakultät Elektrotechnik, Medien und Informatik} % DE
+\cstechrepInstitution{Ostbayerische Technische Hochschule Amberg\-/Weiden}
+\cstechrepAddress{Amberg, Germany}
+%\cstechrepAddress{Amberg, Deutschland} % DE
+\cstechrepType{Technical Report}
+%\cstechrepType{Technischer Bericht} % DE
+\cstechrepYear{2026}
+\cstechrepMonth{6}
+\cstechrepNumber{CL-TR-\cstechrepYear{}-42}
+\cstechrepLang{english}  % en-US
+%\cstechrepLang{ngerman} % DE
+
+% Special remark on babel/csquotes terminology in regard with US-vs-UK:
+% en-US  = [english]/[american]/[usenglish] (+ [canadian])
+% en-UK  =           [british] /[ukenglish] (+ [australian]) <OXFORD>
+% For cs-techrep (like ACM), the recommended english variant is en-US!
+
+% DO NOT DELETE THIS:
+\filecontentsForceExpansion|[] % force command expansion inside a filecontents* environment
+\begin{filecontents*}[overwrite]{selfref.bib}
+    @TECHREPORT{selfref,
+        author = {|cstechrepAuthorListBib},
+        title  = {\cstechrepTitleBib},
+        institution = {\cstechrepInstitution, \cstechrepDepartment},
+        type   = {\cstechrepType},
+        number = {\cstechrepNumber},
+        year   = {|cstechrepYear},
+        month  = {|cstechrepMonth},
+        langid  = {|cstechrepLang},
+    }
+\end{filecontents*}
+
+% ======================================================================
+% EDIT THIS:
+
+\begin{filecontents}[overwrite]{embedded.bib}
+@online{ieee2015howto,
+    author = {Michael Shell},
+    title = {How to Use the {IEEEtran} \LaTeX\ Class},
+    url = {http://mirrors.ctan.org/macros/latex/contrib/IEEEtran/IEEEtran_HOWTO.pdf},
+    year = {2015}
+}
+@online{ieee2018formattingrules,
+    author = {{IEEE}},
+    title = {Conference Template and Formatting Specifications},
+    url = {https://www.ieee.org/content/dam/ieee-org/ieee/web/org/conferences/Conference-template-A4.doc},
+    year = {2018}
+}
+@online{iaria2014formattingrules,
+    author = {{IARIA}},
+    title = {Formatting Rules},
+    url = {http://www.iaria.org/formatting.doc},
+    year = {2014}
+}
+@online{iaria2009editorialrules,
+    _author = {Cosmin Dini},
+    author = {{IARIA}},
+    title = {Editorial Rules},
+    url = {https://www.iaria.org/editorialrules.html},
+    year = {2009}
+}
+@online{languagetool,
+    author = {{LanguageTooler GmbH}},
+    title  = {{LangueTool}},
+    url    = {https://languagetool.org/overleaf}
+}
+@online{overleaf,
+    author = {{Digital Science UK Limited}},
+    title  = {{Overleaf}},
+    url    = {https://www.overleaf.com}
+}
+\end{filecontents}
+
+\usepackage{fontawesome} % i.a., \faWarning{}
+\usepackage{relsize}     % i.a., \textsmaller{...}
+\usepackage{lipsum}      % for blindtext
+\usepackage{float}       % for [H] figure placement
+\usepackage{enumitem}
+
+\renewcommand{\figurename}{Figure}
+
+% ======================================================================
+
+% cf. https://ctan.org/pkg/acronym
+% Usage:
+% singular, within sentence       = \ac{gui}
+% singular, beginning of sentence = \Ac{gui}
+% plural, within sentence         = \acp{gui}
+% plural, beginning of sentence   = \Acp{gui}
+\begin{acronym}
+    \acro{gui}[GUI]{Graphical User Interface}
+    \acro{ide}[IDE]{Integrated Development Environment}
+\end{acronym}
+
+% https://www.silbentrennung24.de/
+% https://www.hyphenation24.com/
+\hyphenation{block-chain block-chains Ethe-re-um}
+
+\begin{document}
+\selectlanguage{\cstechrepLang}
+
+\maketitle
+
+\begin{abstract}
+Todo Paul
+\end{abstract}
+
+% A list of IEEE Computer Society appoved keywords can be obtained at
+% http://www.computer.org/mc/keywords/keywords.htm
+\begin{IEEEkeywords}
+Docker, Vue, JavaScript, Python, MySQL, Container, Cloud
+\end{IEEEkeywords}
+
+\section{Introduction and Objectives}
+
+Todo Lukas
+
+\section{Related Work}
+
+Todo Jacob
+
+\section{Architectural Goals}
+
+\subsection{System Context}
+
+Todo David
+
+\subsection{Constraints}
+
+Todo David
+
+\subsection{Architectural Style}
+
+Todo David
+
+\section{Architecture of Abgefahren}
+
+\subsection{Technology Stack}
+
+Todo Lukas
+
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \parbox[c][5cm][c]{0.85\linewidth}{%
+            \centering Placeholder for technology stack image
+        }%
+    }
+    \caption{Building block view of the technology stack, the technologies used, and how they interact.}
+    \label{fig:technology-stack}
+\end{figure}
+
+\subsection{Frontend}
+
+\subsubsection{Structure and Components}
+
+Todo Paul + David
+
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \parbox[c][5cm][c]{0.85\linewidth}{%
+            \centering Placeholder for betting page image
+        }%
+    }
+    \caption{Betting page on the website for placing bets on train connections.}
+    \label{fig:frontend-betting-page}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \parbox[c][5cm][c]{0.85\linewidth}{%
+            \centering Placeholder for counter-bet page image
+        }%
+    }
+    \caption{Betting page on the website for placing counter-bets on individual bets.}
+    \label{fig:frontend-counter-bet-page}
+\end{figure}
+
+\subsection{Backend}
+
+\subsubsection{Structure and Components}
+
+Todo Jacob
+
+\subsubsection{REST API}
+
+Todo Lukas
+
+\begin{description}[style=standard]
+    \item[POST /auth/login] 
+    Todo Jacob
+    \item[POST /auth/logout] 
+    Todo Jacob
+    \item[POST /users] 
+    Todo Jannis
+    \item[GET /users] 
+    Todo Jannis
+    \item[GET /users/{user\_id}] 
+    Todo Jannis
+    \item[GET /connections] 
+    Todo Lukas
+    \item[GET /connections/betable] 
+    Todo Lukas
+    \item[GET /connections/{connection\_id}] 
+    Todo Lukas
+    \item[GET /connections/{connection\_id}/last-train-station] 
+    Todo Lukas
+    \item[POST /bets] 
+    Todo Jannis
+    \item[GET /bets/{base\_bet\_id}] 
+    Todo Jannis
+    \item[GET /bets/open] 
+    Todo Jannis
+    \item[GET /bets/completed] 
+    Todo Jannis
+    \item[POST /counter-bets] 
+    Todo Jacob
+    \item[GET /counter-bets/betable] 
+    Todo Jacob
+    \item[GET /counter-bets/open] 
+    Todo Jacob
+    \item[GET /counter-bets/completed] 
+    Todo Jacob
+    \item[GET /leaderboard] 
+    Todo Lukas
+\end{description}
+
+\subsection{Persistence}
+
+Todo Jannis
+
+\begin{figure}[H]
+    \centering
+    \fbox{%
+        \parbox[c][5cm][c]{0.85\linewidth}{%
+            \centering Placeholder for ER diagram image
+        }%
+    }
+    \caption{ER diagram of the MySQL implementation.}
+    \label{fig:persistence-er-diagram}
+\end{figure}
+
+\section{Betting Procedure}
+
+Todo Paul
+
+\section{Lessons Learned}
+
+\subsection*{1. Integration of External Real-Time Data}
+
+Todo Jannis
+
+\subsection*{2. Definition of the Interface Between Frontend and Backend}
+
+Todo Lukas
+
+\subsection*{3. Modeling of the Betting Logic}
+
+Todo Paul
+
+\section{Conclusion and Future Work}
+
+Todo Paul + David
+
+%%% Previous TechReps
+
+\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
+% \nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
+% \nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
+% \nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
+% \nocite{ModA-TR-2023SS-BCN-TeamCyan-Stockbird}
+% \nocite{ModA-TR-2023SS-BCN-TeamBlau-FancyChess}
+% \nocite{ModA-TR-2023WS-SWT-TeamRot-SGDb}
+% \nocite{ModA-TR-2023WS-SWT-TeamGruen-OPCUANetzwerk}
+% \nocite{ModA-TR-2022SS-WAE-TeamWeiss-WoIstMeinGeld}
+% \nocite{ModA-TR-2022SS-BDCC-TeamWeiss-TwitterDash}
+% \nocite{ModA-TR-2022SS-BDCC-TeamRot-Reddiment}
+% \nocite{ModA-TR-2022SS-BDCC-TeamGruen-ExplosionGuy}
+% \nocite{ModA-TR-2022SS-BDCC-TeamCyan-OTHWiki}
+% \nocite{ModA-TR-2022WS-SWT-TeamGruen-Graphvio}
+% \nocite{ModA-TR-2021SS-WAE-TeamWeiss-CovidDashboard}
+% \nocite{ModA-TR-2021SS-WAE-TeamRot-FireForceDefense}
+% \nocite{ModA-TR-2021SS-WAE-TeamGruen-MedPlanner}
+
+% ======== References =========
+\sloppy
+\printbibliography[notcategory=selfref]
+
+\end{document}
