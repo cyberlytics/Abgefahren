@@ -23,9 +23,7 @@ describe('user', () => {
             }
         )
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const us = createUserStore(users_api.user_api())()
 
@@ -41,9 +39,7 @@ describe('user', () => {
         // Arrange
         const expectedResult = { username: "", available_coins: 0, reward_coins: 0, counter_bets_spend_coins: 0, }
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: false}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: false}}})
 
         const us = createUserStore(null)()
 

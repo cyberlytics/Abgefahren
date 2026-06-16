@@ -39,9 +39,7 @@ describe('connection', () => {
             }
         )
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const cs = createConnectionStore(connection_api.connection_api())()
 
@@ -68,9 +66,7 @@ describe('connection', () => {
             departureScheduled: te, departureActual: te, arrivalScheduled: te, arrivalActual: te,
             stops: "XX", delayMinutes: 0,}
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const cs = createConnectionStore(connection_api.connection_api())()
         cs.bettableConnections.push(expectedResult[0])
@@ -97,9 +93,7 @@ describe('connection', () => {
             }
         )
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const cs = createConnectionStore(connection_api.connection_api())()
 

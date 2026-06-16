@@ -16,6 +16,8 @@ export default defineConfig({
             ],
             exclude: [
                 'src/main.js',
+                'src/api/constants.js',
+                'src/App.vue'
             ]
         },
     },

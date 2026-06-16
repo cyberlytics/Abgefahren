@@ -46,9 +46,7 @@ describe('bet', () => {
             return "Valentino Rossi"
         })
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const bs = createBetStore(bet_api.bet_api(), connection_api.connection_api())()
 
@@ -83,9 +81,7 @@ describe('bet', () => {
             return {spendCoins}
         })
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const bs = createBetStore(bet_api.bet_api(), connection_api.connection_api(), user_api.user_api())()
 
@@ -123,9 +119,7 @@ describe('bet', () => {
             return {spendCoins}
         })
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => {
-            return {isLoggedIn: true}
-        })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const bs = createBetStore(bet_api.bet_api(), connection_api.connection_api(), user_api.user_api())()
 

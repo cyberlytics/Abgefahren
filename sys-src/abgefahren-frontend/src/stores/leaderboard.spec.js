@@ -42,7 +42,7 @@ describe('leaderboard', () => {
             }
         )
 
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return {isLoggedIn: true} })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
 
         const ls = createLeaderBoardStore(ldb_api.leaderboard_api(), users_api.user_api())()
 
@@ -57,7 +57,7 @@ describe('leaderboard', () => {
     it('leaderboard no auth', async () => {
         // Arrange
         const expectedResult = []
-        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return {isLoggedIn: false} })
+        vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: false}}})
 
         const ls = createLeaderBoardStore(null, null)()
 
