@@ -189,4 +189,28 @@ describe('auth', () => {
         expect(as.authToken).toBe(null)
         expect(as.isLoggedIn).toBe(false)
     })
+
+    it('signs not up with response not ok', async () => {
+        // Arrange
+        vi.spyOn(auth_api, 'auth_api').mockImplementation(() =>
+            {
+                async function create(user, password) {
+                    const options = { status: 404, statusText: 'Not Found' }
+                    return new Response(null, options)
+                }
+
+                return { create }
+            }
+        )
+
+        const as= createAuthStore(auth_api.auth_api())()
+
+        // Act
+        const result= await as.signup('test', 'test')
+
+        // Assert
+        expect(result).toBe(404)
+        expect(as.authToken).toBe(null)
+        expect(as.isLoggedIn).toBe(false)
+    })
 })

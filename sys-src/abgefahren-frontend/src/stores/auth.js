@@ -16,14 +16,14 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
             const response = await auth.login(username, password);
 
             if (!response.ok) {
-                console.error(`Response status: ${response.status}`);
+                console.error(`Login: Response status: ${response.status}`);
                 return false;
             }
 
             const data = await response.json();
 
             if (typeof data.api_key !== "string" || data.api_key.length === 0) {
-                console.error(`Response contained no API key: ${data}`);
+                console.error(`Login: Response contained no API key: ${data}`);
                 return false;
             }
 

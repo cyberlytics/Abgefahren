@@ -1,11 +1,9 @@
 import {defineStore} from "pinia";
 import {ref} from "vue";
 import {createAuthStore} from "@/stores/auth.js";
-import {auth_api} from "@/api/auth.js";
-import {apiUrl} from "@/api/constants.js";
 
-export const createLeaderBoardStore = (leaderboard_api, user_api) => defineStore('leaderboard', () => {
-    const authStore = createAuthStore(auth_api(apiUrl));
+export const createLeaderBoardStore = (leaderboard_api, user_api, auth_api) => defineStore('leaderboard', () => {
+    const authStore = createAuthStore(auth_api)();
     const leaderboard = ref([])
 
     async function fetchLeaderboard() {
