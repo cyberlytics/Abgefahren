@@ -263,7 +263,16 @@ Todo Paul + David
 \subsubsection{Structure and Components}
 
 The Sourcecode is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are describe below.
-
+\begin{description}[style=standard]
+    \item[src/api/routes] Contains the logic for all routes and the REST API.
+    \item[src/api/schemas] Validates the data and potentially remaps it to the internal datamodels.
+    \item[src/db/crud] Logic for creating, reading, updating and deleting data in the database.
+    \item[src/db/models] Datamodels for saved datas in the database.
+    \item[src/tests/routes] Test components for the applycation, which is executed with \cite{pytest}.
+    \item[main.py] Initializes and start-up the application.
+    \item[pyproject.toml] Contains the dependencies and configuration for the Python environment, which is managed with \cite{uv}.
+    \item[.env.example] Template for environment variables, which is used for configuration and secrets management.
+\end{description}
 \subsubsection{REST API}
 
 Data exchange between frontend and backend is restricted to a single REST interface. This interface contains GET endpoints for reading and POST endpoints for manipulating data.
