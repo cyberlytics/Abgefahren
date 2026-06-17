@@ -12,7 +12,8 @@ from db.crud.bets import (
     store_bet,
     read_bet_by_id,
     read_open_bets,
-    read_completed_bets
+    read_completed_bets,
+    read_total_stake_coins,
 )
 from db.models.users import User
 
@@ -84,11 +85,18 @@ def create_bet(
             status_code=status.HTTP_409_CONFLICT,
             detail="A bet from the player already exists for this connection"
         )
+
+    available_coins = 50 - read_total_stake_coins(session, user_id)
+    if available_coins < bet_in.stake_coins:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Not enough available coins"
+        )
         
     # 3. Insert the bet
     created_bet = store_bet(
         session=session,
-        user_id=user_id,
+        user=current_user,
         connection_id=bet_in.connection_id,
         bet_type=bet_in.bet_type,
         stake_coins=bet_in.stake_coins

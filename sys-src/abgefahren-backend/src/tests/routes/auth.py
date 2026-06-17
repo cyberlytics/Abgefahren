@@ -1,13 +1,13 @@
-import pytest 
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-from src.main import app 
-#from src.db.models.user import User
+# import pytest 
+# from fastapi import FastAPI
+# from fastapi.testclient import TestClient
+# from src.main import app 
+# from src.db.models.user import User
 
-app = FastAPI()  # Replace with your actual FastAPI app instance
-client = TestClient(app)
+# app = FastAPI()  # Replace with your actual FastAPI app instance
+# client = TestClient(app)
 
-def mock_user():
+# def mock_user():
     # Create a mock user for testing purposes
 
 # TODO: Test `POST /auth/login` with valid credentials.

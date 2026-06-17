@@ -55,6 +55,56 @@
 % EDIT THIS:
 
 \begin{filecontents}[overwrite]{embedded.bib}
+@online{ionosdocker,
+    author = {{IONOS SE}},
+    title = {Docker Container},
+    url = {https://www.ionos.de/digitalguide/server/knowhow/docker-container/}
+}
+@online{docker,
+    author = {{Docker, Inc.}},
+    title = {Docker},
+    url = {https://www.docker.com/}
+}
+@online{vuejs,
+    author = {{Vue.js}},
+    title = {Vue.js},
+    url = {https://vuejs.org/}
+}
+@online{nodejs,
+    author = {{OpenJS Foundation}},
+    title = {Node.js},
+    url = {https://nodejs.org/}
+}
+@online{python,
+    author = {{Python Software Foundation}},
+    title = {Python},
+    url = {https://www.python.org/}
+}
+@online{fastapi,
+    author = {Sebasti\'an Ram\'irez},
+    title = {FastAPI},
+    url = {https://fastapi.tiangolo.com/}
+}
+@online{sqlmodel,
+    author = {Sebasti\'an Ram\'irez},
+    title = {SQLModel},
+    url = {https://sqlmodel.tiangolo.com/}
+}
+@online{uv,
+    author = {{Astral Software Inc.}},
+    title = {uv Documentation},
+    url = {https://docs.astral.sh/uv/}
+}
+@online{uvicorn,
+    author = {{Uvicorn Contributors}},
+    title = {Uvicorn},
+    url = {https://uvicorn.dev/}
+}
+@online{mysql,
+    author = {{Oracle Corporation}},
+    title = {MySQL},
+    url = {https://www.mysql.com/}
+}
 @online{ieee2015howto,
     author = {Michael Shell},
     title = {How to Use the {IEEEtran} \LaTeX\ Class},
@@ -134,7 +184,9 @@ Docker, Vue, JavaScript, Python, MySQL, Container, Cloud
 
 \section{Introduction and Objectives}
 
-Todo Lukas
+Train delays are a recurring characteristic of passenger rail transport in Germany and regularly produce dissatisfaction among passengers. For this reason, a web-based betting platform named Abgefahren was developed for train connections within the VAG (Verkehrsverbund Grossraum Nuernberg). The application is intended for passengers who want to place bets on punctuality and delays, while also allowing counter-bets on existing bets placed by other users.
+
+The main objective is to entertain users and give them the opportunity to transform frustration about Deutsche Bahn delays into a playful activity. The concept is intentionally limited to virtual coins and does not involve any real-money transactions. Daily ranking information is provided through a leaderboard that is reset once per day.
 
 \section{Related Work}
 
@@ -144,30 +196,50 @@ Todo Jacob
 
 \subsection{System Context}
 
-Todo David
+The system has only one user role. This role is called player.
+A player is allowed the following actions:
+\begin{itemize}
+	\item \textbf{Register:} Creating a new account
+	\item \textbf{Log In:} Logging into the software
+	\item \textbf{View:} View available connections
+	\item \textbf{Bet:} Choose a connection and bet on it
+	\item \textbf{Counterbet:} Choose an existing bet and place a counter bet
+	\item \textbf{Review:} View all own open and resolved bets
+	\item \textbf{Leaderboard:} Compare to other players on a leaderboard
+\end{itemize}
+
+The system uses the VAG API(!) as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
+
+\textbf{Explicitly Excluded} from the system is:
+\begin{itemize}
+	\item An administrative role
+\end{itemize}
 
 \subsection{Constraints}
-
-Todo David
+\begin{itemize}
+	\item The system only works within the confines of the \textit{VGN} and on \textit{Regional Bahn} services. 
+	\item The available and won funds reset every day
+	\item The system uses a virtual currency which is not connected to real value
+\end{itemize}
 
 \subsection{Architectural Style}
-
-Todo David
+For the software, a three-tier architecture consisting of the following layers, has been chosen:
+\begin{itemize}
+	\item \textbf{Frontend:} Web application in Vue
+	\item \textbf{Backend:} Rest API in Python
+	\item \textbf{Persistence:} relational MySQL database
+\end{itemize}
 
 \section{Architecture of Abgefahren}
 
 \subsection{Technology Stack}
 
-Todo Lukas
+The application is structured as a three-layer architecture consisting of frontend, backend and persistence. All three layers are packaged in separate Docker containers \cite{ionosdocker} and are started through Docker Compose \cite{docker}. The frontend is implemented with Vue.js \cite{vuejs} and JavaScript and is executed through the Node.js runtime \cite{nodejs}. The backend is implemented in Python \cite{python} and exposes its logic through FastAPI \cite{fastapi}, while SQLModel \cite{sqlmodel} is used as the object-relational mapping layer between application code and the relational database. Process startup in the Python environment is handled through uv \cite{uv}, and the web application is served by Uvicorn \cite{uvicorn}. Persistent data is stored in MySQL \cite{mysql}. The interaction of the selected technologies are shown in Figure~\ref{fig:technology-stack}.
 
 \begin{figure}[H]
     \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for technology stack image
-        }%
-    }
-    \caption{Building block view of the technology stack, the technologies used, and how they interact.}
+    \includegraphics[width=0.9\linewidth]{Abgefahren_Tech_Stack.png}
+    \caption{Building block view of the technology stack.}
     \label{fig:technology-stack}
 \end{figure}
 
@@ -207,7 +279,7 @@ Todo Jacob
 
 \subsubsection{REST API}
 
-Todo Lukas
+Data exchange between frontend and backend is restricted to a single REST interface. This interface contains GET endpoints for reading and POST endpoints for manipulating data.
 
 \begin{description}[style=standard]
     \item[POST /auth/login] 
@@ -218,16 +290,16 @@ Todo Lukas
     Creates a new player account with user name, password, and an optional Base64-encoded profile picture. If the user name already exists, the request is rejected.
     \item[GET /users] 
     Returns the profile of the currently authenticated player. This endpoint is mainly used for the profile view after login.
-    \item[GET /users/{user\_id}] 
+    \item[GET /users/{user\_id}]
     Returns the public profile data of another player by user ID. This endpoint is used to display other players on the website.
-    \item[GET /connections] 
-    Todo Lukas
-    \item[GET /connections/betable] 
-    Todo Lukas
-    \item[GET /connections/{connection\_id}] 
-    Todo Lukas
-    \item[GET /connections/{connection\_id}/last-train-station] 
-    Todo Lukas
+    \item[GET /connections]
+    Returns all train connections, including entries that are no longer available for betting.
+    \item[GET /connections/betable]
+    Returns only connections that are still open for betting and have not yet been used.
+    \item[GET /connections/{connection\_id}]
+    Returns one connection by its ID, including its current status.
+    \item[GET /connections/{connection\_id}/last-train-station]
+    Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
     Creates a new bet for the current player on an open connection.
     \item[GET /bets/{base\_bet\_id}] 
@@ -244,8 +316,8 @@ Todo Lukas
     Todo Jacob
     \item[GET /counter-bets/completed] 
     Todo Jacob
-    \item[GET /leaderboard] 
-    Todo Lukas
+    \item[GET /leaderboard]
+    Returns the current leaderboard with the top ranked users.
 \end{description}
 
 \subsection{Persistence}
@@ -281,7 +353,7 @@ To solve this, we implemented a sync thread that runs in parallel with the backe
 
 \subsection*{2. Definition of the Interface Between Frontend and Backend}
 
-Todo Lukas
+The file \texttt{api-endpoints.md} was created early because the short implementation time required a clear interface contract for parallel work across frontend, backend, and database modelling. It specifies the routes, request bodies, response bodies, and relevant status information, allowing the teams to implement their parts without repeatedly renegotiating the interface.
 
 \subsection*{3. Modeling of the Betting Logic}
 
