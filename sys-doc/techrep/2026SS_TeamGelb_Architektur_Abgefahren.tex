@@ -173,7 +173,9 @@
 \maketitle
 
 \begin{abstract}
-Todo Paul
+Abgefahren is a web based application which allows players to bet on regional public train connections in the Nuremberg metropolitan area on whether they are on time or delayed. Each day players can distribute a set of virtual coins on randomly selected connections. The player's goal is to maximize their winnings and be first place on the leaderboard.
+
+The webapp is composed of a frontend utilizing the \textit{Vue.js} \cite{vuejs} framework, a backend server written in \textit{Python} providing a JSON-based \textit{RESTful} \cite{restful} API and a \textit{MySQL} \cite{mysql} database holding the application data (players, connections and bets). All these components are containerized with \textit{Docker} and orchestrated via \textit{Docker Compose}. 
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
@@ -234,7 +236,7 @@ For the software, a three-tier architecture consisting of the following layers, 
 
 \subsection{Technology Stack}
 
-The application is structured as a three-layer architecture consisting of frontend, backend and persistence. All three layers are packaged in separate Docker containers \cite{ionosdocker} and are started through Docker Compose \cite{docker}. The frontend is implemented with Vue.js \cite{vuejs} and JavaScript and is executed through the Node.js runtime \cite{nodejs}. The backend is implemented in Python \cite{python} and exposes its logic through FastAPI \cite{fastapi}, while SQLModel \cite{sqlmodel} is used as the object-relational mapping layer between application code and the relational database. Process startup in the Python environment is handled through uv \cite{uv}, and the web application is served by Uvicorn \cite{uvicorn}. Persistent data is stored in MySQL \cite{mysql}. The interaction of the selected technologies are shown in Figure~\ref{fig:technology-stack}.
+The application is structured as a three-layer architecture consisting of frontend, backend and persistence. All three layers are packaged in separate Docker containers \cite{ionosdocker} and are started through Docker Compose \cite{docker}. The frontend is implemented with JavaScript and Vue.js \cite{vuejs}, the latter becoming increasingly popular among web developers. The backend is implemented in Python \cite{python} and exposes its logic through FastAPI \cite{fastapi}, while SQLModel \cite{sqlmodel} is used as the object-relational mapping layer between application code and the relational database. Process startup in the Python environment is handled through uv \cite{uv}, and the web application is served by Uvicorn \cite{uvicorn}. Persistent data is stored in MySQL \cite{mysql}. The interaction of the selected technologies are shown in Figure~\ref{fig:technology-stack}.
 
 \begin{figure}[H]
     \centering
@@ -361,25 +363,25 @@ The actual game logic is represented by the \texttt{bets} and \texttt{counter\_b
     \label{fig:persistence-er-diagram}
 \end{figure}
 
-\section{Betting Procedure}
-
-Todo Paul
-
 \section{Lessons Learned}
 
-\subsection*{1. Integration of External Real-Time Data}
+\subsection{TypeScript over JavaScript}
+
+As already mentioned, the frontend did not use the more type safe language \textit{TypeScript} in favor of \textit{JavaScript} due to missing skills and the project scope. While this assumption still holds true, we now can better see how \textit{TypeScript} is almost a necessity in bigger applications. \textit{JavaScript} requires either a lot of extra documentation on how to use certain functions or a lot of care from the developers.
+
+\subsection{Integration of External Real-Time Data}
 
 One of the most important insights during development was that realtime transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
 
 To solve this, we implemented a sync thread that runs in parallel with the backend. After startup, this background task refreshes the stored connections every five minutes. Instead of querying the transport interface on every user action, relevant connections are imported and normalized continuously in the background.
 
-\subsection*{2. Definition of the Interface Between Frontend and Backend}
+\subsection{Definition of the Interface Between Frontend and Backend}
 
 The file \texttt{api-endpoints.md} was created early because the short implementation time required a clear interface contract for parallel work across frontend, backend, and database modelling. It specifies the routes, request bodies, response bodies, and relevant status information, allowing the teams to implement their parts without repeatedly renegotiating the interface.
 
-\subsection*{3. Modeling of the Betting Logic}
+\subsection{Modeling of the Betting Logic}
 
-Todo Paul
+Defining the betting model proved to be one of the demanding tasks of the conception phase as several competing requirements needed to be considered. A major concern was the potential for addictive behavior which had to be balanced against the goal of delivering an engaging user experience. This tension lead to the leaderboard system which adds a social factor to the application without involving real money.
 
 \section{Conclusion and Future Work}
 
