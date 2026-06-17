@@ -73,12 +73,12 @@ describe('bet', () => {
 
         const dropConnection = vi.fn()
         vi.spyOn(connection_store, 'createConnectionStore').mockImplementation(() => {
-            return {dropConnection}
+            return () => {return {dropConnection}}
         })
 
         const spendCoins = vi.fn()
         vi.spyOn(user_store, 'createUserStore').mockImplementation((a) => {
-            return {spendCoins}
+            return () => {return {spendCoins}}
         })
 
         vi.spyOn(auth_store, 'createAuthStore').mockImplementation(() => { return () => {return {isLoggedIn: true}}})
