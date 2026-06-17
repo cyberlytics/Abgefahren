@@ -234,12 +234,24 @@ Architecturally the frontend is split into a presentation, a store and an API la
 \begin{itemize}
     \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
     \item The store layer is composed of \textit{Pinia} \cite{pinia} stores, the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into stores improves the testability to ensure correct behavior of the frontend. 
-    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the JSON format and processed on store level.
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the \textit{JSON} format and processed on store level.
 \end{itemize}
 
-\subsubsection{Structure and Components}
+Testing in the frontend is done with the \textit{vitest} \cite{vitest} testing framework. It allows for testing of \textit{vue} components as well as \textit{JavasSript} modules. It comes with its own extensive mocking functionality, thus additional dependencies for mocking are not needed.
 
-Todo Paul + David
+The REST-API has been mocked with \textit{JSON} files, which share the names of the endpoints. This allows for independent testing of the api handlers.
+
+\subsubsection{Structure and Components}
+The frontend source files are divided into folders. Their structure mirrors the layer architecture which improves maintainability as it enforces a separation of the different layers. In the following, the structure of the most important files and folders will be laid out concisely:
+\begin{itemize}
+	\item \textbf{src/main.js} Entry point for the \textit{vue} app. Contains the instantiation of the api layer, injection of dependencies and router setup.
+	\item \textbf{src/App.vue} Common layout for all views
+	\item \textbf{src/views} Contains the aforementioned views. These are the pages the player interacts with.
+	\item \textbf{src/components} Contains the \textit{vue} components. They make up smaller elements of views and can contain their own logic.
+	\item \textbf{src/stores} Contains \textit{pinia} stores which contain most logic
+	\item \textbf{src/api} Contains the api layer classes which interact with the REST-API
+	\item \textbf{public/api} Contains a mock of the REST-API and is intended for testing the frontend
+\end{itemize}
 
 \begin{figure}[H]
     \centering
