@@ -202,7 +202,6 @@ The main objective is to entertain users and give them the opportunity to transf
 For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have becoming more popular. Therefore, it is not surprising that there are already existing applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences. Every Application which we are looking at is for free and covers whole germany. Like at bahn.bet \cite{bahnbet}, 
 but on this Site you can bet on every train connection in Germany, and other stuff like, fuel price trends. Another example is the app welche-partei.de \cite{whichparty}, where you can bet which person belongs to which political party, again focused on whole germany. Both are fun apps but none of them is focused on a local scale. Abgefahren is unique in its focus on local and personal oriented betting. With that focus, we can offer a whole new experience of joy for the users. 
 Because they can bet on their own train connection, which they are personally affected by. This makes the experience more personal and fun, because they can directly relate to the bet and the outcome. 
-Todo Jacob
 
 \section{Architectural Goals}
 
@@ -270,10 +269,10 @@ Todo Jacob
 Data exchange between frontend and backend is restricted to a single REST interface. This interface contains GET endpoints for reading and POST endpoints for manipulating data.
 
 \begin{description}[style=standard]
-    \item[POST /auth/login] 
-    Todo Jacob
-    \item[POST /auth/logout] 
-    Todo Jacob
+    \item[POST /auth/login]
+    Authenticates a user by verifying their credentials against the database and returns a newly generated authentication token if the credentials are valid. 
+    \item[POST /auth/logout]
+    Invalidates the current user's authentication token, by setting it to null in the database, effectively terminating the active session.
     \item[POST /users] 
     Todo Jannis
     \item[GET /users] 
@@ -297,13 +296,13 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[GET /bets/completed] 
     Todo Jannis
     \item[POST /counter-bets] 
-    Todo Jacob
+    Places a counter-bet against an existing bet, ensuring the connection is still open, the user has not already placed a counter-bet on the same bet, and the stake does not exceed the maximum of 20 coins.
     \item[GET /counter-bets/betable] 
-    Todo Jacob
+    Returns all bets available for counter betting, filtered to exclude the current user's own bets and bets that are already closed for counter betting.
     \item[GET /counter-bets/open] 
-    Todo Jacob
+    Retrieves all counter-bets placed by the current user whose associated connection is still oben or in progress.
     \item[GET /counter-bets/completed] 
-    Todo Jacob
+    Returns all completed counter-bets of the current user, including a dynamically calculated resuld based on whether the train arrived on time within a 6-minute threshold.
     \item[GET /leaderboard]
     Returns the current leaderboard with the top ranked users.
 \end{description}
