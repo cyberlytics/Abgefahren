@@ -245,31 +245,53 @@ The application is structured as a three-layer architecture consisting of fronte
 
 \subsection{Frontend}
 
+\subsubsection{Architectural Decisions}
+
+The frontend utilizes \textit{Vue.js} \cite{vuejs} to create a codebase of composable components and views that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
+This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used the central build tool as it provides a development server with hot module replacement and is a efficient bundler for production builds.
+This improves the development experience even further. 
+
+For the underlying logic \textit{JavaScript} has been chosen over \textit{TypeScript} \cite{typescript} as the development team
+had no prior experience with \textit{TypeScript}. Furthermore the scope of the project is small enough that the shortcomings of \textit{JavaScript} do not impede the project's success.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=.9\linewidth]{bets_overview.png}
+	\caption{Betting page on the website for placing bets on train connections.}
+	\label{fig:frontend-bets-overview-page}
+\end{figure}
+
+Architecturally the frontend is split into a presentation, a store and an API layer, closely resembling a typical three layer architecture:
+\begin{itemize}
+    \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
+    \item The store layer is composed of \textit{Pinia} \cite{pinia} stores, the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into stores improves the testability to ensure correct behavior of the frontend. 
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the \textit{JSON} format and processed on store level.
+\end{itemize}
+
+Testing in the frontend is done with the \textit{vitest} \cite{vitest} testing framework. It allows for testing of \textit{vue} components as well as \textit{JavasSript} modules. It comes with its own extensive mocking functionality, thus additional dependencies for mocking are not needed.
+
+The REST-API has been mocked with \textit{JSON} files, which share the names of the endpoints. This allows for independent testing of the api handlers.
+
 \subsubsection{Structure and Components}
-
-Todo Paul + David
-
-\begin{figure}[H]
-    \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for betting page image
-        }%
-    }
-    \caption{Betting page on the website for placing bets on train connections.}
-    \label{fig:frontend-betting-page}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for counter-bet page image
-        }%
-    }
-    \caption{Betting page on the website for placing counter-bets on individual bets.}
-    \label{fig:frontend-counter-bet-page}
-\end{figure}
+The frontend source files are divided into folders. Their structure mirrors the layer architecture which improves maintainability as it enforces a separation of the different layers. In the following, the structure of the most important files and folders will be laid out concisely:
+\begin{description}
+	\item[src/main.js]
+	Entry point for the \textit{Vue.js} app. Contains the instantiation of the API layer, injection of dependencies and router setup.
+	\item[src/App.vue]
+	Common layout for all views
+	\item[src/utils.js]
+	Commonly used utility functions for all layers
+	\item[src/views]
+	Contains the aforementioned views. These are the pages the player interacts with.
+	\item[src/components]
+	Contains the \textit{Vue.js} components. They make up smaller elements of views and can contain their own logic.
+	\item[src/stores]
+	Contains \textit{Pinia} stores which contain most logic
+	\item[src/api]
+	Contains the API layer classes which interact with the REST-API
+	\item[public/api]
+	Contains a mock of the REST-API and is intended for testing the frontend
+\end{description}
 
 \subsection{Backend}
 
@@ -365,7 +387,7 @@ Todo Paul + David
 
 %%% Previous TechReps
 
-\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
+% \nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
 % \nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
 % \nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
 % \nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
