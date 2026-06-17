@@ -29,8 +29,19 @@ export const createUserStore = (user_api) => defineStore('user', () => {
         return true;
     }
 
+    function spendCoins(wager) {
+        const updated = current.value.available_coins - wager;
+
+        if (updated < 0) {
+            current.value.available_coins = 0;
+        } else {
+            current.value.available_coins = updated;
+        }
+    }
+
     return {
         current,
         fetchCurrent,
+        spendCoins,
     }
 })

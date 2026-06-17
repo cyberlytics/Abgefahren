@@ -13,13 +13,7 @@ export function auth_api(apiUrl) {
                 console.error(`Response status: ${response.status}`);
             }
 
-            const data = await response.json();
-
-            if (typeof data.api_key !== "string" || data.api_key.length === 0) {
-                throw new Error("Login response does not contain an API key.");
-            }
-
-            return data.api_key;
+            return response;
         } catch (error) {
             console.error(error.message);
         }
@@ -37,15 +31,38 @@ export function auth_api(apiUrl) {
                 console.error(`Response status: ${response.status}`);
             }
 
-            return false;
+            const data = await response.json();
+
+            return data.ok;
         } catch (error) {
             console.error(error.message);
         }
         return false;
     }
 
+    async function create(username, password) {
+        try {
+            const response = await fetch(apiUrl + "/users", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({username: username, password: password }),
+            });
+
+            if (!response.ok) {
+                console.error(`Response status: ${response.status}`);
+            }
+
+            return response;
+        } catch (error) {
+            console.error(error.message);
+        }
+    }
+
     return {
         login,
-        logout
+        logout,
+        create
     }
 }

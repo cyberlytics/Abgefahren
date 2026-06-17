@@ -11,6 +11,7 @@ import BottomNavBar from "@/components/BottomNavBar.vue";
 import Login from "@/views/Login.vue";
 import HeaderBarLogin from "@/components/HeaderBarLogin.vue";
 import Bets from "@/views/Bets.vue";
+import CreateAccount from "@/views/CreateAccount.vue";
 import {createPinia} from "pinia";
 import {createAuthStore} from "@/stores/auth.js";
 import {createConnectionStore} from "@/stores/connection.js";
@@ -38,7 +39,7 @@ const router = createRouter({
         {
             path: '/',
             name: 'Default',
-            redirect: '/leaderboard',
+            redirect: '/login',
             meta: { authRequired: false },
         },
         {
@@ -97,6 +98,15 @@ const router = createRouter({
             components: {
                 header: HeaderBarLogin,
                 default: Login,
+            },
+            meta: { authRequired: false },
+        },
+        {
+            path: '/createaccount',
+            name: 'Create Account',
+            components: {
+                header: HeaderBarLogin,
+                default: CreateAccount,
             },
             meta: { authRequired: false },
         }
