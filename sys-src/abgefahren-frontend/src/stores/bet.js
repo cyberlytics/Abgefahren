@@ -50,8 +50,8 @@ export const createBetStore = (bet_api, conn_api, user_api, auth_api) => defineS
         if (code < 200 || code >= 300) {
             placedError.value = "Failed to place bet!"
         } else {
-            const userStore = createUserStore(user_api, auth_api)
-            const connectionStore = createConnectionStore(conn_api, auth_api)
+            const userStore = createUserStore(user_api, auth_api)()
+            const connectionStore = createConnectionStore(conn_api, auth_api)()
 
             connectionStore.dropConnection(connectionId)
             userStore.spendCoins(bet.amount)
