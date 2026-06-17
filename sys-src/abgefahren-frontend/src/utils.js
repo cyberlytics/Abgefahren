@@ -8,7 +8,6 @@ function convertUtcString(utc) {
             str
         }
     } else {
-        console.error(utc)
         return {
             date: undefined,
             str: undefined,

@@ -1,10 +1,10 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
-import {useAuthStore} from "@/main.js";
 import {convertConnections} from "@/utils.js";
+import {createAuthStore} from "@/stores/auth.js";
 
-export const createConnectionStore = (api) => defineStore('connection', () => {
-    const authStore = useAuthStore()
+export const createConnectionStore = (api, auth_api) => defineStore('connection', () => {
+    const authStore = createAuthStore(auth_api)()
 
     console.log(api)
 

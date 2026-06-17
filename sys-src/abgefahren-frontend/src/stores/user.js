@@ -1,11 +1,9 @@
 import {defineStore} from "pinia";
 import {ref} from "vue";
-import {useAuthStore} from "@/main.js";
+import {createAuthStore} from "@/stores/auth.js";
 
-export const createUserStore = (user_api) => defineStore('user', () => {
-    const authStore = useAuthStore();
-
-    console.log(user_api)
+export const createUserStore = (user_api, auth_api) => defineStore('user', () => {
+    const authStore = createAuthStore(auth_api)();
 
     const current = ref({
         username: "",
