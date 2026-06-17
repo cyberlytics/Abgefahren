@@ -221,6 +221,22 @@ The application is structured as a three-layer architecture consisting of fronte
 
 \subsection{Frontend}
 
+\subsubsection{Architectural Desicions}
+
+The frontend utilizes the \textit{Vue.js component framework} \cite{vuejs} to create a codebase that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
+This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used the central build tool as it provides a development server with hot module replacement and is a efficient bundler for production builds.
+This improves the development experience even further. 
+
+For the underlying logic \textit{JavaScript} has been chosen over \textit{TypeScript} \cite{typescript} as the development team
+had no prior experience with \textit{TypeScript}. Furthermore the scope of the project is small enough that the shortcomings of \textit{JavaScript} do not impede the project's success.
+
+Architecturally the frontend is split into a presentation, a store and an API layer, closely resembling a typical three layer architecture:
+\begin{itemize}
+    \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
+    \item The store layer is composed of \textit{Pinia} \cite{pinia} as it is the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into the stores improves the testability to ensure correct behavior of the frontend. 
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints requiring no third party dependencies. Sent and received messages are in the JSON format and processed on store level.
+\end{itemize}
+
 \subsubsection{Structure and Components}
 
 Todo Paul + David
@@ -335,7 +351,7 @@ Todo Paul + David
 
 %%% Previous TechReps
 
-\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
+% \nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
 % \nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
 % \nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
 % \nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}
