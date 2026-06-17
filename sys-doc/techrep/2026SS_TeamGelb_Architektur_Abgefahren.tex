@@ -199,7 +199,7 @@ Train delays are a recurring characteristic of passenger rail transport in Germa
 The main objective is to entertain users and give them the opportunity to transform frustration about Deutsche Bahn delays into a playful activity. The concept is intentionally limited to virtual coins and does not involve any real-money transactions. Daily ranking information is provided through a leaderboard that is reset once per day.
 
 \section{Related Work}
-For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have becoming more popular. Therefore, it is not surprising that there are already existing applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences. Every Application which we are looking at is for free and covers whole germany. Like at bahn.bet \cite{bahnbet}, 
+For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have becom more popular. Therefore, it is not surprising that there are already existing applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences. Every Application which we are looking at is for free and covers whole germany. Like at bahn.bet \cite{bahnbet}, 
 but on this Site you can bet on every train connection in Germany, and other stuff like, fuel price trends. Another example is the app welche-partei.de \cite{whichparty}, where you can guess which person belongs to which political party, again focused on whole germany. Both are fun apps but none of them is focused on a local scale. Abgefahren is unique in its focus on local and personal oriented betting. With that focus, we can offer a whole new experience of joy for the users. 
 Because they can bet on their own train connection, which they are personally affected by. This makes the experience more personal and fun, because they can directly relate to the bet and the outcome. 
 
@@ -286,19 +286,19 @@ Data exchange between frontend and backend is restricted to a single REST interf
     Todo Jannis
     \item[GET /users] 
     Todo Jannis
-    \item[GET /users/{user\_id}] 
+    \item[GET /users/\{{user\_id}\}] 
     Todo Jannis
     \item[GET /connections]
     Returns all train connections, including entries that are no longer available for betting.
     \item[GET /connections/betable]
     Returns only connections that are still open for betting and have not yet been used.
-    \item[GET /connections/{connection\_id}]
+    \item[GET /connections/\{{connection\_id}\}]
     Returns one connection by its ID, including its current status.
-    \item[GET /connections/{connection\_id}/last-train-station]
+    \item[GET /connections/\{{connection\_id}\}/last-train-station]
     Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
     Todo Jannis
-    \item[GET /bets/{base\_bet\_id}] 
+    \item[GET /bets/\{{base\_bet\_id}\}] 
     Todo Jannis
     \item[GET /bets/open] 
     Todo Jannis
