@@ -9,7 +9,7 @@ from services.vag.client import get_departures, get_stations
 
 
 async def find_station(name: str) -> dict:
-	# Keep station lookup simple and use the first API hit.
+	#use the first API hit.
     result = await get_stations(name)
     stations = result.get("Haltestellen") or []
     if not stations:
@@ -37,12 +37,3 @@ async def fetch_connections(station_name: str = "Nürnberg Hbf", timespan: int =
             start=1,
         )
     ]
-
-
-async def fetch_connection_by_id(vgn_connection_id: str, station_name: str = "Nürnberg Hbf") -> dict | None:
-	# Reuse the normal fetch path and search the resulting connections by id.
-    connections = await fetch_connections(station_name=station_name, timespan=1440, limit=500)
-    for connection in connections:
-        if connection.get("vgn_connection_id") == vgn_connection_id:
-            return connection
-    return None
