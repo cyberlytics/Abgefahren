@@ -196,15 +196,39 @@ Todo Jacob
 
 \subsection{System Context}
 
-Todo David
+The system has only one user role. This role is called player.
+A player is allowed the following actions:
+\begin{itemize}
+	\item \textbf{Register:} Creating a new account
+	\item \textbf{Log In:} Logging into the software
+	\item \textbf{View:} View available connections
+	\item \textbf{Bet:} Choose a connection and bet on it
+	\item \textbf{Counterbet:} Choose an existing bet and place a counter bet
+	\item \textbf{Review:} View all own open and resolved bets
+	\item \textbf{Leaderboard:} Compare to other players on a leaderboard
+\end{itemize}
+
+The system uses the VAG API(!) as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
+
+\textbf{Explicitly Excluded} from the system is:
+\begin{itemize}
+	\item An administrative role
+\end{itemize}
 
 \subsection{Constraints}
-
-Todo David
+\begin{itemize}
+	\item The system only works within the confines of the \textit{VGN} and on \textit{Regional Bahn} services. 
+	\item The available and won funds reset every day
+	\item The system uses a virtual currency which is not connected to real value
+\end{itemize}
 
 \subsection{Architectural Style}
-
-Todo David
+For the software, a three-tier architecture consisting of the following layers, has been chosen:
+\begin{itemize}
+	\item \textbf{Frontend:} Web application in Vue
+	\item \textbf{Backend:} Rest API in Python
+	\item \textbf{Persistence:} relational MySQL database
+\end{itemize}
 
 \section{Architecture of Abgefahren}
 
