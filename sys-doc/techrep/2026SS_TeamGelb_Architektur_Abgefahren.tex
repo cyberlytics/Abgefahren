@@ -287,11 +287,11 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[POST /auth/logout] 
     Todo Jacob
     \item[POST /users] 
-    Todo Jannis
+    Creates a new player account with user name, password, and an optional Base64-encoded profile picture. If the user name already exists, the request is rejected.
     \item[GET /users] 
-    Todo Jannis
-    \item[GET /users/{user\_id}] 
-    Todo Jannis
+    Returns the profile of the currently authenticated player. This endpoint is mainly used for the profile view after login.
+    \item[GET /users/{user\_id}]
+    Returns the public profile data of another player by user ID. This endpoint is used to display other players on the website.
     \item[GET /connections]
     Returns all train connections, including entries that are no longer available for betting.
     \item[GET /connections/betable]
@@ -301,13 +301,13 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[GET /connections/{connection\_id}/last-train-station]
     Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
-    Todo Jannis
+    Creates a new bet for the current player on an open connection.
     \item[GET /bets/{base\_bet\_id}] 
-    Todo Jannis
+    Returns a single bet by its identifier.
     \item[GET /bets/open] 
-    Todo Jannis
+    Returns all open bets of the authenticated player. These are bets whose transport connection has not yet reached.
     \item[GET /bets/completed] 
-    Todo Jannis
+    Returns all completed bets of the authenticated player. These are bets whose transport connection has already reached, and the bet is either won or lost.
     \item[POST /counter-bets] 
     Todo Jacob
     \item[GET /counter-bets/betable] 
@@ -322,15 +322,19 @@ Data exchange between frontend and backend is restricted to a single REST interf
 
 \subsection{Persistence}
 
-Todo Jannis
+For persistence in the production environment, Abgefahren uses a relational MySQL database. Communication with the database is implemented through SQLModel. Because an ORM-based approach is used, the application logic remains separated from raw SQL statements and the database schema can be represented through Python models.
+
+The structure of the persistence layer is illustrated in \autoref{fig:persistence-er-diagram}. The ER model is based on five central tables: \texttt{users}, \texttt{connections}, \texttt{connection\_train\_stations}, \texttt{bets}, and \texttt{counter\_bets}. These tables separate player data, imported transport data, and betting interactions, while linking them through foreign-key relationships.
+
+The \texttt{users} table stores the registered players of the platform. Each record contains the unique \texttt{username}, the optional \texttt{profile\_picture\_base64}, the current \texttt{api\_key}, and the \texttt{password\_hash}. This table forms the basis of all player-related relations in the betting model.
+
+Transport data is stored in the \texttt{connections} table. It contains the external \texttt{vgn\_connection\_id}, origin and destination names, planned and actual timestamps for departure and arrival, the line name, the current status, and the last update time. Since one connection can have multiple progress updates over time, the detailed station information is stored separately in \texttt{connection\_train\_stations}. Each entry in this table references one connection via \texttt{connection\_id} and stores the latest known station together with planned and actual arrival times.
+
+The actual game logic is represented by the \texttt{bets} and \texttt{counter\_bets} tables. A record in \texttt{bets} links one user to one connection and stores the selected \texttt{bet\_type}, the chosen \texttt{stake\_coins}, and the placement timestamp \texttt{placed\_at}. A record in \texttt{counter\_bets} references an existing regular bet through \texttt{base\_bet\_id} and links it to another user through \texttt{user\_id}. In this way, the database model captures both direct bets on transport connections and competitive counter-bets between players.
 
 \begin{figure}[H]
     \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for ER diagram image
-        }%
-    }
+    \includegraphics[width=0.9\linewidth]{ermodel.png}
     \caption{ER diagram of the MySQL implementation.}
     \label{fig:persistence-er-diagram}
 \end{figure}
@@ -343,7 +347,9 @@ Todo Paul
 
 \subsection*{1. Integration of External Real-Time Data}
 
-Todo Jannis
+One of the most important insights during development was that realtime transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
+
+To solve this, we implemented a sync thread that runs in parallel with the backend. After startup, this background task refreshes the stored connections every five minutes. Instead of querying the transport interface on every user action, relevant connections are imported and normalized continuously in the background.
 
 \subsection*{2. Definition of the Interface Between Frontend and Backend}
 
