@@ -8,6 +8,7 @@ from api.schemas.users import UserCreate, UserResponse, UserProfileResponse, Use
 from db.base import get_session
 from db.crud.bets import read_bet_count, read_completed_bets, read_total_stake_coins
 from db.crud.users import read_user_by_uname, read_user_by_id, store_user
+from db.crud.auth import get_user_by_api_key
 from db.models.users import User
 
 router = APIRouter(prefix="/users", tags=["users"])

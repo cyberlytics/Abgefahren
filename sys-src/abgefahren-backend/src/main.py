@@ -27,9 +27,9 @@ def on_startup():
 	init_db()
 
 
-@app.on_event("startup")
-async def on_startup_sync():
-	asyncio.create_task(start_sync_loop())
+#@app.on_event("startup")
+#async def on_startup_sync():
+#	asyncio.create_task(start_sync_loop())
 
 
 app.include_router(api_router)
