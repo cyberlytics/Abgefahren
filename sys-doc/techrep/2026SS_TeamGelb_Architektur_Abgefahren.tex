@@ -221,9 +221,9 @@ The application is structured as a three-layer architecture consisting of fronte
 
 \subsection{Frontend}
 
-\subsubsection{Architectural Desicions}
+\subsubsection{Architectural Decisions}
 
-The frontend utilizes the \textit{Vue.js component framework} \cite{vuejs} to create a codebase that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
+The frontend utilizes \textit{Vue.js} \cite{vuejs} to create a codebase of composable components and views that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
 This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used the central build tool as it provides a development server with hot module replacement and is a efficient bundler for production builds.
 This improves the development experience even further. 
 
@@ -233,8 +233,8 @@ had no prior experience with \textit{TypeScript}. Furthermore the scope of the p
 Architecturally the frontend is split into a presentation, a store and an API layer, closely resembling a typical three layer architecture:
 \begin{itemize}
     \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
-    \item The store layer is composed of \textit{Pinia} \cite{pinia} as it is the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into the stores improves the testability to ensure correct behavior of the frontend. 
-    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints requiring no third party dependencies. Sent and received messages are in the JSON format and processed on store level.
+    \item The store layer is composed of \textit{Pinia} \cite{pinia} stores, the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into stores improves the testability to ensure correct behavior of the frontend. 
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the JSON format and processed on store level.
 \end{itemize}
 
 \subsubsection{Structure and Components}
