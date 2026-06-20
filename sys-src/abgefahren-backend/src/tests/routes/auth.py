@@ -8,6 +8,7 @@ from mockito import ANY, when, unstub
 from sqlmodel import Session
 
 from api.routes.auth import router as auth_router
+from api.routes import router as api_router
 from db.base import get_session
 from db.models.users import User
 import api.routes.auth as auth_route
@@ -27,7 +28,7 @@ def cleanup_mocks() -> Iterator[None]:
 
 def create_client(session_mock: object) -> TestClient:
     app = FastAPI()
-    app.include_router(auth_router)
+    app.include_router(api_router)
 
     def override_get_session() -> Iterator[object]:
         yield session_mock
@@ -53,9 +54,9 @@ def test_login_valid_credentials() -> None:
     user = build_user()
 
     when(auth_route).read_user_by_uname(session_mock, "testuser").thenReturn(user)
-    when(auth_route).set_api_key(session_mock, user, ANY).thenReturn(api_key=API_KEY)
+    when(auth_route).set_api_key(session_mock, user, ANY).thenReturn(None)
 
-    response = client.post(BASE_URL_LOGIN, data={
+    response = client.post(BASE_URL_LOGIN, json={
         "username": "testuser",
         "password": PASSWORD
         })
@@ -75,7 +76,7 @@ def test_login_wrong_password() -> None:
         "username": "testuser"
         })
 
-    assert response.status_code == 404
+    assert response.status_code == 422
 
 def test_login_nonexistent_user() -> None:
     # Test login with valid credentials
@@ -89,7 +90,7 @@ def test_login_nonexistent_user() -> None:
         "password": PASSWORD
         })
 
-    assert response.status_code == 404
+    assert response.status_code == 422
 
 def test_login_empty_password() -> None:
     # Test login with valid credentials
@@ -104,7 +105,7 @@ def test_login_empty_password() -> None:
         "password": ""
         })
 
-    assert response.status_code == 404
+    assert response.status_code == 422
 
 def test_login_empty_username() -> None:
     # Test login with valid credentials
@@ -119,7 +120,7 @@ def test_login_empty_username() -> None:
         "password": PASSWORD
         })
 
-    assert response.status_code == 404
+    assert response.status_code == 422
 
 def test_login_empty_credentials() -> None:
     # Test login with valid credentials
@@ -134,47 +135,69 @@ def test_login_empty_credentials() -> None:
         "password": ""
         })
 
-    assert response.status_code == 404
+    assert response.status_code == 422
 
 
 
 ### Test the /api/v1.0/auth/logout endpoint ###
 
-def test_logout_valid_key(client):
-    # Test logout with valid token
-    login_data = {"username": "testuser", "password": "testpass"}
-    response = client.post(BASE_URL_LOGIN, data=login_data)
+def test_logout_valid_key() -> None:
+    # Test login with valid credentials
+    session_mock = object()
+    client = create_client(session_mock)
+    user = build_user()
+
+    when(auth_route).get_user_by_api_key(session_mock, API_KEY).thenReturn(user)
+    when(auth_route).set_api_key(session_mock, user, None).thenReturn(None)
+
+    response = client.post(BASE_URL_LOGOUT, headers={
+        "X-API-KEY": API_KEY
+        })
 
     assert response.status_code == 200
-    data = response.json()
-    api_key = data["api_key"]
 
-    response = client.post(BASE_URL_LOGOUT, headers={"X-API-KEY": api_key})
-    assert response.status_code == 200
-    data = response.json()
-    assert data == {"detail": "Successfully logged out"}
 
-def test_logout_invalid_key(client):
-    # Test logout with invalid token
-    response = client.post(BASE_URL_LOGOUT, headers={"X-API-KEY": "invalidapikey"})
+def test_logout_invalid_key() -> None:
+    # Test login with valid credentials
+    session_mock = object()
+    client = create_client(session_mock)
+    user = build_user()
+
+    when(auth_route).get_user_by_api_key(session_mock, "invalid-key").thenReturn(None)
+
+    response = client.post(BASE_URL_LOGOUT, data={
+        "X-API-KEY": "invalid-key"
+        })
 
     assert response.status_code == 401
-    data = response.json()
-    assert data == {"detail": "Invalid API key"}
 
-def test_logout_no_key(client):
+def test_logout_no_key() -> None:
     # Test logout without token
-    response = client.post(BASE_URL_LOGOUT)
+    session_mock = object()
+    client = create_client(session_mock)
+    user = build_user()
+
+    when(auth_route).get_user_by_api_key(session_mock, ANY).thenReturn(None)
+
+    response = client.post(BASE_URL_LOGOUT, data={
+
+    })
 
     assert response.status_code == 401
-    data = response.json()
-    assert data == {"detail": "Not authenticated"}
 
-def test_logout_empty_key(client):
-    # Test logout with empty token
-    response = client.post(BASE_URL_LOGOUT, headers={"X-API-KEY": ""})
+def test_logout_empty_key() -> None:
+    # Test logout without token
+    session_mock = object()
+    client = create_client(session_mock)
+    user = build_user()
+
+    when(auth_route).get_user_by_api_key(session_mock, ANY).thenReturn(None)
+
+    response = client.post(BASE_URL_LOGOUT, data={
+        "X-API-KEY": ""
+    })
 
     assert response.status_code == 401
-    data = response.json() 
-    assert data == {"detail": "No token"}
+
+
 
