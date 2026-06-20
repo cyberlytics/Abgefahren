@@ -54,6 +54,8 @@ def place_counter_bet(
     # Stake not over 20
     if data.stake_coins > 20:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Maximum stake is 20 coins")
+    
+    return store_counter_bet(session, current_user.id, data.base_bet_id, data.stake_coins)
 
 @router.get("/betable", response_model=list[BetableBaseResponse])
 def get_betable(
