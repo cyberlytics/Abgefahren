@@ -15,6 +15,7 @@ from db.crud.counter_bets import (
     get_betable_base_bets,
     read_open_counter_bets,
     read_completed_counter_bets,
+    store_counter_bet,
 )
 from db.models.bets import Bet
 from db.models.connections import Connection
