@@ -138,7 +138,7 @@ def test_place_counter_bet_base_bet_not_found() -> None:
     session_mock = object()
     client = create_authenticated_client(session_mock)
     
-    when(counter_bets_route).read_bet_by_id(session_mock, 999).thenReturn(build_base_bet())
+    when(counter_bets_route).read_bet_by_id(session_mock, 999).thenReturn(None)
 
     response = client.post(BASE_URL, json={
         "base_bet_id": 999,
@@ -224,10 +224,7 @@ def test_get_open_success() -> None:
     session_mock = object()
     client = create_authenticated_client(session_mock)
 
-    when(counter_bets_route).read_bet_by_id(session_mock, 50).thenReturn(build_base_bet())
-    when(counter_bets_route).read_connection_by_id(session_mock, 5).thenReturn(build_connection(connection_id=5))
-    when(counter_bets_route).read_counter_bet_by_user_and_base(session_mock, 1, 50).thenReturn(None)
-    when(counter_bets_route).store_counter_bet(session_mock, 1, 50, 25).thenReturn(build_counter_bet(connection_id=6))
+    when(counter_bets_route).read_open_counter_bets(session_mock, 1).thenReturn([build_counter_bet(connection_id=5)])
 
     response = client.get(f"{BASE_URL}/open", headers={"X-API-KEY": API_KEY})
 
@@ -246,7 +243,7 @@ def test_get_open_unauthorized() -> None:
 
 def test_get_completed_won() -> None:
     session_mock = object()
-    client =create_authenticated_client(session_mock)
+    client = create_authenticated_client(session_mock)
 
     when(counter_bets_route).read_completed_counter_bets(session_mock, 1).thenReturn([{
         "id": 200,
