@@ -241,3 +241,53 @@ def test_get_open_unauthorized() -> None:
 
     assert response.status_code == 401
 
+
+### Test the /api/v1.0/counter-bets/completed endpoint ###
+
+def test_get_completed_won() -> None:
+    session_mock = object()
+    client =create_authenticated_client(session_mock)
+
+    when(counter_bets_route).read_completed_counter_bets(session_mock, 1).thenReturn([{
+        "id": 200,
+        "base_bet_id": 100,
+        "stake_coins": 20,
+        "placed_at": datetime(2026, 4, 28, 16, 10, tzinfo=timezone.utc),
+        "bet_type": "ON_TIME",
+        "arrival_planned_at": datetime(2026, 4, 28, 8, 30, tzinfo=timezone.utc),
+        "arrival_actual_at": datetime(2026, 4, 28, 8, 40, tzinfo=timezone.utc),  # 10 Min delay
+        "status": "ARRIVED",
+    }])
+
+    response = client.get(f"{BASE_URL}/completed", headers={"X-API-KEY": API_KEY})
+
+    assert response.status_code == 200
+    assert response.json()[0]["result"] == "WON" # ON_TIME lose -> Counter Bet wins
+
+def test_get_completed_won() -> None:
+    session_mock = object()
+    client =create_authenticated_client(session_mock)
+
+    when(counter_bets_route).read_completed_counter_bets(session_mock, 1).thenReturn([{
+        "id": 201,
+        "base_bet_id": 101,
+        "stake_coins": 20,
+        "placed_at": datetime(2026, 4, 28, 16, 10, tzinfo=timezone.utc),
+        "bet_type": "ON_TIME",
+        "arrival_planned_at": datetime(2026, 4, 28, 8, 30, tzinfo=timezone.utc),
+        "arrival_actual_at": datetime(2026, 4, 28, 8, 20, tzinfo=timezone.utc),  # 10 Min earlier
+        "status": "ARRIVED",
+    }])
+
+    response = client.get(f"{BASE_URL}/completed", headers={"X-API-KEY": API_KEY})
+
+    assert response.status_code == 200
+    assert response.json()[0]["result"] == "LOST" # Late wins -> Counter Bet lose
+
+def test_get_completed_unauthorized() -> None:
+    session_mock = object()
+    client =create_client(session_mock)
+
+    response = client.get(f"{BASE_URL}/completed")
+
+    assert response.status_code == 401
