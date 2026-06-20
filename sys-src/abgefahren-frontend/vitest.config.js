@@ -1,12 +1,14 @@
 import { fileURLToPath, URL } from 'node:url'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
+import {createRouterMatcher as path} from "vue-router";
 
 export default defineConfig({
     plugins: [vue()],
 
     test: {
         environment: 'jsdom',
+        setupFiles: './test_setup.js',
         coverage: {
             provider: 'v8',
             reporter: ['text', 'html'],
