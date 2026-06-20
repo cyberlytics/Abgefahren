@@ -1,6 +1,12 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
 
+export const constants = {
+    SUCCESS: 200,
+    FAILURE: 400,
+    CONFLICT: 409,
+}
+
 export const createAuthStore = (auth) => defineStore('auth', () => {
     const authToken = ref(localStorage.getItem('auth_token'));
     const isLoggedIn = computed(() => authToken.value !== null)
@@ -10,14 +16,14 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
             const response = await auth.login(username, password);
 
             if (!response.ok) {
-                console.error(`Response status: ${response.status}`);
+                console.error(`Login: Response status: ${response.status}`);
                 return false;
             }
 
             const data = await response.json();
 
             if (typeof data.api_key !== "string" || data.api_key.length === 0) {
-                console.error(`Response contained no API key: ${data}`);
+                console.error(`Login: Response contained no API key: ${data}`);
                 return false;
             }
 
@@ -46,23 +52,23 @@ export const createAuthStore = (auth) => defineStore('auth', () => {
     async function signup(username, password) {
         try {
             const response = await auth.create(username, password);
-            console.log('creation response' + response.status)
 
             if (response.status === 409) {
-                return 409
+                return constants.CONFLICT;
             }
 
             if (!response.ok) {
                 return response.status
             }
 
-            authToken.value = await auth.login(username, password);
-            localStorage.setItem('auth_token', authToken.value);
+            if (!await login(username, password)) {
+                return constants.FAILURE;
+            }
         } catch (error) {
             console.error(error);
-            return false;
+            return constants.FAILURE;
         }
-        return 200;
+        return constants.SUCCESS;
     }
 
     return {authToken, isLoggedIn, login, logout, signup}

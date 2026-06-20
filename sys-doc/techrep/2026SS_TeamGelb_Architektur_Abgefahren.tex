@@ -14,7 +14,7 @@
 \cstechrepAuthorListBib{Jacob Mekelburg and Paul L. Fröhlich and David M. Gerhardinger and Lukas Greiner and Jannis Stascheit and Christoph P. Neumann}
 
 % Capitalization: https://capitalizemytitle.com/style/Chicago/
-\cstechrepTitleTex{Abgefahren: A Cloud-Native Betting Site for Local Public Transport Connections in the VGN}
+\cstechrepTitleTex{Abgefahren: A Web-Based Betting Site for Local Public Transport Connections in the VGN}
 % IF you need manual linebreaks in the titel, then clone the title without linebreaks for BibTeX:
 \cstechrepTitleBib{{\cstechrepTitleTex}}
 
@@ -183,7 +183,9 @@
 \maketitle
 
 \begin{abstract}
-Todo Paul
+Abgefahren is a web based application which allows players to bet on regional public train connections in the Nuremberg metropolitan area on whether they are on time or delayed. Each day players can distribute a set of virtual coins on randomly selected connections. The player's goal is to maximize their winnings and be first place on the leaderboard.
+
+The webapp is composed of a frontend utilizing the \textit{Vue.js} \cite{vuejs} framework, a backend server written in \textit{Python} providing a JSON-based \textit{RESTful} \cite{restful} API and a \textit{MySQL} \cite{mysql} database holding the application data (players, connections and bets). All these components are containerized with \textit{Docker} and orchestrated via \textit{Docker Compose}. 
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
@@ -207,21 +209,45 @@ Because they can bet on their own train connection, which they are personally af
 
 \subsection{System Context}
 
-Todo David
+The system has only one user role. This role is called player.
+A player is allowed the following actions:
+\begin{itemize}
+	\item \textbf{Register:} Creating a new account
+	\item \textbf{Log In:} Logging into the software
+	\item \textbf{View:} View available connections
+	\item \textbf{Bet:} Choose a connection and bet on it
+	\item \textbf{Counterbet:} Choose an existing bet and place a counter bet
+	\item \textbf{Review:} View all own open and resolved bets
+	\item \textbf{Leaderboard:} Compare to other players on a leaderboard
+\end{itemize}
+
+The system uses the VAG API(!) as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
+
+\textbf{Explicitly Excluded} from the system is:
+\begin{itemize}
+	\item An administrative role
+\end{itemize}
 
 \subsection{Constraints}
-
-Todo David
+\begin{itemize}
+	\item The system only works within the confines of the \textit{VGN} and on \textit{Regional Bahn} services. 
+	\item The available and won funds reset every day
+	\item The system uses a virtual currency which is not connected to real value
+\end{itemize}
 
 \subsection{Architectural Style}
-
-Todo David
+For the software, a three-tier architecture consisting of the following layers, has been chosen:
+\begin{itemize}
+	\item \textbf{Frontend:} Web application in Vue
+	\item \textbf{Backend:} Rest API in Python
+	\item \textbf{Persistence:} relational MySQL database
+\end{itemize}
 
 \section{Architecture of Abgefahren}
 
 \subsection{Technology Stack}
 
-The application is structured as a three-layer architecture consisting of frontend, backend and persistence. All three layers are packaged in separate Docker containers \cite{ionosdocker} and are started through Docker Compose \cite{docker}. The frontend is implemented with Vue.js \cite{vuejs} and JavaScript and is executed through the Node.js runtime \cite{nodejs}. The backend is implemented in Python \cite{python} and exposes its logic through FastAPI \cite{fastapi}, while SQLModel \cite{sqlmodel} is used as the object-relational mapping layer between application code and the relational database. Process startup in the Python environment is handled through uv \cite{uv}, and the web application is served by Uvicorn \cite{uvicorn}. Persistent data is stored in MySQL \cite{mysql}. The interaction of the selected technologies are shown in Figure~\ref{fig:technology-stack}.
+The application is structured as a three-layer architecture consisting of frontend, backend and persistence. All three layers are packaged in separate Docker containers \cite{ionosdocker} and are started through Docker Compose \cite{docker}. The frontend is implemented with JavaScript and Vue.js \cite{vuejs}, the latter becoming increasingly popular among web developers. The backend is implemented in Python \cite{python} and exposes its logic through FastAPI \cite{fastapi}, while SQLModel \cite{sqlmodel} is used as the object-relational mapping layer between application code and the relational database. Process startup in the Python environment is handled through uv \cite{uv}, and the web application is served by Uvicorn \cite{uvicorn}. Persistent data is stored in MySQL \cite{mysql}. The interaction of the selected technologies are shown in Figure~\ref{fig:technology-stack}.
 
 \begin{figure}[H]
     \centering
@@ -232,31 +258,53 @@ The application is structured as a three-layer architecture consisting of fronte
 
 \subsection{Frontend}
 
+\subsubsection{Architectural Decisions}
+
+The frontend utilizes \textit{Vue.js} \cite{vuejs} to create a codebase of composable components and views that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
+This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used the central build tool as it provides a development server with hot module replacement and is a efficient bundler for production builds.
+This improves the development experience even further. 
+
+For the underlying logic \textit{JavaScript} has been chosen over \textit{TypeScript} \cite{typescript} as the development team
+had no prior experience with \textit{TypeScript}. Furthermore the scope of the project is small enough that the shortcomings of \textit{JavaScript} do not impede the project's success.
+
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=.8\linewidth]{bets_overview.png}
+	\caption{Betting page on the website for placing bets on train connections.}
+	\label{fig:frontend-bets-overview-page}
+\end{figure}
+
+Architecturally the frontend is split into a presentation, a store and an API layer, closely resembling a typical three layer architecture:
+\begin{itemize}
+    \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
+    \item The store layer is composed of \textit{Pinia} \cite{pinia} stores, the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into stores improves the testability to ensure correct behavior of the frontend. 
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the \textit{JSON} format and processed on store level.
+\end{itemize}
+
+Testing in the frontend is done with the \textit{vitest} \cite{vitest} testing framework. It allows for testing of \textit{vue} components as well as \textit{JavasSript} modules. It comes with its own extensive mocking functionality, thus additional dependencies for mocking are not needed.
+
+The REST-API has been mocked with \textit{JSON} files, which share the names of the endpoints. This allows for independent testing of the api handlers.
+
 \subsubsection{Structure and Components}
-
-Todo Paul + David
-
-\begin{figure}[H]
-    \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for betting page image
-        }%
-    }
-    \caption{Betting page on the website for placing bets on train connections.}
-    \label{fig:frontend-betting-page}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for counter-bet page image
-        }%
-    }
-    \caption{Betting page on the website for placing counter-bets on individual bets.}
-    \label{fig:frontend-counter-bet-page}
-\end{figure}
+The frontend source files are divided into folders. Their structure mirrors the layer architecture which improves maintainability as it enforces a separation of the different layers. In the following, the structure of the most important files and folders will be laid out concisely:
+\begin{description}
+	\item[src/main.js]
+	Entry point for the \textit{Vue.js} app. Contains the instantiation of the API layer, injection of dependencies and router setup.
+	\item[src/App.vue]
+	Common layout for all views
+	\item[src/utils.js]
+	Commonly used utility functions for all layers
+	\item[src/views]
+	Contains the aforementioned views. These are the pages the player interacts with.
+	\item[src/components]
+	Contains the \textit{Vue.js} components. They make up smaller elements of views and can contain their own logic.
+	\item[src/stores]
+	Contains \textit{Pinia} stores which contain most logic
+	\item[src/api]
+	Contains the API layer classes which interact with the REST-API
+	\item[public/api]
+	Contains a mock of the REST-API and is intended for testing the frontend
+\end{description}
 
 \subsection{Backend}
 
@@ -283,11 +331,11 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[POST /auth/logout]
     Invalidates the current user's authentication token, by setting it to null in the database, effectively terminating the active session.
     \item[POST /users] 
-    Todo Jannis
+    Creates a new player account with user name, password, and an optional Base64-encoded profile picture. If the user name already exists, the request is rejected.
     \item[GET /users] 
-    Todo Jannis
-    \item[GET /users/\{{user\_id}\}] 
-    Todo Jannis
+    Returns the profile of the currently authenticated player. This endpoint is mainly used for the profile view after login.
+    \item[GET /users/{user\_id}]
+    Returns the public profile data of another player by user ID. This endpoint is used to display other players on the website.
     \item[GET /connections]
     Returns all train connections, including entries that are no longer available for betting.
     \item[GET /connections/betable]
@@ -297,13 +345,13 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[GET /connections/\{{connection\_id}\}/last-train-station]
     Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
-    Todo Jannis
-    \item[GET /bets/\{{base\_bet\_id}\}] 
-    Todo Jannis
+    Creates a new bet for the current player on an open connection.
+    \item[GET /bets/{base\_bet\_id}] 
+    Returns a single bet by its identifier.
     \item[GET /bets/open] 
-    Todo Jannis
+    Returns all open bets of the authenticated player. These are bets whose transport connection has not yet reached.
     \item[GET /bets/completed] 
-    Todo Jannis
+    Returns all completed bets of the authenticated player. These are bets whose transport connection has already reached, and the bet is either won or lost.
     \item[POST /counter-bets] 
     Places a counter-bet against an existing bet, ensuring the connection is still open, the user has not already placed a counter-bet on the same bet, and the stake does not exceed the maximum of 20 coins.
     \item[GET /counter-bets/betable] 
@@ -318,44 +366,57 @@ Data exchange between frontend and backend is restricted to a single REST interf
 
 \subsection{Persistence}
 
-Todo Jannis
+For persistence in the production environment, Abgefahren uses a relational MySQL database. Communication with the database is implemented through SQLModel. Because an ORM-based approach is used, the application logic remains separated from raw SQL statements and the database schema can be represented through Python models.
+
+The structure of the persistence layer is illustrated in \autoref{fig:persistence-er-diagram}. The ER model is based on five central tables: \texttt{users}, \texttt{connections}, \texttt{connection\_train\_stations}, \texttt{bets}, and \texttt{counter\_bets}. These tables separate player data, imported transport data, and betting interactions, while linking them through foreign-key relationships.
+
+The \texttt{users} table stores the registered players of the platform. Each record contains the unique \texttt{username}, the optional \texttt{profile\_picture\_base64}, the current \texttt{api\_key}, and the \texttt{password\_hash}. This table forms the basis of all player-related relations in the betting model.
+
+Transport data is stored in the \texttt{connections} table. It contains the external \texttt{vgn\_connection\_id}, origin and destination names, planned and actual timestamps for departure and arrival, the line name, the current status, and the last update time. Since one connection can have multiple progress updates over time, the detailed station information is stored separately in \texttt{connection\_train\_stations}. Each entry in this table references one connection via \texttt{connection\_id} and stores the latest known station together with planned and actual arrival times.
+
+The actual game logic is represented by the \texttt{bets} and \texttt{counter\_bets} tables. A record in \texttt{bets} links one user to one connection and stores the selected \texttt{bet\_type}, the chosen \texttt{stake\_coins}, and the placement timestamp \texttt{placed\_at}. A record in \texttt{counter\_bets} references an existing regular bet through \texttt{base\_bet\_id} and links it to another user through \texttt{user\_id}. In this way, the database model captures both direct bets on transport connections and competitive counter-bets between players.
 
 \begin{figure}[H]
     \centering
-    \fbox{%
-        \parbox[c][5cm][c]{0.85\linewidth}{%
-            \centering Placeholder for ER diagram image
-        }%
-    }
+    \includegraphics[width=0.9\linewidth]{ermodel.png}
     \caption{ER diagram of the MySQL implementation.}
     \label{fig:persistence-er-diagram}
 \end{figure}
 
-\section{Betting Procedure}
-
-Todo Paul
-
 \section{Lessons Learned}
 
-\subsection*{1. Integration of External Real-Time Data}
+\subsection{TypeScript over JavaScript}
 
-Todo Jannis
+As already mentioned, the frontend did not use the more type safe language \textit{TypeScript} in favor of \textit{JavaScript} due to missing skills and the project scope. While this assumption still holds true, we now can better see how \textit{TypeScript} is almost a necessity in bigger applications. \textit{JavaScript} requires either a lot of extra documentation on how to use certain functions or a lot of care from the developers.
 
-\subsection*{2. Definition of the Interface Between Frontend and Backend}
+\subsection{Integration of External Real-Time Data}
+
+One of the most important insights during development was that realtime transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
+
+To solve this, we implemented a sync thread that runs in parallel with the backend. After startup, this background task refreshes the stored connections every five minutes. Instead of querying the transport interface on every user action, relevant connections are imported and normalized continuously in the background.
+
+\subsection{Definition of the Interface Between Frontend and Backend}
 
 The file \texttt{api-endpoints.md} was created early because the short implementation time required a clear interface contract for parallel work across frontend, backend, and database modelling. It specifies the routes, request bodies, response bodies, and relevant status information, allowing the teams to implement their parts without repeatedly renegotiating the interface.
 
-\subsection*{3. Modeling of the Betting Logic}
+\subsection{Modeling of the Betting Logic}
 
-Todo Paul
+Defining the betting model proved to be one of the demanding tasks of the conception phase as several competing requirements needed to be considered. A major concern was the potential for addictive behavior which had to be balanced against the goal of delivering an engaging user experience. This tension lead to the leaderboard system which adds a social factor to the application without involving real money.
 
 \section{Conclusion and Future Work}
 
-Todo Paul + David
+In summary, the current state of \textit{Abgefahren} is satisfactory as it resembles a functional betting app for connections in the Nuremberg metropolitan area. All self-imposed \textit{MUST} criteria have been fulfilled as well as most \textit{SHOULD} and \textit{COULD} features. Furthermore, most decisions on an architectural level supported the project's success and were implemented effectively by the team.
+
+In the future, the project could receive several extensions to improve the player experience:
+\begin{description}
+	\item[Player Statistics] Add statistics to the player's profile page and replace the mock data of the current version. Navigating to other profile pages would complement this nicely.
+	\item[Larger Scope] Increase the scope of the available connections to cover a larger area, e.g. all of Germany, as well as extending available connections to more types of public transport, like buses and long distance trains. This would require further data sources.
+	\item[Bookmaking] Calculate odds based on historical data and scale the payout rates accordingly, mirroring the model used in sports betting.
+\end{description}
 
 %%% Previous TechReps
 
-\nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
+% \nocite{ModA-TR-2023SS-WAE-TeamWeiss-Neunerln} % Todo: comments this line out if it is the final build
 % \nocite{ModA-TR-2023SS-BDCC-TeamRot-CompVisPipeline}
 % \nocite{ModA-TR-2023SS-BDCC-TeamBlau-NauticalNonsense}
 % \nocite{ModA-TR-2023SS-BCN-TeamGruen-TorpedoTactics}

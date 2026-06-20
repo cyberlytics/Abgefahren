@@ -6,17 +6,39 @@ from sqlmodel import Session
 
 from api.schemas.users import UserCreate, UserResponse, UserProfileResponse, UserPublicResponse
 from db.base import get_session
-from db.crud.auth import get_user_by_api_key
+from db.crud.bets import read_bet_count, read_completed_bets, read_total_stake_coins
 from db.crud.users import read_user_by_uname, read_user_by_id, store_user
+from db.crud.auth import get_user_by_api_key
 from db.models.users import User
 
 router = APIRouter(prefix="/users", tags=["users"])
 
-# Static placeholders until the final coin logic is defined.
 DEFAULT_AVAILABLE_COINS = 50
-DEFAULT_REWARD_COINS = 0
-DEFAULT_BET_COUNT = 0
 DEFAULT_COUNTER_BETS_SPEND_COINS = 0
+
+
+def get_reward_coins(session: Session, user_id: int) -> int:
+    reward_coins = 0
+    for bet in read_completed_bets(session, user_id):
+        outcome = "LATE"
+        if bet["status"] == "ARRIVED":
+            planned = bet["arrival_planned_at"]
+            actual = bet["arrival_actual_at"]
+            if actual and planned and (actual - planned).total_seconds() < 360:
+                outcome = "ON_TIME"
+
+        if bet["bet_type"] == outcome:
+            reward_coins += bet["stake_coins"] * 2
+
+    return reward_coins
+
+
+def get_available_coins(session: Session, user_id: int) -> int:
+    return DEFAULT_AVAILABLE_COINS - read_total_stake_coins(session, user_id)
+
+
+def get_bet_count(session: Session, user_id: int) -> int:
+    return read_bet_count(session, user_id)
 
 
 def get_current_user(
@@ -58,7 +80,7 @@ def create_user(
     password_hash = hashlib.sha256(user_in.password.encode()).hexdigest()
     
     # Insert user. The auth module can later issue and rotate API keys.
-    store_user(
+    user = store_user(
         session=session,
         username=user_in.username,
         password_hash=password_hash,
@@ -67,10 +89,10 @@ def create_user(
     )
     
     return UserResponse(
-        username=user_in.username,
+        username=user.username,
         available_coins=DEFAULT_AVAILABLE_COINS,
-        reward_coins=DEFAULT_REWARD_COINS,
-        profile_picture_base64=user_in.profile_picture_base64
+        reward_coins=0,
+        profile_picture_base64=user.profile_picture_base64
     )
 
 
@@ -83,9 +105,9 @@ def get_own_profile(
 ):
     return UserProfileResponse(
         username=current_user.username,
-        available_coins=DEFAULT_AVAILABLE_COINS,
-        reward_coins=DEFAULT_REWARD_COINS,
-        bet_count=DEFAULT_BET_COUNT,
+        available_coins=get_available_coins(session, current_user.id),
+        reward_coins=get_reward_coins(session, current_user.id),
+        bet_count=get_bet_count(session, current_user.id),
         counter_bets_spend_coins=DEFAULT_COUNTER_BETS_SPEND_COINS,
         profile_picture_base64=current_user.profile_picture_base64
     )
@@ -108,5 +130,5 @@ def get_public_profile(
     return UserPublicResponse(
         username=user.username,
         profile_picture_base64=user.profile_picture_base64,
-        reward_coins=DEFAULT_REWARD_COINS
+        reward_coins=get_reward_coins(session, user.id)
     )

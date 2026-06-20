@@ -1,10 +1,12 @@
 import {defineStore} from "pinia";
 import {computed, ref} from "vue";
-import {useAuthStore, useConnectionStore, useUserStore} from "@/main.js";
 import {convertConnections} from "@/utils.js";
+import {createAuthStore} from "@/stores/auth.js";
+import {createUserStore} from "@/stores/user.js";
+import {createConnectionStore} from "@/stores/connection.js";
 
-export const createBetStore = (bet_api, conn_api) => defineStore('bet', () => {
-    const authStore = useAuthStore();
+export const createBetStore = (bet_api, conn_api, user_api, auth_api) => defineStore('bet', () => {
+    const authStore = createAuthStore(auth_api)();
 
     const openBets = ref([])
     const resolvedBets = ref([])
@@ -19,8 +21,6 @@ export const createBetStore = (bet_api, conn_api) => defineStore('bet', () => {
             const open = await bet_api.getOpenBets(authStore.authToken)
             for (const bet of open) {
                 const conn = convertConnections(await conn_api.getConnectionById(authStore.authToken, bet.connection_id));
-
-                console.log(bet)
                 openBets.value.push({connection: conn, bet: bet})
             }
 
@@ -39,9 +39,6 @@ export const createBetStore = (bet_api, conn_api) => defineStore('bet', () => {
     async function placeBet(bet, connectionId) {
         resetPlacedError()
 
-        console.log(bet)
-        console.log(connectionId)
-
         const code = await bet_api.placeBet(
             authStore.authToken,
             {
@@ -53,8 +50,8 @@ export const createBetStore = (bet_api, conn_api) => defineStore('bet', () => {
         if (code < 200 || code >= 300) {
             placedError.value = "Failed to place bet!"
         } else {
-            const userStore = useUserStore()
-            const connectionStore = useConnectionStore()
+            const userStore = createUserStore(user_api, auth_api)()
+            const connectionStore = createConnectionStore(conn_api, auth_api)()
 
             connectionStore.dropConnection(connectionId)
             userStore.spendCoins(bet.amount)

@@ -27,11 +27,12 @@ import {apiUrl} from "@/api/constants.js";
 
 const pinia = createPinia()
 
-export const useLeaderboardStore = createLeaderBoardStore(leaderboard_api(apiUrl), user_api(apiUrl));
-export const useAuthStore = createAuthStore(auth_api(apiUrl));
-export const useConnectionStore = createConnectionStore(connection_api(apiUrl));
-export const useBetStore = createBetStore(bet_api(apiUrl), connection_api(apiUrl));
-export const useUserStore = createUserStore(user_api(apiUrl));
+const auth = auth_api(apiUrl);
+export const useLeaderboardStore = createLeaderBoardStore(leaderboard_api(apiUrl), user_api(apiUrl), auth);
+export const useAuthStore = createAuthStore(auth);
+export const useConnectionStore = createConnectionStore(connection_api(apiUrl), auth);
+export const useBetStore = createBetStore(bet_api(apiUrl), connection_api(apiUrl), user_api(auth), auth);
+export const useUserStore = createUserStore(user_api(apiUrl), auth);
 
 const router = createRouter({
     history: createWebHistory(),

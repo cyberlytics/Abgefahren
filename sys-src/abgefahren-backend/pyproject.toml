@@ -10,6 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
 	"fastapi>=0.115,<1.0",
+	"httpx>=0.27,<1.0",
+	"pydantic-settings>=2.14.1",
 	"pymysql>=1.1,<2.0",
 	"sqlmodel>=0.0.22,<1.0",
 	"uvicorn[standard]>=0.30,<1.0",
@@ -29,8 +31,8 @@ python_files = ["*.py"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-py-modules = ["main"]
+py-modules = ["config", "main"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["api*", "core*", "db*"]
+include = ["api*", "core*", "db*", "services*"]
