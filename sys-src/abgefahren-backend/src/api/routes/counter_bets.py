@@ -21,6 +21,8 @@ from db.models.bets import Bet
 from db.models.connections import Connection
 from api.routes.users import get_current_user
 from db.models.users import User
+from db.crud.bets import read_bet_by_id
+from db.crud.connections import read_connection_by_id
 
 router = APIRouter(prefix="/counter-bets", tags=["counter-bets"])
 
@@ -31,12 +33,12 @@ def place_counter_bet(
     current_user: Annotated[Session, Depends(get_current_user)]
 ):
     # Base bet exist?
-    base_bet = session.get(Bet, data.base_bet_id)
+    base_bet = read_bet_by_id(session, data.base_bet_id)
     if not base_bet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Base Bet not found!")
     
     # Connection still open?
-    connection = session.get(Connection, base_bet.connection_id)
+    connection = read_connection_by_id(session, base_bet.connection_id)
     if not connection or connection.status != "OPEN":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Counter bet can not be longer placed")
     
