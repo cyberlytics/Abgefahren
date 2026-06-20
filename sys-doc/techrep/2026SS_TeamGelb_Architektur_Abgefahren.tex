@@ -150,6 +150,18 @@
     title = {{Party guesser Application}},
     url = {https://welche-partei.de/de}
 }
+@Online{openapi,
+    author = {The Linux Foundation},
+    title = {OpenAPI-Spezifikation},
+    url = {https://spec.openapis.org/oas/latest.html},
+    year= {2025}
+}
+@Online{swagger,
+    author = {{SMARTBEAR}},
+    title = {Swagger},
+    url = {https://swagger.io/},
+    year= {2025}
+}
 \end{filecontents}
 
 \usepackage{fontawesome} % i.a., \faWarning{}
@@ -307,6 +319,15 @@ The frontend source files are divided into folders. Their structure mirrors the 
 \end{description}
 
 \subsection{Backend}
+The backend of bahn-abgefahren is implemented as a Python application. The REST-API is provided using the FastAPI framework, which was specically designes for REST-APIs and offers an intuitive development experience.
+It enables the creation of fully functional endpoints with integrated request validation in just a few lines of code. Additionally, FastAPI supports various middleware integrations. In this project the Cross-Origin Resource Sharing (CORS) 
+middleware was utilized to handle requests from the Vue.js frontend. A notable feature of FastAPI is its automatic generation of an OpenAPI-compliant \cite{openapi} API documentation, which is exposed at the \emph{/docs} route as
+an interactive interface powered by SwaggerUI \cite{swagger}. This significantly streamlined the coordination between the frontend and backend development teams during the project. 
+For database connectivity and object-relational mapping, SQLModel was chosen as the ORM framework. Since SQLModel was developed by the same author as FastAPI, both frameworks integrate seamlessly. The databses schema is derived directly from Python
+model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the databse session, keeping the data access layer clen and maintainable.
+Authentication is implemented using a stateful API-key mechanism. Upon a successfull login via \emph{POST /api/v1.0/auth/login}, a cryptographically secure API key is generated using Python's secrets module and stored in the database. 
+This key must be supplied by the client on all protected endpoints via the \emph{X-API-KEY} HTTP header. Logging out via \emph{POST /api/v1.0/auth/logout} invalidates the key by setting it to NULL in the database.
+
 
 \subsubsection{Structure and Components}
 
@@ -334,7 +355,7 @@ Data exchange between frontend and backend is restricted to a single REST interf
     Creates a new player account with user name, password, and an optional Base64-encoded profile picture. If the user name already exists, the request is rejected.
     \item[GET /users] 
     Returns the profile of the currently authenticated player. This endpoint is mainly used for the profile view after login.
-    \item[GET /users/{user\_id}]
+    \item[GET /users/\{{user\_id}\}]
     Returns the public profile data of another player by user ID. This endpoint is used to display other players on the website.
     \item[GET /connections]
     Returns all train connections, including entries that are no longer available for betting.
@@ -346,7 +367,7 @@ Data exchange between frontend and backend is restricted to a single REST interf
     Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
     Creates a new bet for the current player on an open connection.
-    \item[GET /bets/{base\_bet\_id}] 
+    \item[GET /bets/\{{base\_bet\_id}\}] 
     Returns a single bet by its identifier.
     \item[GET /bets/open] 
     Returns all open bets of the authenticated player. These are bets whose transport connection has not yet reached.
