@@ -162,6 +162,18 @@
     url = {https://swagger.io/},
     year= {2025}
 }
+@Online{vgn,
+author = {{Verkehrsverbund Großraum Nürnberg GmbH}},
+title = {VGN},
+url = {https://www.vgn.de/en/},
+year= {2026}
+}
+@Online{regionalbahn,
+author = {{DB Regio AG}},
+title = {Die Züge der DB Regio},
+url = {https://www.dbregio.de/schiene/zugverkehre},
+year= {2026}
+}
 \end{filecontents}
 
 \usepackage{fontawesome} % i.a., \faWarning{}
@@ -197,7 +209,7 @@
 \begin{abstract}
 Abgefahren is a web based application which allows players to bet on regional public train connections in the Nuremberg metropolitan area on whether they are on time or delayed. Each day players can distribute a set of virtual coins on randomly selected connections. The player's goal is to maximize their winnings and be first place on the leaderboard.
 
-The webapp is composed of a frontend utilizing the \textit{Vue.js} \cite{vuejs} framework, a backend server written in \textit{Python} providing a JSON-based \textit{RESTful} \cite{restful} API and a \textit{MySQL} \cite{mysql} database holding the application data (players, connections and bets). All these components are containerized with \textit{Docker} and orchestrated via \textit{Docker Compose}. 
+The web app is composed of a frontend utilizing the \textit{Vue.js} \cite{vuejs} framework, a backend server written in \textit{Python} providing a JSON-based \textit{RESTful} \cite{restful} API and a \textit{MySQL} \cite{mysql} database holding the application data (players, connections and bets). All these components are containerized with \textit{Docker} and orchestrated via \textit{Docker Compose}. 
 \end{abstract}
 
 % A list of IEEE Computer Society appoved keywords can be obtained at
@@ -208,12 +220,12 @@ Docker, Vue, JavaScript, Python, MySQL, Container, Cloud
 
 \section{Introduction and Objectives}
 
-Train delays are a recurring characteristic of passenger rail transport in Germany and regularly produce dissatisfaction among passengers. For this reason, a web-based betting platform named Abgefahren was developed for train connections within the VAG (Verkehrsverbund Grossraum Nuernberg). The application is intended for passengers who want to place bets on punctuality and delays, while also allowing counter-bets on existing bets placed by other users.
+Train delays are a recurring characteristic of passenger rail transport in Germany and regularly produce dissatisfaction among passengers. For this reason, a web-based betting platform named Abgefahren was developed for train connections within the VGN \cite{vgn}. The application is intended for passengers who want to place bets on punctuality and delays, while also allowing counter-bets on existing bets placed by other users.
 
 The main objective is to entertain users and give them the opportunity to transform frustration about Deutsche Bahn delays into a playful activity. The concept is intentionally limited to virtual coins and does not involve any real-money transactions. Daily ranking information is provided through a leaderboard that is reset once per day.
 
 \section{Related Work}
-For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have become even more popular. Therefore, it is not surprising that there are already several applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences betwen these platforms. Every application which we are looking at is free of charge and covers the whole of Germany. One example is bahn.bet \cite{bahnbet}, 
+For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have become even more popular. Therefore, it is not surprising that there are already several applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences between these platforms. Every application which we are looking at is free of charge and covers the whole of Germany. One example is bahn.bet \cite{bahnbet}, 
 a site where you can bet on every train connection in Germany, as well as other trends, such as fuel prices. Another example is the app welche-partei.de \cite{whichparty}, where users can guess which person belongs to which political party, again focused on the entire country. Both are fun apps but neither of them is focused on a local scale. Abgefahren is unique in its focus on locally and personally oriented betting. With this focus, we can offer a whole new joyful experience for our users,
 as they can bet on their own train connections, which they are personally affected by. This makes the experience more personal and fun, allowing them to directly relate to the bet and its outcome. 
 
@@ -233,7 +245,7 @@ A player is allowed the following actions:
 	\item \textbf{Leaderboard:} Compare to other players on a leaderboard
 \end{itemize}
 
-The system uses the VAG API(!) as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
+The system uses the VAG API as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
 
 \textbf{Explicitly Excluded} from the system is:
 \begin{itemize}
@@ -242,7 +254,7 @@ The system uses the VAG API(!) as an \textbf{external component}. The relation i
 
 \subsection{Constraints}
 \begin{itemize}
-	\item The system only works within the confines of the \textit{VGN} and on \textit{Regional Bahn} services. 
+	\item The system only works within the confines of the VGN and on Regionalbahn \cite{regionalbahn} services. 
 	\item The available and won funds reset every day
 	\item The system uses a virtual currency which is not connected to real value
 \end{itemize}
@@ -273,7 +285,7 @@ The application is structured as a three-layer architecture consisting of fronte
 \subsubsection{Architectural Decisions}
 
 The frontend utilizes \textit{Vue.js} \cite{vuejs} to create a codebase of composable components and views that is easy to maintain and extend. In addition \textit{Tailwind CSS} \cite{tailwind} provides easily understandable and convenient styling for these components. 
-This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used the central build tool as it provides a development server with hot module replacement and is a efficient bundler for production builds.
+This combination allows for rapid developing of a pleasant user interface. \textit{Vite} \cite{vite} is used as the central build tool as it provides a development server with hot module replacement and is an efficient bundler for production builds.
 This improves the development experience even further. 
 
 For the underlying logic \textit{JavaScript} has been chosen over \textit{TypeScript} \cite{typescript} as the development team
@@ -290,10 +302,10 @@ Architecturally the frontend is split into a presentation, a store and an API la
 \begin{itemize}
     \item The presentation layer defines multiple pages / views which are connected via the \textit{Vue Router}. Thus new pages and their respective routes can be configured easily. \textit{Vue Router} also allows to define a common layout for the application with a header and a navigation bar at the bottom.
     \item The store layer is composed of \textit{Pinia} \cite{pinia} stores, the default storing technology in \textit{Vue.js}. This allows easy state management and manipulation throughout multiple views. Bundling the logic of the application into stores improves the testability to ensure correct behavior of the frontend. 
-    \item The API layer is the sole communication partner with the backend REST-API and uses the browser builtin \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the \textit{JSON} format and processed on store level.
+    \item The API layer is the sole communication partner with the backend REST-API and uses the browser built-in \textit{fetch API} to access the defined endpoints, requiring no third party dependencies. Sent and received messages are in the \textit{JSON} format and processed on store level.
 \end{itemize}
 
-Testing in the frontend is done with the \textit{vitest} \cite{vitest} testing framework. It allows for testing of \textit{vue} components as well as \textit{JavasSript} modules. It comes with its own extensive mocking functionality, thus additional dependencies for mocking are not needed.
+Testing in the frontend is done with the \textit{vitest} \cite{vitest} testing framework. It allows for testing of \textit{vue} components as well as \textit{JavasScript} modules. It comes with its own extensive mocking functionality, thus additional dependencies for mocking are not needed.
 
 The REST-API has been mocked with \textit{JSON} files, which share the names of the endpoints. This allows for independent testing of the api handlers.
 
@@ -319,27 +331,27 @@ The frontend source files are divided into folders. Their structure mirrors the 
 \end{description}
 
 \subsection{Backend}
-The backend of bahn-abgefahren is implemented as a Python application. The REST-API is provided using the FastAPI framework, which was specically designes for REST-APIs and offers an intuitive development experience.
+The backend of Abgefahren is implemented as a Python application. The REST-API is provided using the FastAPI framework, which was specially designed for REST-APIs and offers an intuitive development experience.
 It enables the creation of fully functional endpoints with integrated request validation in just a few lines of code. Additionally, FastAPI supports various middleware integrations. In this project the Cross-Origin Resource Sharing (CORS) 
 middleware was utilized to handle requests from the Vue.js frontend. A notable feature of FastAPI is its automatic generation of an OpenAPI-compliant \cite{openapi} API documentation, which is exposed at the \emph{/docs} route as
 an interactive interface powered by SwaggerUI \cite{swagger}. This significantly streamlined the coordination between the frontend and backend development teams during the project. 
 For database connectivity and object-relational mapping, SQLModel was chosen as the ORM framework. Since SQLModel was developed by the same author as FastAPI, both frameworks integrate seamlessly. The database schema is derived directly from Python
-model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the databse session, keeping the data access layer clean and maintainable.
-Authentication is implemented using a stateful API-key mechanism. Upon a successfull login via \emph{POST /api/v1.0/auth/login}, a cryptographically secure API key is generated using Python's secrets module and stored in the database. 
-This key must be supplied by the client on all protected endpoints via the \emph{X-API-KEY} HTTP header. Logging out via \emph{POST /api/v1.0/auth/logout} invalidates the key by setting it to NULL in the database.
+model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the database session, keeping the data access layer clean and maintainable.
+Authentication is implemented using a stateful API-key mechanism. Upon a successful login via \emph{POST /auth/login}, a cryptographically secure API key is generated using Python's secrets module and stored in the database. 
+This key must be supplied by the client on all protected endpoints via the \emph{X-API-KEY} HTTP header. Logging out via \emph{POST /auth/logout} invalidates the key by setting it to NULL in the database.
 
 
 \subsubsection{Structure and Components}
 
-The source code is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are describe below.
+The source code is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are described below.
 \begin{description}[style=standard]
     \item[src/api/routes] Contains the logic for all routes and the REST API.
-    \item[src/api/schemas] Validates the data and potentially remaps it to the internal datamodels.
+    \item[src/api/schemas] Validates the data and potentially remaps it to the internal data models.
     \item[src/db/crud] Logic for creating, reading, updating and deleting data in the database.
-    \item[src/db/models] Datamodels for saved datas in the database.
-    \item[src/tests/routes] Test components for the applycation, which is executed with \cite{pytest}.
+    \item[src/db/models] Data models for the persisted data in the database.
+    \item[src/tests/routes] Test components for the application, which is executed with pytest \cite{pytest}.
     \item[main.py] Initializes and start-up the application.
-    \item[pyproject.toml] Contains the dependencies and configuration for the Python environment, which is managed with \cite{uv}.
+    \item[pyproject.toml] Contains the dependencies and configuration for the Python environment, which is managed with uv \cite{uv}.
     \item[.env.example] Template for environment variables, which is used for configuration and secrets management.
 \end{description}
 \subsubsection{REST API}
@@ -412,17 +424,17 @@ As already mentioned, the frontend did not use the more type safe language \text
 
 \subsection{Integration of External Real-Time Data}
 
-One of the most important insights during development was that realtime transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
+One of the most important insights during development was that real-time transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
 
 To solve this, we implemented a sync thread that runs in parallel with the backend. After startup, this background task refreshes the stored connections every five minutes. Instead of querying the transport interface on every user action, relevant connections are imported and normalized continuously in the background.
 
 \subsection{Definition of the Interface Between Frontend and Backend}
 
-The file \texttt{api-endpoints.md} was created early because the short implementation time required a clear interface contract for parallel work across frontend, backend, and database modelling. It specifies the routes, request bodies, response bodies, and relevant status information, allowing the teams to implement their parts without repeatedly renegotiating the interface.
+The file \texttt{api-endpoints.md} was created early because the short implementation time required a clear interface contract for parallel work across frontend, backend, and database modeling. It specifies the routes, request bodies, response bodies, and relevant status information, allowing the teams to implement their parts without repeatedly renegotiating the interface.
 
 \subsection{Modeling of the Betting Logic}
 
-Defining the betting model proved to be one of the demanding tasks of the conception phase as several competing requirements needed to be considered. A major concern was the potential for addictive behavior which had to be balanced against the goal of delivering an engaging user experience. This tension lead to the leaderboard system which adds a social factor to the application without involving real money.
+Defining the betting model proved to be one of the demanding tasks of the conception phase as several competing requirements needed to be considered. A major concern was the potential for addictive behavior which had to be balanced against the goal of delivering an engaging user experience. This tension led to the leaderboard system which adds a social factor to the application without involving real money.
 
 \section{Conclusion and Future Work}
 
