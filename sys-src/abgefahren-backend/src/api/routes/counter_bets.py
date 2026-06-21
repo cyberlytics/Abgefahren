@@ -15,11 +15,14 @@ from db.crud.counter_bets import (
     get_betable_base_bets,
     read_open_counter_bets,
     read_completed_counter_bets,
+    store_counter_bet,
 )
 from db.models.bets import Bet
 from db.models.connections import Connection
 from api.routes.users import get_current_user
 from db.models.users import User
+from db.crud.bets import read_bet_by_id
+from db.crud.connections import read_connection_by_id
 
 router = APIRouter(prefix="/counter-bets", tags=["counter-bets"])
 
@@ -30,12 +33,12 @@ def place_counter_bet(
     current_user: Annotated[Session, Depends(get_current_user)]
 ):
     # Base bet exist?
-    base_bet = session.get(Bet, data.base_bet_id)
+    base_bet = read_bet_by_id(session, data.base_bet_id)
     if not base_bet:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Base Bet not found!")
     
     # Connection still open?
-    connection = session.get(Connection, base_bet.connection_id)
+    connection = read_connection_by_id(session, base_bet.connection_id)
     if not connection or connection.status != "OPEN":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Counter bet can not be longer placed")
     
@@ -51,6 +54,8 @@ def place_counter_bet(
     # Stake not over 20
     if data.stake_coins > 20:
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Maximum stake is 20 coins")
+    
+    return store_counter_bet(session, current_user.id, data.base_bet_id, data.stake_coins)
 
 @router.get("/betable", response_model=list[BetableBaseResponse])
 def get_betable(
