@@ -140,6 +140,28 @@
     title  = {{Overleaf}},
     url    = {https://www.overleaf.com}
 }
+@online{bahnbet,
+    author = {{Caio van Caarven}},
+    title = {{Bahn bet Application}},
+    url = {https://bahn.bet/about}
+}
+@online{whichparty,
+    author = {{Milad Barazandeh}},
+    title = {{Party guesser Application}},
+    url = {https://welche-partei.de/de}
+}
+@Online{openapi,
+    author = {The Linux Foundation},
+    title = {OpenAPI-Spezifikation},
+    url = {https://spec.openapis.org/oas/latest.html},
+    year= {2025}
+}
+@Online{swagger,
+    author = {{SMARTBEAR}},
+    title = {Swagger},
+    url = {https://swagger.io/},
+    year= {2025}
+}
 \end{filecontents}
 
 \usepackage{fontawesome} % i.a., \faWarning{}
@@ -191,8 +213,9 @@ Train delays are a recurring characteristic of passenger rail transport in Germa
 The main objective is to entertain users and give them the opportunity to transform frustration about Deutsche Bahn delays into a playful activity. The concept is intentionally limited to virtual coins and does not involve any real-money transactions. Daily ranking information is provided through a leaderboard that is reset once per day.
 
 \section{Related Work}
-
-Todo Jacob
+For as long as anyone can remember, betting has been a popular pastime. In the digital age, online betting platforms have become even more popular. Therefore, it is not surprising that there are already several applications designed to allow users to place bets on various events. In this comparison, we are primarily interested in the differences betwen these platforms. Every application which we are looking at is free of charge and covers the whole of Germany. One example is bahn.bet \cite{bahnbet}, 
+a site where you can bet on every train connection in Germany, as well as other trends, such as fuel prices. Another example is the app welche-partei.de \cite{whichparty}, where users can guess which person belongs to which political party, again focused on the entire country. Both are fun apps but neither of them is focused on a local scale. Abgefahren is unique in its focus on locally and personally oriented betting. With this focus, we can offer a whole new joyful experience for our users,
+as they can bet on their own train connections, which they are personally affected by. This makes the experience more personal and fun, allowing them to directly relate to the bet and its outcome. 
 
 \section{Architectural Goals}
 
@@ -296,50 +319,68 @@ The frontend source files are divided into folders. Their structure mirrors the 
 \end{description}
 
 \subsection{Backend}
+The backend of bahn-abgefahren is implemented as a Python application. The REST-API is provided using the FastAPI framework, which was specically designes for REST-APIs and offers an intuitive development experience.
+It enables the creation of fully functional endpoints with integrated request validation in just a few lines of code. Additionally, FastAPI supports various middleware integrations. In this project the Cross-Origin Resource Sharing (CORS) 
+middleware was utilized to handle requests from the Vue.js frontend. A notable feature of FastAPI is its automatic generation of an OpenAPI-compliant \cite{openapi} API documentation, which is exposed at the \emph{/docs} route as
+an interactive interface powered by SwaggerUI \cite{swagger}. This significantly streamlined the coordination between the frontend and backend development teams during the project. 
+For database connectivity and object-relational mapping, SQLModel was chosen as the ORM framework. Since SQLModel was developed by the same author as FastAPI, both frameworks integrate seamlessly. The database schema is derived directly from Python
+model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the databse session, keeping the data access layer clean and maintainable.
+Authentication is implemented using a stateful API-key mechanism. Upon a successfull login via \emph{POST /api/v1.0/auth/login}, a cryptographically secure API key is generated using Python's secrets module and stored in the database. 
+This key must be supplied by the client on all protected endpoints via the \emph{X-API-KEY} HTTP header. Logging out via \emph{POST /api/v1.0/auth/logout} invalidates the key by setting it to NULL in the database.
+
 
 \subsubsection{Structure and Components}
 
-Todo Jacob
-
+The source code is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are describe below.
+\begin{description}[style=standard]
+    \item[src/api/routes] Contains the logic for all routes and the REST API.
+    \item[src/api/schemas] Validates the data and potentially remaps it to the internal datamodels.
+    \item[src/db/crud] Logic for creating, reading, updating and deleting data in the database.
+    \item[src/db/models] Datamodels for saved datas in the database.
+    \item[src/tests/routes] Test components for the applycation, which is executed with \cite{pytest}.
+    \item[main.py] Initializes and start-up the application.
+    \item[pyproject.toml] Contains the dependencies and configuration for the Python environment, which is managed with \cite{uv}.
+    \item[.env.example] Template for environment variables, which is used for configuration and secrets management.
+\end{description}
 \subsubsection{REST API}
 
 Data exchange between frontend and backend is restricted to a single REST interface. This interface contains GET endpoints for reading and POST endpoints for manipulating data.
 
 \begin{description}[style=standard]
-    \item[POST /auth/login] 
-    Todo Jacob
-    \item[POST /auth/logout] 
-    Todo Jacob
+    \item[POST /auth/login]
+    Authenticates a user by verifying their credentials against the database and returns a newly generated authentication token if the credentials are valid. 
+    \item[POST /auth/logout]
+    Invalidates the current user's authentication token, by setting it to null in the database, effectively terminating the active session.
     \item[POST /users] 
     Creates a new player account with user name, password, and an optional Base64-encoded profile picture. If the user name already exists, the request is rejected.
     \item[GET /users] 
     Returns the profile of the currently authenticated player. This endpoint is mainly used for the profile view after login.
-    \item[GET /users/{user\_id}]
+    \item[GET /users/\{{user\_id}\}]
     Returns the public profile data of another player by user ID. This endpoint is used to display other players on the website.
     \item[GET /connections]
     Returns all train connections, including entries that are no longer available for betting.
     \item[GET /connections/betable]
     Returns only connections that are still open for betting and have not yet been used.
-    \item[GET /connections/{connection\_id}]
+    \item[GET /connections/\{{connection\_id}\}]
     Returns one connection by its ID, including its current status.
-    \item[GET /connections/{connection\_id}/last-train-station]
+    \item[GET /connections/\{{connection\_id}\}/last-train-station]
     Returns the last known station of a connection with planned and actual arrival information.
     \item[POST /bets] 
     Creates a new bet for the current player on an open connection.
-    \item[GET /bets/{base\_bet\_id}] 
+    \item[GET /bets/\{{base\_bet\_id}\}] 
     Returns a single bet by its identifier.
     \item[GET /bets/open] 
     Returns all open bets of the authenticated player. These are bets whose transport connection has not yet reached.
     \item[GET /bets/completed] 
     Returns all completed bets of the authenticated player. These are bets whose transport connection has already reached, and the bet is either won or lost.
     \item[POST /counter-bets] 
-    Todo Jacob
+    Places a counter-bet against an existing bet, ensuring the connection is still open, the user has not already placed a counter-bet on the same bet, and the stake does not exceed the maximum of 20 coins.
     \item[GET /counter-bets/betable] 
-    Todo Jacob
+    Returns all bets available for counter betting, filtered to exclude the current user's own bets and bets that are already closed for counter betting.
     \item[GET /counter-bets/open] 
-    Todo Jacob
+    Retrieves all counter-bets placed by the current user whose associated connection is still open or in progress.
     \item[GET /counter-bets/completed] 
-    Todo Jacob
+    Returns all completed counter-bets of the current user, including a dynamically calculated result based on whether the train arrived on time within a 6-minute threshold.
     \item[GET /leaderboard]
     Returns the current leaderboard with the top ranked users.
 \end{description}
