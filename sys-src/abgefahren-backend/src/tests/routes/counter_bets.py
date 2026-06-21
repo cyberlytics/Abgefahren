@@ -96,19 +96,12 @@ def build_connection(connection_id: int, status: str = "OPEN") -> Connection:
         updated_at=datetime(2026, 4, 28, 7, 45, tzinfo=timezone.utc),
 	)
 
-'''
-def mock_authenticated_user(session_mock: object) -> None:
-    when(counter_bets_route).get_user_by_api_key(session_mock, API_KEY).thenReturn(
-		User(id=1, username="testuser", api_key=API_KEY)
-	)
-'''
 
 ### Test the /api/v1.0/counter-bets endpoint ###
 
 def test_place_counter_bet_success() -> None:
     session_mock = object()
     client = create_authenticated_client(session_mock)
-    #mock_authenticated_user(session_mock)
     
     when(counter_bets_route).read_bet_by_id(session_mock, 50).thenReturn(build_base_bet())
     when(counter_bets_route).read_connection_by_id(session_mock, 5).thenReturn(build_connection(connection_id=5))
