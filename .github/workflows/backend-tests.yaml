@@ -1,0 +1,34 @@
+name: CI/CD Abgefahren-Backend-Tests
+
+on: push
+
+jobs:
+  build_python:
+    name: Python | build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./sys-src/abgefahren-backend
+    steps:
+      - name: Checkout code, obtain repo from GitHub
+        uses: actions/checkout@v4
+
+      - name: uv setup
+        uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+          enable-cache: true  # Accelerate future pipeline-runs
+      
+      - name: install python
+        run: uv python install
+
+      - name: Install dependencies
+        run: uv sync --frozen --all-extras --dev
+      
+      - name: Run tests
+        run: uv run pytest src/tests/routes/ -v
+      
+      - name: Test failure
+        if: failure()
+        run: |
+          echo "Tests failed!"

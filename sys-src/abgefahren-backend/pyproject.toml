@@ -36,3 +36,8 @@ py-modules = ["config", "main"]
 [tool.setuptools.packages.find]
 where = ["src"]
 include = ["api*", "core*", "db*", "services*"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
