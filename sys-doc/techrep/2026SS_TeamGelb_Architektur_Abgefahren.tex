@@ -323,15 +323,15 @@ The backend of bahn-abgefahren is implemented as a Python application. The REST-
 It enables the creation of fully functional endpoints with integrated request validation in just a few lines of code. Additionally, FastAPI supports various middleware integrations. In this project the Cross-Origin Resource Sharing (CORS) 
 middleware was utilized to handle requests from the Vue.js frontend. A notable feature of FastAPI is its automatic generation of an OpenAPI-compliant \cite{openapi} API documentation, which is exposed at the \emph{/docs} route as
 an interactive interface powered by SwaggerUI \cite{swagger}. This significantly streamlined the coordination between the frontend and backend development teams during the project. 
-For database connectivity and object-relational mapping, SQLModel was chosen as the ORM framework. Since SQLModel was developed by the same author as FastAPI, both frameworks integrate seamlessly. The databses schema is derived directly from Python
-model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the databse session, keeping the data access layer clen and maintainable.
+For database connectivity and object-relational mapping, SQLModel was chosen as the ORM framework. Since SQLModel was developed by the same author as FastAPI, both frameworks integrate seamlessly. The database schema is derived directly from Python
+model classes defined in the application code, eliminating the need to write raw SQL queries for standard crud operations. Instead model instances are modified and passed to the databse session, keeping the data access layer clean and maintainable.
 Authentication is implemented using a stateful API-key mechanism. Upon a successfull login via \emph{POST /api/v1.0/auth/login}, a cryptographically secure API key is generated using Python's secrets module and stored in the database. 
 This key must be supplied by the client on all protected endpoints via the \emph{X-API-KEY} HTTP header. Logging out via \emph{POST /api/v1.0/auth/logout} invalidates the key by setting it to NULL in the database.
 
 
 \subsubsection{Structure and Components}
 
-The Sourcecode is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are describe below.
+The source code is organized into various folders. Related functionalities are grouped together to improve maintainability. The most important folders and files, are describe below.
 \begin{description}[style=standard]
     \item[src/api/routes] Contains the logic for all routes and the REST API.
     \item[src/api/schemas] Validates the data and potentially remaps it to the internal datamodels.
@@ -378,9 +378,9 @@ Data exchange between frontend and backend is restricted to a single REST interf
     \item[GET /counter-bets/betable] 
     Returns all bets available for counter betting, filtered to exclude the current user's own bets and bets that are already closed for counter betting.
     \item[GET /counter-bets/open] 
-    Retrieves all counter-bets placed by the current user whose associated connection is still oben or in progress.
+    Retrieves all counter-bets placed by the current user whose associated connection is still open or in progress.
     \item[GET /counter-bets/completed] 
-    Returns all completed counter-bets of the current user, including a dynamically calculated resuld based on whether the train arrived on time within a 6-minute threshold.
+    Returns all completed counter-bets of the current user, including a dynamically calculated result based on whether the train arrived on time within a 6-minute threshold.
     \item[GET /leaderboard]
     Returns the current leaderboard with the top ranked users.
 \end{description}
