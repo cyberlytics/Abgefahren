@@ -63,7 +63,6 @@ def get_current_user(
 
 # Endpoint: POST /api/v1.0/users
 # Public endpoint to register a new user.
-# Authentication artifacts are handled outside this router.
 @router.post("", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def create_user(
     session: Annotated[Session, Depends(get_session)],
@@ -79,7 +78,7 @@ def create_user(
     # Hash password
     password_hash = hashlib.sha256(user_in.password.encode()).hexdigest()
     
-    # Insert user. The auth module can later issue and rotate API keys.
+    # Insert user.
     user = store_user(
         session=session,
         username=user_in.username,

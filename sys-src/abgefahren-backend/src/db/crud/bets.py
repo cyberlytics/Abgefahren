@@ -1,3 +1,5 @@
+from datetime import datetime, timedelta, timezone
+
 from sqlmodel import Session, select
 
 from db.models.bets import Bet
@@ -12,8 +14,17 @@ def read_bet_count(session: Session, user_id: int) -> int:
 
 
 def read_total_stake_coins(session: Session, user_id: int) -> int:
-    # Read the total stake coins of all bets from one user.
-    statement = select(Bet).where(Bet.user_id == user_id)
+    # Read the total stake coins of all bets from one user for the current UTC day.
+    now = datetime.now(timezone.utc)
+    start_of_day = datetime(now.year, now.month, now.day, tzinfo=timezone.utc)
+    start_of_next_day = start_of_day + timedelta(days=1)
+
+    statement = (
+        select(Bet)
+        .where(Bet.user_id == user_id)
+        .where(Bet.placed_at >= start_of_day)
+        .where(Bet.placed_at < start_of_next_day)
+    )
     return sum(bet.stake_coins for bet in session.exec(statement).all())
 
 def read_connection_status(session: Session, connection_id: int) -> str | None:
