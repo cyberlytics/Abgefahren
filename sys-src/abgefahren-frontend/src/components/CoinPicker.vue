@@ -1,5 +1,6 @@
 <script setup>
 import {computed, onMounted, watch} from "vue";
+import * as consts from "@/api/constants.js";
 
   const props = defineProps({
     minimum: {
@@ -45,7 +46,7 @@ onMounted(() => {
       </label>
     </li>
     <li v-if="values.length <= 0" class="text-error-fg bg-error-bg h-10 rounded-full px-4 flex items-center border border-error">
-      <p>No wager options available!</p>
+      <p>{{ consts.NO_COINS }}</p>
     </li>
   </ul>
 
