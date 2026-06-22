@@ -39,3 +39,9 @@ You can also run tests for specific files:
 ```powershell
 uv run pytest src/tests/routes/connections.py
 ```
+
+Run pytest coverage:
+
+```powershell
+uv run --with pytest-cov pytest --cov=./src --cov-report=term-missing
+```

@@ -245,8 +245,6 @@ A player is allowed the following actions:
 	\item \textbf{Leaderboard:} Compare to other players on a leaderboard
 \end{itemize}
 
-The system uses the VAG API as an \textbf{external component}. The relation is unidirectional, as the system only consumes data from the API.
-
 \textbf{Explicitly Excluded} from the system is:
 \begin{itemize}
 	\item An administrative role
@@ -424,9 +422,11 @@ As already mentioned, the frontend did not use the more type safe language \text
 
 \subsection{Integration of External Real-Time Data}
 
-One of the most important insights during development was that real-time transport data cannot be treated as static input. The upstream data changes continuously, may be incomplete, and still has to be mapped into a stable internal structure. For this reason, the project introduced a dedicated synchronization process and a local persistence model for imported connection data.
+One of the most crucial insights during development was the importance of using a stable and reliable data source during early development stages. Therefore, the project was initially built around a predefined set of connection data, allowing the team to focus on implementing and testing the core betting functionality without external dependencies.
 
-To solve this, we implemented a sync thread that runs in parallel with the backend. After startup, this background task refreshes the stored connections every five minutes. Instead of querying the transport interface on every user action, relevant connections are imported and normalized continuously in the background.
+A later integration of realtime transport data through the VAG interface was considered to replace the static dataset. However, during implementation it became apparent that the interface did not provide all information required by the application. In particular, planned and actual arrival times, which were essential for evaluating connection outcomes and resolving bets, were not available as expected.
+
+As a result, the project continued to rely on the predefined connection dataset. This ensured predictable application behavior and allowed development to proceed without being affected by limitations of external data sources. The experience highlighted the importance of validating external interfaces early and not relying solely on documented functionality when designing a software system.
 
 \subsection{Definition of the Interface Between Frontend and Backend}
 
