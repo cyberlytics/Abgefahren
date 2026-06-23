@@ -5,7 +5,6 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from api.routes import router as api_router
 from db.base import init_db
-from services.sync import start_sync_loop
 
 
 app = FastAPI(

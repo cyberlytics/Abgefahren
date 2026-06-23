@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlmodel import Field, SQLModel
 
@@ -17,6 +17,6 @@ class Connection(SQLModel, table=True):
 	line_name: str | None = Field(default=None, nullable=True)
 	status: str = Field(default="OPEN", nullable=False)
 	updated_at: datetime = Field(
-		default_factory=lambda: datetime.now(timezone.utc),
+		default_factory=lambda: datetime.now(),
 		nullable=False,
 	)

@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import datetime
 
 from sqlalchemy import case, func
 from sqlmodel import Session, select
@@ -15,7 +15,7 @@ def read_connections(session: Session) -> list[Connection]:
 
 # Returns open future connections that have no existing bet
 def read_bettable_connections(session: Session) -> list[Connection]:
-	now = datetime.now(timezone.utc)
+	now = datetime.now()
 	existing_bets = select(Bet.connection_id)
 	statement = (
 		select(Connection)
@@ -67,7 +67,7 @@ def writevgn_connection(session: Session, data: dict) -> tuple[Connection, bool]
 		existing.departure_actual_at = _parse_dt(data.get("departure_actual_at"))
 		existing.arrival_actual_at = _parse_dt(data.get("arrival_actual_at"))
 		existing.status = data.get("status", existing.status)
-		existing.updated_at = datetime.now(timezone.utc)
+		existing.updated_at = datetime.now()
 		session.add(existing)
 		session.commit()
 		session.refresh(existing)
@@ -84,7 +84,7 @@ def writevgn_connection(session: Session, data: dict) -> tuple[Connection, bool]
 			arrival_actual_at=_parse_dt(data.get("arrival_actual_at")),
 			line_name=data.get("line_name"),
 			status=data.get("status", "OPEN"),
-			updated_at=datetime.now(timezone.utc),
+			updated_at=datetime.now(),
 		)
 		session.add(connection)
 		session.commit()

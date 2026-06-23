@@ -43,5 +43,4 @@ def get_leaderboard(
 	return [
 		LeaderboardEntryResponse(rank=index, user_id=user.id)
 		for index, user in enumerate(users, start=1)
-		if user.id is not None
 	]

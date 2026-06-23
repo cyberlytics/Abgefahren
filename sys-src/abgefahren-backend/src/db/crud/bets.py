@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 
 from sqlmodel import Session, select
 
@@ -15,8 +15,8 @@ def read_bet_count(session: Session, user_id: int) -> int:
 
 def read_total_stake_coins(session: Session, user_id: int) -> int:
     # Read the total stake coins of all bets from one user for the current UTC day.
-    now = datetime.now(timezone.utc)
-    start_of_day = datetime(now.year, now.month, now.day, tzinfo=timezone.utc)
+    now = datetime.now()
+    start_of_day = datetime(now.year, now.month, now.day)
     start_of_next_day = start_of_day + timedelta(days=1)
 
     statement = (

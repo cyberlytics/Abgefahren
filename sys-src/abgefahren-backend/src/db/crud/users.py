@@ -10,6 +10,11 @@ def read_user_by_id(session: Session, user_id: int) -> User | None:
     #Read user from the database by user ID.
     return session.get(User, user_id)
 
+def read_user_ids(session: Session) -> list[int]:
+    #Read all user IDs from the database.
+    statement = select(User.id).where(User.id.is_not(None)).order_by(User.id.asc())
+    return list(session.exec(statement).all())
+
 def store_user(
     session: Session,
     username: str,
