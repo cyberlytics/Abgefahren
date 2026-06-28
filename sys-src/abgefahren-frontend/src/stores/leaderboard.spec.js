@@ -13,9 +13,9 @@ describe('leaderboard', () => {
     it('leaderboard works', async () => {
         // Arrange
         const expectedResult = [
-            { rank: 1, name: "Neil Amstrong", won_bets: 69, won_coins: 20, },
-            { rank: 2, name: "Valentino Rossi", won_bets: 69, won_coins: 10, },
-            { rank: 3, name: "Franz Beckenbauer", won_bets: 69, won_coins: 5, }]
+            { rank: 1, name: "Neil Amstrong", won_bets: "-", won_coins: 20, },
+            { rank: 2, name: "Valentino Rossi", won_bets: "-", won_coins: 10, },
+            { rank: 3, name: "Franz Beckenbauer", won_bets: "-", won_coins: 5, }]
 
         vi.spyOn(ldb_api, 'leaderboard_api').mockImplementation(() => {
                 async function getLeaderboard(api_key) {

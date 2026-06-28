@@ -25,7 +25,7 @@ export const createLeaderBoardStore = (leaderboard_api, user_api, auth_api) => d
             let u = await user_api.getById(authStore.authToken, user.user_id);
             user_data.name = u.username;
             user_data.won_coins = u.reward_coins;
-            user_data.won_bets = 69;
+            user_data.won_bets = "-";
             user_data.rank = user.rank;
             leaderboard.value.push(user_data);
         }
